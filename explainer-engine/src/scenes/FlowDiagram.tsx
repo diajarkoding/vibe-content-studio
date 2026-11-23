@@ -1,0 +1,181 @@
+import React from "react";
+import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
+import { X } from "lucide-react";
+import { Backdrop, Stage } from "../primitives/Stage";
+import { Headline } from "../primitives/Headline";
+import { NodeView } from "../primitives/NodeView";
+import { Packet } from "../primitives/Packet";
+import { Icon, resolveNode } from "../primitives/registry";
+import { colors } from "../theme/tokens";
+import type { Scene } from "../schema/episode";
+
+type P = Extract<Scene, { type: "FlowDiagram" }> & { frames: number };
+type Pt = { x: number; y: number };
+
+const CX = 540;
+const CY = 720;
+
+/** Posisi node. Diagram dijaga di y 420–1000 supaya tidak menabrak subtitle (y 1050–1200). */
+const layoutPoints = (n: number, layout: P["layout"]): { pts: Pt[]; size: number } => {
+  if (layout === "ring") {
+    const r = 250;
+    return { size: 150, pts: Array.from({ length: n }, (_, i) => {
+      const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
+      return { x: CX + r * 1.05 * Math.cos(a), y: 740 + r * 0.92 * Math.sin(a) };
+    }) };
+  }
+  if (layout === "hub") {
+    const r = 260;
+    const k = n - 1;
+    return { size: 130, pts: [{ x: CX, y: 730 }, ...Array.from({ length: k }, (_, i) => {
+      const a = -Math.PI / 2 + (i / k) * Math.PI * 2;
+      return { x: CX + r * 1.1 * Math.cos(a), y: 730 + r * 0.88 * Math.sin(a) };
+    })] };
+  }
+  if (n <= 3) {
+    const gap = 380;
+    return { size: 230, pts: Array.from({ length: n }, (_, i) => ({ x: CX + (i - (n - 1) / 2) * gap, y: CY })) };
+  }
+  // ular 2 kolom: kiri→kanan, turun, kanan→kiri ...
+  const cols = 2;
+  return { size: 210, pts: Array.from({ length: n }, (_, i) => {
+    const row = Math.floor(i / cols);
+    const c = i % cols;
+    return { x: row % 2 === 0 ? 320 + c * 440 : 760 - c * 440, y: 590 + row * 290 };
+  }) };
+};
+
+/** titik tepi kotak node menuju node lain (agar garis tidak menembus kotak) */
+const trim = (a: Pt, b: Pt, size: number): [Pt, Pt] => {
+  const dx = b.x - a.x, dy = b.y - a.y;
+  const len = Math.hypot(dx, dy) || 1;
+  const m = size / 2 + 22;
+  return [
+    { x: a.x + (dx / len) * m, y: a.y + (dy / len) * m },
+    { x: b.x - (dx / len) * m, y: b.y - (dy / len) * m },
+  ];
+};
+
+export const FlowDiagram: React.FC<P> = ({
+  nodes, edges, highlight, onScreen, packet, tone, layout, frames,
+}) => {
+  const frame = useCurrentFrame();
+  const { pts, size } = layoutPoints(nodes.length, layout);
+  const idx = (id: string) => Math.max(0, nodes.indexOf(id));
+  const color = tone === "error" ? colors.error : packet === "money" ? colors.user : colors.data;
+  const loop = layout === "hub";
+
+  // jadwal tiap edge: tersebar sepanjang scene (money lebih lambat dan lebih lambat mulai)
+  const start = packet === "money" ? Math.round(frames * 0.3) : tone === "error" ? 14 : 16;
+  const end = Math.round(frames * (tone === "error" ? 0.62 : packet === "money" ? 0.92 : 0.86));
+  const E = Math.max(1, edges.length);
+  const slot = (end - start) / E;
+  const edgeWin = (i: number): [number, number] => {
+    const s = start + i * slot;
+    return [s, s + slot * (tone === "error" ? 1 : 0.85)];
+  };
+
+  // frame tiba untuk tiap node (edge pertama yang menuju node itu)
+  const arrive: Record<string, number> = {};
+  edges.forEach(([, to], i) => {
+    if (arrive[to] === undefined) arrive[to] = edgeWin(i)[1];
+  });
+
+  const nodeAppear = (id: string, i: number): number => {
+    if (layout === "hub") return i === 0 ? 0 : 4 + i * 2;
+    if (layout === "ring") return i * 3;
+    return nodes.length <= 3 ? i * 5 : Math.min(i * 5, 20);
+  };
+
+  const badgeAt = (id: string): number | null =>
+    resolveNode(id).badge && arrive[id] !== undefined ? Math.round(arrive[id]) : null;
+
+  const sfx: number[] = [];
+  edges.forEach((_, i) => sfx.push(Math.round(edgeWin(i)[1])));
+
+  return (
+    <Stage>
+      <Backdrop />
+      {onScreen && <Headline text={onScreen} top={200} size={88} />}
+      <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+        {edges.map(([from, to], i) => {
+          const [a, b] = trim(pts[idx(from)], pts[idx(to)], size);
+          const [s, e] = edgeWin(i);
+          const t = loop ? 1 : interpolate(frame, [s, e], [0, 1], {
+            easing: Easing.inOut(Easing.cubic), extrapolateLeft: "clamp", extrapolateRight: "clamp",
+          });
+          const len = Math.hypot(b.x - a.x, b.y - a.y);
+          return (
+            <g key={i}>
+              <line x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke="#334155" strokeWidth={6} strokeLinecap="round" strokeDasharray={tone === "error" ? "2 16" : undefined} />
+              <line
+                x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color} strokeWidth={6} strokeLinecap="round"
+                strokeDasharray={`${len * t} ${len}`} opacity={tone === "error" ? 0.9 : 1}
+              />
+            </g>
+          );
+        })}
+      </svg>
+      {/* paket berjalan */}
+      {edges.map(([from, to], i) => {
+        if (tone === "error") return null;
+        const [a, b] = trim(pts[idx(from)], pts[idx(to)], size);
+        let t: number;
+        if (loop) {
+          t = ((frame - i * 7 + 400) % 40) / 40;
+        } else {
+          const [s, e] = edgeWin(i);
+          if (frame < s || frame > e + 2) return null;
+          t = interpolate(frame, [s, e], [0, 1], { easing: Easing.inOut(Easing.cubic), extrapolateRight: "clamp" });
+        }
+        return <Packet key={i} kind={packet} size={layout === "hub" ? 72 : 96} x={a.x + (b.x - a.x) * t} y={a.y + (b.y - a.y) * t} />;
+      })}
+      {nodes.map((id, i) => (
+        <NodeView
+          key={id}
+          id={id}
+          x={pts[i].x}
+          y={pts[i].y}
+          size={size}
+          appearAt={nodeAppear(id, i)}
+          arriveAt={loop ? (i === 0 ? null : null) : arrive[id] ?? null}
+          highlight={highlight === id}
+          badgeAt={badgeAt(id)}
+          tone={tone}
+          labelSize={layout === "ring" ? 40 : 46}
+          hideLabel={layout === "hub"}
+          labelAbove={layout === "chain" && nodes.length > 3 && Math.floor(i / 2) % 2 === 0}
+        />
+      ))}
+      {tone === "error" && (
+        <div
+          style={{
+            position: "absolute", left: CX - 80, top: 740 - 80, width: 160, height: 160, borderRadius: "50%",
+            background: colors.error, border: `8px solid ${colors.bg}`, display: "flex", alignItems: "center", justifyContent: "center",
+            scale: String(interpolate(frame, [Math.round(frames * 0.66), Math.round(frames * 0.66) + 8], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" })),
+          }}
+        >
+          <Icon icon={X} size={100} color={colors.fg} />
+        </div>
+      )}
+      {sfx.map((f, i) => (
+        <Sequence key={i} from={f}>
+          <Audio src={staticFile(tone === "error" ? "_shared/sfx/tick.wav" : "_shared/sfx/tick.wav")} volume={0.35} />
+        </Sequence>
+      ))}
+      {nodes.map((id) => {
+        const b = badgeAt(id);
+        return b === null ? null : (
+          <Sequence key={`b${id}`} from={b}>
+            <Audio src={staticFile("_shared/sfx/ping.wav")} volume={0.6} />
+          </Sequence>
+        );
+      })}
+      {tone === "error" && (
+        <Sequence from={Math.round(frames * 0.66)}>
+          <Audio src={staticFile("_shared/sfx/thud.wav")} volume={0.6} />
+        </Sequence>
+      )}
+    </Stage>
+  );
+};
