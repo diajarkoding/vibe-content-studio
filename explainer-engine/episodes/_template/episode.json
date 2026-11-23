@@ -1,0 +1,31 @@
+{
+  "id": "smoke",
+  "title": "Kok pesanmu sampai saat HP temanmu tidur?",
+  "voice": { "engine": "say", "lang": "id-ID" },
+  "scenes": [
+    {
+      "type": "HookTitle",
+      "vo": "HP temanmu lagi tidur. Tapi pesanmu sampai kurang dari sedetik. Kok bisa?",
+      "onScreen": "Kok pesanmu tetap sampai?",
+      "visual": { "object": "phone", "state": "sleep" }
+    },
+    {
+      "type": "FlowDiagram",
+      "vo": "Pesanmu tidak langsung ke HP temanmu. Ia mampir dulu ke server.",
+      "nodes": ["phone-a", "server", "phone-b"],
+      "edges": [["phone-a", "server"], ["server", "phone-b"]],
+      "highlight": "server"
+    },
+    {
+      "type": "Analogy",
+      "vo": "Bayangkan satpam kompleks yang menerima paket, lalu mengetuk pintu.",
+      "left": { "object": "server", "label": "Server" },
+      "right": { "object": "guard", "label": "Satpam" }
+    },
+    {
+      "type": "OutroLoop",
+      "vo": "Jadi lain kali HP-mu bergetar, itu satpam yang mengetuk.",
+      "cta": "Berikutnya: arti centang biru"
+    }
+  ]
+}

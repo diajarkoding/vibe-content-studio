@@ -1,0 +1,9 @@
+node_modules/
+out/
+whisper.cpp/
+.DS_Store
+.env
+.env.*
+episodes/*/vo/*.wav
+episodes/*/vo/*.aiff
+episodes/*/ep-json.prompt.md
