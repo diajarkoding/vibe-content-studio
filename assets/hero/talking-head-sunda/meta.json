@@ -1,0 +1,55 @@
+{
+  "id": "talking-head-sunda",
+  "source": "assets/talking-head-sunda.jpeg",
+  "canvas": {
+    "width": 512,
+    "height": 512
+  },
+  "pivot": {
+    "x": 0.5,
+    "y": 0.86
+  },
+  "layerOrder": [
+    "head-base",
+    "eyes",
+    "mouth",
+    "iket"
+  ],
+  "parts": {
+    "base": "hero/talking-head-sunda/parts/head-base.png",
+    "iket": {
+      "samping": "hero/talking-head-sunda/parts/iket-samping.png",
+      "simpul": "hero/talking-head-sunda/parts/iket-simpul.png",
+      "lilit": "hero/talking-head-sunda/parts/iket-lilit.png"
+    },
+    "mouth": {
+      "idle": "hero/talking-head-sunda/parts/mouth-idle.png",
+      "talk": "hero/talking-head-sunda/parts/mouth-talk.png",
+      "smile": "hero/talking-head-sunda/parts/mouth-smile.png"
+    },
+    "eyes": {
+      "front": "hero/talking-head-sunda/parts/eyes-front.png",
+      "side": "hero/talking-head-sunda/parts/eyes-side.png"
+    }
+  },
+  "presets": [
+    {
+      "id": "sunda-idle",
+      "file": "hero/talking-head-sunda/sunda-idle.png",
+      "iket": "samping",
+      "expression": "idle"
+    },
+    {
+      "id": "sunda-talk",
+      "file": "hero/talking-head-sunda/sunda-talk.png",
+      "iket": "simpul",
+      "expression": "talk"
+    },
+    {
+      "id": "sunda-smile",
+      "file": "hero/talking-head-sunda/sunda-smile.png",
+      "iket": "lilit",
+      "expression": "smile"
+    }
+  ]
+}

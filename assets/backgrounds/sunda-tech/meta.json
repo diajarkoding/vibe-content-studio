@@ -1,0 +1,80 @@
+{
+  "id": "backgrounds-sunda-tech",
+  "source": "assets/background-sunda-tech.jpeg",
+  "resolution": {
+    "width": 1080,
+    "height": 1920
+  },
+  "items": [
+    {
+      "id": "batik-circuit",
+      "file": "bg-01-batik-circuit.png",
+      "name": "Batik Parahyangan & Sirkuit Cyber",
+      "recommendedModule": "edukasi",
+      "motionPreset": "drift-diagonal",
+      "path": "backgrounds/sunda-tech/bg-01-batik-circuit.png",
+      "sourceCrop": {
+        "x": 75,
+        "y": 256,
+        "width": 486,
+        "height": 1106
+      }
+    },
+    {
+      "id": "wayang-cyber",
+      "file": "bg-02-wayang-cyber.png",
+      "name": "Wayang Golek Cepot Cyber",
+      "recommendedModule": "observasi",
+      "motionPreset": "breathe-left",
+      "path": "backgrounds/sunda-tech/bg-02-wayang-cyber.png",
+      "sourceCrop": {
+        "x": 605,
+        "y": 256,
+        "width": 485,
+        "height": 1113
+      }
+    },
+    {
+      "id": "pegunungan-signal",
+      "file": "bg-03-pegunungan-signal.png",
+      "name": "Pegunungan Parahyangan & Gelombang Seluler",
+      "recommendedModule": "dokumenter",
+      "motionPreset": "pan-slow-up",
+      "path": "backgrounds/sunda-tech/bg-03-pegunungan-signal.png",
+      "sourceCrop": {
+        "x": 1133,
+        "y": 256,
+        "width": 486,
+        "height": 1001
+      }
+    },
+    {
+      "id": "kujang-bambu",
+      "file": "bg-04-kujang-bambu.png",
+      "name": "Kujang Cyber & Anyaman Bambu",
+      "recommendedModule": "protektif",
+      "motionPreset": "breathe-center",
+      "path": "backgrounds/sunda-tech/bg-04-kujang-bambu.png",
+      "sourceCrop": {
+        "x": 1662,
+        "y": 256,
+        "width": 486,
+        "height": 1102
+      }
+    },
+    {
+      "id": "ornamen-wireframe",
+      "file": "bg-05-ornamen-wireframe.png",
+      "name": "Ornamen Etnik Sunda & Interface Wireframe",
+      "recommendedModule": "keputusan",
+      "motionPreset": "drift-subtle",
+      "path": "backgrounds/sunda-tech/bg-05-ornamen-wireframe.png",
+      "sourceCrop": {
+        "x": 2191,
+        "y": 256,
+        "width": 486,
+        "height": 1105
+      }
+    }
+  ]
+}

@@ -47,7 +47,43 @@
     { "id": "battery", "kind": "lucide", "defaultLabel": "Baterai", "role": "good", "modules": [1, 4, 5] },
     { "id": "cpu", "kind": "lucide", "defaultLabel": "Chip", "role": "data", "modules": [1, 4] },
     { "id": "alert", "kind": "lucide", "defaultLabel": "Peringatan", "role": "error", "modules": [3, 4, 5] },
-    { "id": "check", "kind": "lucide", "defaultLabel": "Aman", "role": "good", "modules": [1, 3, 4] }
+    { "id": "check", "kind": "lucide", "defaultLabel": "Aman", "role": "good", "modules": [1, 3, 4] },
+    {
+      "id": "talking-head-sunda-rig",
+      "kind": "hero",
+      "file": "hero/talking-head-sunda/meta.json",
+      "defaultLabel": "Narator Sunda (Rig Modular 3 Iket × 3 Ekspresi)",
+      "role": "user",
+      "modules": [1, 4, 5],
+      "notes": "Rig 4 layer 512x512 RGBA di hero/talking-head-sunda/parts/ (head-base, iket-samping|simpul|lilit, mouth-idle|talk|smile, eyes-front|side). Dipakai lewat DynamicNarrator + <TalkingHead /> (default y=1350, size=164, jangkar simetris left=185 / center=420 / right=655). Lip-sync RMS nyata dari vo/amplitude.json (ep:lipsync, hysteresis 0.38/0.24, hold 6f), glide Easing.inOut(Easing.cubic) + moveTo opsional tengah-scene, glanceWindow & bubbleWindow singkat, serta kedip kelopak kulit #B67437 tanpa alis ganda."
+    },
+    {
+      "id": "talking-head-sunda-idle",
+      "kind": "hero",
+      "file": "hero/talking-head-sunda/sunda-idle.png",
+      "defaultLabel": "Narator Sunda (Preset Idle)",
+      "role": "user",
+      "modules": [1, 4, 5],
+      "notes": "512x512 RGBA transparan (iket samping + idle)"
+    },
+    {
+      "id": "talking-head-sunda-talk",
+      "kind": "hero",
+      "file": "hero/talking-head-sunda/sunda-talk.png",
+      "defaultLabel": "Narator Sunda (Preset Bicara)",
+      "role": "user",
+      "modules": [1, 4, 5],
+      "notes": "512x512 RGBA transparan (iket simpul + talk)"
+    },
+    {
+      "id": "talking-head-sunda-smile",
+      "kind": "hero",
+      "file": "hero/talking-head-sunda/sunda-smile.png",
+      "defaultLabel": "Narator Sunda (Preset Senyum)",
+      "role": "user",
+      "modules": [1, 4, 5],
+      "notes": "512x512 RGBA transparan (iket lilit + smile)"
+    }
   ],
   "sfx": [
     {
@@ -79,5 +115,56 @@
       "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan ganti dengan muffled desk thud + sub drop pendek"
     }
   ],
-  "music": []
+  "backgrounds": [
+    {
+      "id": "batik-circuit",
+      "file": "backgrounds/sunda-tech/bg-01-batik-circuit.png",
+      "name": "Batik Parahyangan & Sirkuit Cyber",
+      "resolution": "1080x1920",
+      "modules": [1],
+      "motion": "drift-diagonal + subtle signal pulse via <SundaBackdrop variant='batik-circuit' />"
+    },
+    {
+      "id": "wayang-cyber",
+      "file": "backgrounds/sunda-tech/bg-02-wayang-cyber.png",
+      "name": "Wayang Golek Cepot Cyber",
+      "resolution": "1080x1920",
+      "modules": [5, 1],
+      "motion": "breathe-left + gentle drift via <SundaBackdrop variant='wayang-cyber' />"
+    },
+    {
+      "id": "pegunungan-signal",
+      "file": "backgrounds/sunda-tech/bg-03-pegunungan-signal.png",
+      "name": "Pegunungan Parahyangan & Gelombang Seluler",
+      "resolution": "1080x1920",
+      "modules": [2, 1],
+      "motion": "pan-slow-up + signal glow via <SundaBackdrop variant='pegunungan-signal' />"
+    },
+    {
+      "id": "kujang-bambu",
+      "file": "backgrounds/sunda-tech/bg-04-kujang-bambu.png",
+      "name": "Kujang Cyber & Anyaman Bambu",
+      "resolution": "1080x1920",
+      "modules": [3],
+      "motion": "breathe-center + warm light sweep via <SundaBackdrop variant='kujang-bambu' />"
+    },
+    {
+      "id": "ornamen-wireframe",
+      "file": "backgrounds/sunda-tech/bg-05-ornamen-wireframe.png",
+      "name": "Ornamen Etnik Sunda Minimalis & Dot-Grid",
+      "resolution": "1080x1920",
+      "modules": [1, 4],
+      "motion": "Overlay RGBA transparan (1080x1920, tanpa garis kotak, ornamen sudut 0.80x, busur kiri-bawah 0.82x, opacity 0.92) dirender di depan dot-grid bergerak (#E6E2D8) via <SundaBackdrop variant='ornamen-wireframe' />"
+    }
+  ],
+  "music": [
+    {
+      "id": "edukasi-lofi-kalimba-98bpm",
+      "file": "music/edukasi-lofi-kalimba-98bpm.wav",
+      "name": "Warm Lo-Fi Kalimba & Electric Piano (98 BPM)",
+      "bpm": 98,
+      "modules": [1, 4, 5],
+      "notes": "Self-composed Cmaj9-Am9-Fmaj7-G6 warm pluck groove dengan vocal-clarity carve -4dB @ 2.2kHz; gunakan musicVolume 0.08-0.10 (-22 s.d. -25 dB di bawah VO)"
+    }
+  ]
 }
