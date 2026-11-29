@@ -20,10 +20,10 @@ Before creating any visual component, read `assets/catalog.json` and `explainer-
 2. **Tier 2 — Single Icon Library (`lucide-react` via `registry.tsx`)**:
    - One uniform stroke (`STROKE = 2.5` or module spec). Never mix icon packs.
    - Map generic IDs (`guard`, `shield`, `lock`, `cloud`, `database`) -> never hardcode episode-specific names like `"HP abang"` in `registry.tsx`.
-3. **Tier 3 — Lottie (`assets/lottie/`) & Local Hero Art (`assets/hero/`)**:
-   - Only for real-world complex objects that cannot be simplified geometrically.
-   - Store files in root `assets/lottie/` or `assets/hero/` (accessed by Remotion via `staticFile("_shared/lottie/...")` or `staticFile("_shared/hero/...")` through the `episodes/_shared` symlink).
-   - For AI-generated hero images (e.g., Draw Things on M2), record prompt, seed, and style preset alongside the asset.
+3. **Tier 3 — Lottie (`assets/lottie/`), Local Hero Art (`assets/hero/`), & Motion-Friendly Backgrounds (`assets/backgrounds/`)**:
+   - Only for real-world complex objects, character puppet rigs, or recurring layered backdrops that cannot be simplified geometrically.
+   - Store files in root `assets/lottie/`, `assets/hero/`, or `assets/backgrounds/` (accessed by Remotion via `staticFile("_shared/lottie/...")`, `staticFile("_shared/hero/...")`, or `staticFile("_shared/backgrounds/...")` through the `episodes/_shared` symlink).
+   - For AI-generated hero/background images (e.g., Draw Things on M2 or image generator), record prompt, seed, and style preset alongside the asset, and prefer grid-free RGBA overlays when layering over animated dot-grids.
 
 ## Steps
 1. Read `[ASSET GAP]` items from `episodes/<dir>/storyboard.md` and read [asset-guidelines.md](./references/asset-guidelines.md) if adding a new primitive or external file.
@@ -31,9 +31,9 @@ Before creating any visual component, read `assets/catalog.json` and `explainer-
 3. Implement the smallest reusable unit:
    - Icon-only gap -> add `lucide-react` mapping in `explainer-engine/src/primitives/registry.tsx`.
    - New parametric primitive/scene (only if >= 3 episodes need it) -> invoke `remotion-best-practices` and implement in `src/primitives/` or `src/scenes/`.
-   - External Lottie/Hero -> save under `assets/lottie/` or `assets/hero/`.
+   - External Lottie/Hero/Background -> save under `assets/lottie/`, `assets/hero/`, or `assets/backgrounds/`.
 4. **Register & Audit**:
-   - Add entry to `assets/catalog.json` (`objects[]`).
+   - Add entry to `assets/catalog.json` (`objects[]` or `backgrounds[]`).
    - Add source, URL, and commercial license proof to `assets/LICENSES.md`.
 5. Run `cd explainer-engine && npm run typecheck` to confirm zero build errors.
 

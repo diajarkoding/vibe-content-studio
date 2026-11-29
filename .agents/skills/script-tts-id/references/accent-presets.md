@@ -3,8 +3,12 @@
 Use `id-natural` unless `brief.md` specifies a regional preset. Always run the **National Ear Test**: if removing regional particles leaves the sentence broken, rewrite it.
 
 ## 1. `id-natural` (Default National Conversational)
-- **Characteristics**: Warm, smart, everyday Indonesian (`kamu`, `nggak`, `kok`) without slang overkill (`lu/gue` avoided unless Modul 5 intentional).
-- **Pacing**: Conversational 145-165 WPM; crisp consonants, natural micro-pauses on commas.
+- **Characteristics**: Warm, smart, **spoken** everyday Indonesian (`kamu`, `nggak`, `kok`, `bayangin`, `habis`, `lagi`, `kayak`, `bikin`, `biarin`, `sama`) without slang overkill (`lu/gue` avoided unless Modul 5 intentional) and **without** stiff bookish prose.
+- **Spoken-vs-Bookish Rules (Ramah Lidah)**:
+  - Drop heavy affixes (`me-kan`, `di-kan`, `-kannya`) in favor of light active verbs: *menidurkannya* -> *langsung tidur*, *menyuruhnya membereskan* -> *suruh dia simpan*, *mengatur secara otomatis* -> *atur otomatis*, *menaruh* -> *taruh*, *membiarkan* -> *biarin*.
+  - Replace written connectors: *Baik A maupun B* -> *Di A atau B*, *X adalah Y* -> *X itu ibarat Y*, *Proses inilah yang...* -> *Kerja ekstra ini yang bikin...*.
+  - Eliminate consonant clusters that trip the tongue (`kan-kar-kan`, `ks-mny`, `k-rj-k-r`).
+- **Pacing**: Relaxed conversational 150-160 WPM; smooth effortless phrasing, natural micro-pauses on commas.
 
 ## 2. `sunda-priangan` (Bandung & Tasikmalaya Warm Lilt)
 Source: `research/aksen-sunda-vo.md`. Accent lives in **prosody/melody + light particles**, NEVER in changing `F`/`V` to `P` (avoid comedy caricature).

@@ -9,7 +9,10 @@ Use this exact structure in the `## Google AI Studio (Gemini TTS)` section of `t
    - Reactions/Delivery: `[chuckle]`, `[sigh]`, `[whispers]`, `[excited]`
    - Multi-speaker overlap (if 2 speakers): `|reaction|`
 3. **Punctuation**: Use extra commas to trigger micro-breath phrasing and rising mid-clause intonation (critical for Sunda Priangan lilt). Avoid overloading tags (max 1-2 per scene).
-4. **Locale**: Set `language_code` to `id-ID` (or `en-US` for `en-global`).
+4. **Locale & Pronunciation Normalization**:
+   - Set `language_code` to `id-ID` (or `en-US` for `en-global`).
+   - Write `HP` as `hape` in `ttsText` so Gemini TTS pronounces it consistently and naturally (keep `HP` clean in `vo`).
+   - Keep English tech terms (`recent apps`, `swipe`, `Android`, `iPhone`, `RAM`, `CPU`, `error`) relaxed and natural—never over-enunciated.
 
 ## English Style Prompt Templates by Module & Accent
 

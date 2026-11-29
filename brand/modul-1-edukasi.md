@@ -13,12 +13,14 @@ Terang, jernih, ramah, "oh, ternyata begitu". Wajah utama channel. Gaya flat ill
 
 | Aspek | Nilai |
 | --- | --- |
-| Latar | paper `#F7F8FA`, atau gradasi halus `#F7F8FA` → `#E9EEFF` |
+| Latar | paper editorial hangat `#F6F4EF` + dot-grid `#E6E2D8` + backdrop default `<SundaBackdrop variant="ornamen-wireframe" />` (overlay RGBA ornamen di depan dot-grid) |
 | Aksen | brand `#3D7BFF` + accent `#FFC531` untuk kata kunci |
 | Warna komponen HP | Palet tetap per komponen agar konsisten antar video: chip ungu `#7C5CFF`, baterai hijau `#22A06B`, sinyal biru muda `#4CC3FF`, memori oranye `#FF8A3D` |
 | Font tambahan | Tidak ada, pakai inti saja |
-| Bentuk | Sudut membulat radius 24-32 px, stroke 6 px, ikon gaya filled, tanpa garis luar hitam |
-| Kedalaman | Bayangan lembut 1 lapis (blur 24 px, opasitas 12%). Tanpa tekstur. |
+| Bentuk | Gaya clean editorial neo-brutalism: sudut membulat radius 24-32 px, garis luar tegas `#14171F` (4-6 px) untuk kartu/pil agar kontras tinggi di layar HP |
+| Kedalaman | Bayangan keras editorial (`5px 5px 0 #14171F`) untuk kartu/pil; bayangan oval lantai lembut khusus `<TalkingHead />` |
+| BGM default | `assets/music/edukasi-lofi-kalimba-98bpm.wav` (`98 BPM`, vocal-carve `-4 dB @ 2,2 kHz`, `musicVolume: 0.085` + ducking otomatis) |
+| Narator default | `<TalkingHead />` Sunda (`iket: "simpul"`, `y = 1350`, `size = 164`, lip-sync RMS nyata + gerak kontekstual `left/center/right` halus) |
 
 ## Layout
 

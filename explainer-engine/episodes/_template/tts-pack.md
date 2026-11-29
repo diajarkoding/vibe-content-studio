@@ -7,44 +7,45 @@
 ```text
 Audio Profile & Director's Notes:
 You are a 25-30 year old Indonesian tech explainer narrator.
-Tone: Bright, curious, warm, and encouraging. Pace: medium-conversational (~150 WPM) with subtle curiosity lift on questions.
-Accent: Natural, modern Indonesian cadence with clear standard pronunciation and warm conversational rhythm.
+Tone: Casual, warm, curious, and natural—like chatting with a friend over coffee.
+Pace: Relaxed conversational speed (around 150-160 WPM) with natural breath pauses.
+Accent: Modern everyday Indonesian cadence with smooth, effortless phrasing.
 Delivery Rules:
-- Keep technical terms clearly articulated.
-- Treat commas (,) as short breath pauses; treat ellipses (...) as gentle emphasis right before a reveal.
-- Sound like a smart, humble friend explaining something over coffee—never like a TV ad.
+- Keep English tech terms natural and relaxed, not over-enunciated.
+- Treat commas (,) as light, natural micro-pauses; treat ellipses (...) as gentle emphasis right before a reveal.
+- Never sound like a news anchor or TV ad.
 ```
 
 **Transcript (`ttsText`):**
 ```text
 [Scene 01]
-HP temanmu lagi tidur. <short pause> Tapi pesanmu sampai kurang dari sedetik. Kok bisa?
+Hape temanmu lagi tidur. <short pause> Tapi pesanmu sampai kurang dari sedetik. Kok bisa?
 
 [Scene 02]
-Pesanmu tidak langsung ke HP temanmu. Ia mampir dulu, ke server.
+Pesanmu nggak langsung ke hape temanmu. Dia mampir dulu, ke server.
 
 [Scene 03]
-Bayangkan satpam kompleks yang menerima paket, <short pause> lalu mengetuk pintu.
+Bayangin satpam kompleks yang terima paket, <short pause> lalu ketuk pintu.
 
 [Scene 04]
-Jadi lain kali HP-mu bergetar, itu satpam yang mengetuk.
+Jadi lain kali hapemu bergetar, itu satpam yang lagi ketuk pintu.
 ```
 
 ## ElevenLabs (v3)
 **Voice Settings (English):**
-`Model: Eleven v3 | Stability: 45% | Similarity: 75% | Style Exaggeration: 10% | Speed: 1.02`
+`Model: Eleven v3 | Stability: 40% | Similarity: 75% | Style Exaggeration: 12% | Speed: 1.00`
 
 **Script (`ttsText`):**
 ```text
 [Scene 01]
-[curious] HP temanmu lagi tidur. [pause] Tapi pesanmu sampai kurang dari sedetik. Kok bisa?
+[curious] Hape temanmu lagi tidur. [pause] Tapi pesanmu sampai kurang dari sedetik. Kok bisa?
 
 [Scene 02]
-Pesanmu tidak langsung ke HP temanmu. Ia mampir dulu ke server.
+Pesanmu nggak langsung ke hape temanmu. Dia mampir dulu ke server.
 
 [Scene 03]
-[warmly] Bayangkan satpam kompleks yang menerima paket... lalu mengetuk pintu.
+[warmly] Bayangin satpam kompleks yang terima paket... lalu ketuk pintu.
 
 [Scene 04]
-Jadi lain kali HP-mu bergetar, itu satpam yang mengetuk.
+Jadi lain kali hapemu bergetar, itu satpam yang lagi ketuk pintu.
 ```

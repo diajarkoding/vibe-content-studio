@@ -84,11 +84,11 @@ Contekan saat membuka proyek video baru.
 | Humor | Analogi, personifikasi | Ironi kering | Tipis, ke penipu saja | Relatable, self-deprecating | Paling bebas |
 | Maks. SFX humor | 2 | 1-2 | 1 | 3 | 4-5 |
 
-Yang selalu sama di kelima modul: logo, Plus Jakarta Sans + Inter, gaya caption, warna brand `#3D7BFF` di caption dan progress bar, safe zone, sonic logo, suara narator, dan −14 LUFS.
+Yang selalu sama di kelima modul: logo, Plus Jakarta Sans (hook + caption) + JetBrains Mono, gaya caption (stabilo `accent`, satu baris, maks 3 kata), warna brand `#3D7BFF` di progress bar, safe zone + pemetaan zona, sonic logo, suara narator, dan −14 LUFS.
 
 ## Sinkronisasi dengan engine saat ini
 
-Aturan dasar (safe zone ketat `x 65-940, y 270-1250`, schema `module`, caption) sudah tersinkronkan dengan `explainer-engine`. Beberapa penyesuaian tema lanjutan per modul masih berupa opsi:
+Aturan dasar (safe zone ketat `x 65-940, y 270-1250`, [pemetaan zona](inti-brand.md#pemetaan-zona-layar-916), schema `module`, caption) sudah tersinkronkan dengan `explainer-engine` (`src/theme/tokens.ts` → `safeZone`, `zones`). Beberapa penyesuaian tema lanjutan per modul masih berupa opsi:
 
 | Hal | Engine sekarang | Brand kit | Catatan |
 | --- | --- | --- | --- |
@@ -101,7 +101,7 @@ Aturan dasar (safe zone ketat `x 65-940, y 270-1250`, schema `module`, caption) 
 
 1. **Pasang tema per modul (`themes/<modul>.ts`) ke engine atau tidak.** Saat ini palet dasar engine sudah mendukung `good`, `warn`, `brand`, dan `accent`; override latar terang/kertas per modul bisa ditambahkan bertahap.
 2. **Biru memikul empat arti** (brand, data di modul 1, "wajib" di modul 3, kubu A di modul 4), sedangkan prinsip kit menyatakan arti warna tidak boleh membingungkan. Opsi: kubu A di modul 4 memakai warna lain (mis. ungu `#7C5CFF`), atau biru modul 1 dijadikan "data" saja dan diberi label.
-3. **Tiga keluarga font di satu frame.** Hook (Plus Jakarta Sans), caption (Inter), dan angka (JetBrains Mono) bisa tampil bersamaan di modul 4 dan 5, padahal aturannya maksimal dua. Opsi: caption memakai Plus Jakarta Sans Bold sehingga cuma dua keluarga, atau aturan dilonggarkan untuk mono.
+3. ~~Tiga keluarga font di satu frame.~~ **Selesai:** caption memakai Plus Jakarta Sans Bold, jadi hook + caption satu keluarga dan angka JetBrains Mono keluarga kedua.
 4. **Tempo visual vs blueprint.** Blueprint (A3) menyarankan perubahan visual tiap 1,5-3 detik `[ESTIMASI]`; modul 2 dan 3 memakai 3-5 dan 3-4 detik. Sudah dikompromikan dengan gerak kamera di dalam visual; evaluasi lewat retensi setelah 10-15 video.
 5. **Durasi ± 45 detik** vs target blueprint 50-65 detik dan saran durasi per platform (25-58 detik) di [strategi](../research/hp-gadget/strategi.md). Struktur fase di modul diperlakukan sebagai proporsi, bukan batas mutlak.
 6. **Suara narator tetap belum dipilih.** Kit mensyaratkan satu suara untuk Indonesia dan satu untuk Inggris. Arah aksen (Sunda Priangan) dan keputusan persona ada di [aksen-sunda-vo](../research/aksen-sunda-vo.md#9-keputusan-terbuka).

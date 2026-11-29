@@ -24,9 +24,15 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
    - **Visual Objects / Nodes**: pick **only** IDs listed in `assets/catalog.json`. If a label needs episode context (e.g., `"HP abang"`), specify `nodeLabels` override instead of requesting a new primitive.
    - **Motion & Camera**: follow the Brand Module's camera rule (`drift`, `zoom-in`, `pan`, `punch-in`) and visual change cadence (1.5-3s per visual beat; no static frame > 4s).
    - **Max Elements**: <= 3 simultaneous labels; <= 3 moving elements at once; **zero logos/intro in first 3 seconds**.
+   - **Background & TalkingHead Choreography**: pick `background` from `assets/catalog.json` (`backgrounds[]`; Module 1 default: `ornamen-wireframe`, RGBA overlay rendered in front of dot-grid). Plan contextual `narratorCue` (`position: left|center|right` at symmetric safe X `185 / 420 / 655`, `y = 1350`, `size = 164`): use optional mid-scene `moveTo: { position, atRatio }` when two-card focus shifts, hold calmly (`center`) on dense multi-step diagrams, and keep `glanceWindow` + `bubbleWindow` brief on punchlines only.
 3. **Strict Safe Zone Check (`1080x1920`)**:
    - Active visual & headline bounds: **`x: 65-940` (width 875), `y: 270-1250`**.
-   - Burned-in caption band: **`y: 970-1200`** (keep lower diagram elements above `y = 970` or centered cleanly so subtitles never collide).
+   - Zone map ([inti-brand.md](../../../brand/inti-brand.md#pemetaan-zona-layar-916)): headline stays as a stable chip at `y ~282` without mid-scene shrink layout shift (`mode="hero"` only on `OutroLoop`); main visual in **`y: 430-1120`, centered `y ~790`** (scale each visual up to `min(1.3, 875/width)`); caption one line, <=3 words / 20 chars, **`y: 1130-1245`**; `y > 1250` background only (measured exception for companion `<TalkingHead />` at `y = 1350`, ~105 px below caption); keep **`x <= 920` for `y >= 800`** (right-rail icons).
+   - Plan the visual hierarchy: the correct / recommended option must be the sharpest and largest; wrong options or exceptions are dimmer. Never leave a large near-empty panel. Keep micro labels `>= 22-26 px`, never place yellow text on plain white, and keep visual states 100% synced to VO numbers/events.
+   - Reveal order: a label must not appear on screen before the VO explains it (e.g. no `(RAM)` on the analogy before the "meja = RAM" line).
+   - One name per thing: on-screen label, `vo`, and `episode.json` must use the same term (not "gudang arsip" vs "gudang berkas").
+   - Examples must survive an expert comment: no app that is a known exception (e.g. Maps/navigation keeps running in background) as the "frozen" example; no over-precise numbers (use relative bars instead of `CPU 95%`); avoid jargon for S1/S2 viewers (`cold start` -> "mulai dari nol").
+   - Add a beat map: key words (from `captions.json`) -> visual events (e.g. "buang" -> cards fly out one by one). A scene with only 2-3 events over 10s needs more beats.
 4. **Assign Audio Cue Slots**:
    - Mark exact visual triggers (`element_appear`, `packet_arrive`, `error_strike`, `punchline`) and choose **organic/tactile Foley categories** (not generic beep).
    - Enforce **Maks. SFX Humor** from `brand/README.md`: Modul 1 (`<=2`), Modul 2 (`1-2`), Modul 3 (`<=1`), Modul 4 (`<=3`), Modul 5 (`4-5`).
@@ -40,9 +46,9 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
 ```markdown
 # Storyboard · <epXXX> · Modul <1-5>
 
-| # | Scene Type | onScreen (<=40) | Visual / Nodes / Analogy (from catalog) | Camera & Beat | Audio Cue Slot | Safe Zone |
-| --- | --- | --- | --- | --- | --- | --- |
-| 01 | HookTitle | ... | object: `phone` (state: `sleep`) | Frame 1 active, drift | `accent` @ 1.8s | OK (y>=280) |
+| # | Scene Type | onScreen (<=40) | Visual / Nodes / Analogy (from catalog) | Camera & Beat (keyword -> event) | Narrator & BG | Audio Cue Slot | Zone (chip, stage y, caption) |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| 01 | HookTitle | ... | object: `phone` (state: `sleep`) | Frame 1 active, drift | `center`, `ornamen-wireframe` | `accent` @ 1.8s | OK (y>=280) |
 
 ## Asset & Audio Gaps
 - Visual gaps: <none | list + 3-episode rule verdict>

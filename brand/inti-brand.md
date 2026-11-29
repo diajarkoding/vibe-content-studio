@@ -54,17 +54,19 @@ Ukuran teks terkecil channel 44-60 px bold, jadi hampir semua teks masuk kategor
 | --- | --- | --- | --- |
 | Hook / judul | Plus Jakarta Sans | ExtraBold 800 | 96-120 px |
 | Subjudul / label | Plus Jakarta Sans | Bold 700 | 56-72 px |
-| Caption narasi | Inter | Bold 700 | 60-68 px |
+| Caption narasi | Plus Jakarta Sans | Bold 700 | 56 px, satu baris |
 | Angka, spesifikasi, kode | JetBrains Mono | Medium 500 | 44-56 px |
 
-Modul hanya boleh menambah satu font aksen (misalnya serif untuk dokumenter). Maksimal dua keluarga font di layar dalam satu waktu. *Catatan perapian:* hook, caption, dan angka di satu frame berarti tiga keluarga; lihat [keputusan terbuka](README.md#keputusan-terbuka).
+Modul hanya boleh menambah satu font aksen (misalnya serif untuk dokumenter). Maksimal dua keluarga font di layar dalam satu waktu. Caption memakai Plus Jakarta Sans (bukan Inter) sehingga hook + caption = satu keluarga, dan angka mono jadi keluarga kedua (keputusan terbuka 3 selesai).
 
 ## Caption (subtitle terbakar)
 
 - **Kecepatan baca:** BBC menyarankan 160-180 kata per menit (≈ 0,33-0,38 detik per kata). Netflix membatasi 17 karakter per detik untuk program dewasa. Kata Bahasa Indonesia rata-rata lebih panjang (± 7-8 karakter), sehingga batas 17 karakter/detik setara ± 0,45 detik per kata. Pakai batas yang lebih ketat: **≤ 17 karakter/detik**.
-- **Per baris:** standar Netflix 42 karakter berlaku untuk layar lebar. Pada 60-68 px bold di lebar aman 875 px, satu baris hanya muat ± 22-24 karakter `[ESTIMASI]`; ukur dengan `measureText` Remotion sebelum menetapkan angka. Maksimal 2 baris. Untuk short-form, potong per 2-5 kata dan highlight kata yang sedang diucapkan.
-- **Posisi:** sepertiga bawah zona aman (y ≈ 970-1250), tidak pernah di area tombol aplikasi.
-- **Gaya tetap di semua modul:** Inter Bold putih, outline atau bayangan gelap, kata aktif berwarna brand.
+- **Satu baris, maks 3 kata / 20 karakter per halaman.** Pada 56 px bold, 20 karakter masih nyaman di dalam lebar aman 875 px tanpa membungkus ke baris kedua sekaligus mencegah frasa umum Bahasa Indonesia (mis. `"Hobi bersih-bersih"`) terpotong terlalu pendek. Potong di tanda baca (`. , ? ! ; :`) dan di jeda audio > 150 ms; jangan memotong di tengah frasa ("ekstra ini yang", "kalau aplikasinya" = salah).
+- **Teks di-`trim()` sebelum render.** Token `captions.json` boleh berawalan spasi, tetapi renderer yang mengatur jarak antar-kata. Tidak boleh ada spasi ganda.
+- **Jeda audio = jeda caption.** Halaman hilang ± 220 ms setelah kata terakhir selesai, tidak menunggu halaman berikut. Highlight harus jatuh pada kata yang sedang terdengar (selisih > 100 ms sudah terasa janggal); timestamp wajib dari forced alignment pada audio final, bukan dibagi rata per kalimat.
+- **Posisi:** satu baris, bawah-rata ke batas zona aman (band y 1130-1245, baris berada di y ≈ 1170-1245). Dekat dengan visual utama supaya mata tidak melompat; tidak turun ke y > 1250 karena di sana ada deskripsi/username Reels. Detail: [Pemetaan zona](#pemetaan-zona-layar-916).
+- **Gaya tetap di semua modul:** Plus Jakarta Sans Bold ink dengan halo terang; kata aktif = stabilo `accent` `#FFC531` dengan teks ink (11,8:1) dan outline + bayangan keras. **Oranye (`user`/RAM) tidak boleh dipakai untuk highlight caption**; oranye hanya bermakna RAM / pengguna / meja kerja, jadi tidak bentrok dengan visual.
 
 ## Layout dan safe zone
 
@@ -76,6 +78,29 @@ UI aplikasi menutupi bagian atas, bawah, dan kanan video, dan besarnya berbeda t
 | Instagram Reels | 270 px | 670 px | 65 px | 120 px |
 
 **Aturan channel** (ambil yang paling ketat dari keduanya): teks dan objek penting hanya di area **x 65-940 px, y 270-1250 px**. Di luar area itu hanya latar dan dekorasi. YouTube Shorts punya rel tombol kanan yang lebih lebar, jadi jaga sisi kanan tetap kosong. Angka ini bisa berubah saat aplikasi diperbarui. Remotion punya overlay Social Safe Zones untuk mengeceknya saat preview.
+
+**Batas bawah y 1250 tetap dipertahankan.** Angka TikTok (bawah 480 px) saja akan mengizinkan informasi sampai y 1440, tetapi Reels (bawah 670 px) mulai menutup di y 1250. Memakai y 1250-1450 berarti kehilangan satu platform, jadi area itu hanya untuk latar. Cek ulang dengan template resmi tiap platform bila channel hanya menarget satu platform.
+
+### Pemetaan zona layar 9:16
+
+Satu sumber di kode: `zones` di `explainer-engine/src/theme/tokens.ts`. Semua scene memakai zona yang sama; jangan menaruh elemen di luar peruntukannya.
+
+| Zona | Rentang y | Isi | Aturan |
+| --- | --- | --- | --- |
+| Atas (UI search/tab) | 0-270 | Kosong | Tidak ada teks atau objek |
+| Headline | 270-420 | Judul `onScreen` | Chip stabil 40 px di y ≈ 282 tanpa *layout shift* mengecil di tengah scene (`OutroLoop` boleh memakai `mode="hero"` 66-76 px; `Analogy` & `OutroLoop` mendukung `onScreen`) |
+| Visual utama (stage) | 430-1120 | Satu ide per frame | Pusat visual di **y ≈ 790** (sedikit di atas tengah). Skala visual `fit = min(1,3; 875 / lebar asli)`: visual yang sudah selebar zona aman (mis. `office-runner`, `auto-vs-error`) tidak diperbesar, hanya digeser ke pusat |
+| Caption | 1130-1245 | Satu baris, maks 3 kata / 20 karakter | Bawah-rata ke y 1245 |
+| Ambient | 1250-1920 | Hanya latar (+ pengecualian TalkingHead) | Gradien gelap halus 0 → 25% dari y 1500 ke 1920 supaya teks putih UI platform tetap terbaca di latar terang `#F6F4EF`. Tanpa informasi teks/diagram; pengecualian terukur hanya untuk avatar pendamping non-informasional `<TalkingHead />` di `y = 1350` (`size = 164`, jangkar X simetris `left 185 / center 420 / right 655`, jarak napas ~105 px di bawah caption, bebas rel kanan `920`) |
+| Rel kanan | x > 920 untuk y ≥ 800 | Kosong | Paruh bawah dijaga x ≤ 920 (ikon like/comment/share). Paruh atas boleh sampai x 940 |
+
+Aturan turunan:
+
+- **Stage tidak boleh didominasi blok kosong.** Panel besar yang hampir kosong menarik mata ke area tanpa informasi; isi dengan beat visual atau kecilkan panelnya.
+- **Hierarki visual = jawaban benar paling tajam.** Opsi benar/disarankan memakai kontras, saturasi, dan ukuran penuh; opsi yang salah atau pengecualian lebih redup/kecil. Kartu jawaban benar tidak boleh tampak nonaktif.
+- **Satu warna, satu arti** berlaku juga ke caption: lihat aturan caption di atas.
+- **Kontras & keterbacaan label mikro:** label/badge mikro minimal `22–26 px`; kuning `accent` tidak pernah dipakai sebagai teks di atas putih polos (wajib latar gelap/pil kontras).
+- **Sinkronisasi state visual dengan narasi:** status indikator (mis. baterai normal hijau → drop merah, kartu hilang dari layar) harus berubah tepat saat angkanya berubah & disebut VO.
 
 ## Motion token (30 fps)
 

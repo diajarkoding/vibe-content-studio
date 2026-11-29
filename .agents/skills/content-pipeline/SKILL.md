@@ -23,11 +23,11 @@ Inspect `explainer-engine/episodes/<dir>/` first and start from the earliest mis
 | --- | --- | --- | --- | --- |
 | 1. Ide Konten | [content-ideation](../content-ideation/SKILL.md) | Topic or idea bank row | `brief.md` | Module 1-5 + 1 analogy + fact-check list |
 | 2. Naskah & TTS | [script-tts-id](../script-tts-id/SKILL.md) | `brief.md` | `naskah.md`, `tts-pack.md` | Gate 1: read-aloud check, <=12 words/sentence, clean `vo` vs `ttsText` |
-| 2b. Generate/Record VO | (External / `ep:vo`) | `tts-pack.md` | `vo/scene-NN.wav` | Normalized `-14 LUFS`, real voice (not `say` for final) |
-| 3. Storyboard | [motion-storyboard](../motion-storyboard/SKILL.md) | `naskah.md`, `assets/catalog.json` | `storyboard.md` | Strict safe zone `x 65-940, y 270-1250`, 3-episode rule check |
+| 2b. Generate/Record VO | (External / `ep:vo`) | `tts-pack.md` | `vo/scene-NN.wav` | Normalized `-14 LUFS`, True Peak `<= -1.0 dBFS` via `--trim-silence` (not `say` for final) |
+| 3. Storyboard | [motion-storyboard](../motion-storyboard/SKILL.md) | `naskah.md`, `assets/catalog.json` | `storyboard.md` | Strict safe zone `x 65-940, y 270-1250`, contextual `narratorCue` & `background`, 3-episode rule check |
 | 4. Reusable Assets | [reusable-assets](../reusable-assets/SKILL.md) | Asset gaps in `storyboard.md` | `primitives/*`, `assets/catalog.json`, `assets/LICENSES.md` | Skip if zero asset gaps; commercial license logged |
 | 5. Audio Anti-AI | [audio-curation-anti-ai](../audio-curation-anti-ai/SKILL.md) | `storyboard.md`, `brief.md` | Audio cue plan, `assets/music/*` or `sfx/*`, `assets/LICENSES.md` | Anti-AI-slop check, SFX humor cap respected |
-| 6. Pembuatan Konten | [content-production](../content-production/SKILL.md) | `naskah.md`, `storyboard.md`, `vo/*.wav` | `episode.json`, `captions.json`, `out/<id>-9x16.mp4`, `publishing/captions/<dir>.md` | `ep:json --validate` -> `ep:captions` -> Still/Preview QC -> `ep:render` |
+| 6. Pembuatan Konten | [content-production](../content-production/SKILL.md) | `naskah.md`, `storyboard.md`, `vo/*.wav` | `episode.json`, `vo/amplitude.json`, `captions.json`, `out/<id>/<id>-9x16.mp4` (+ `out/<id>/qc/`), `publishing/captions/<dir>.md` | `ep:json --validate` -> `ep:lipsync` -> `ep:captions` -> Still/Preview QC -> `ep:render` |
 
 ## Rules for Token & Hardware Efficiency
 1. **Load only the active stage's skill** and its required `references/` file. Do not preload downstream skills until needed.

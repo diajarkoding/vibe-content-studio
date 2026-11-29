@@ -12,8 +12,8 @@ Reads `explainer-engine/episodes/<dir>/brief.md` + **only** the matching `brand/
 
 ## Critical Pipeline Rule: Dual Text Separation (`vo` vs `ttsText`)
 `explainer-engine/scripts/ep-captions.ts` replaces Whisper words directly with `scenes[].vo`.
-- **`vo` (in `naskah.md` & `episode.json`)**: Standard Indonesian spelling (`ejaan baku`), no `...`, no phonetic spelling (`iyah`, `gituh`), no `[chuckle]` or `<short pause>` tags.
-- **`ttsText` (in `tts-pack.md` & optional `episode.json`)**: Contains natural pauses, rhythmic commas, phonetic softening (when appropriate), and platform-specific inline vocal/audio tags.
+- **`vo` (in `naskah.md` & `episode.json`)**: **Natural spoken Indonesian** (bahasa lisan santai yang ramah lidah, **bukan** bahasa tulis/buku yang kaku) with clean, readable spelling for subtitles—no `...`, no phonetic spelling (`hape`, `batre`, `si-pi-yu`, `iyah`, `gituh`), no `[chuckle]` or `<short pause>` tags. Everyday spoken words like `bayangin`, `habis`, `lagi`, `kayak`, `bikin`, `biarin`, `ibarat` are **encouraged** in `vo`.
+- **`ttsText` (in `tts-pack.md` & optional `episode.json`)**: Contains natural pauses, rhythmic commas, phonetic pronunciation helpers (`HP` -> `hape`, and for ElevenLabs `baterai` -> `batre`, `CPU` -> `si-pi-yu`), and platform-specific inline vocal/audio tags.
 
 ## Steps
 1. **Load Minimal Context**:
@@ -24,9 +24,13 @@ Reads `explainer-engine/episodes/<dir>/brief.md` + **only** the matching `brand/
    - Use 3 different gap angles (Paradoks / Skala / Tersembunyi / Ternyata) with a familiar everyday object. Recommend the strongest 1 and mark it.
 3. **Write Body (120-180 words for 50-75s, 1 line = 1 scene = 1 VO file)**:
    - Structure: Hook -> everyday anchor -> core constraint -> naive solution fails -> 2-3 mini-reveals -> scale number -> payoff/reframe -> loop/CTA.
-   - **Anti-AI Prose Guardrails**:
+   - **Anti-AI Prose & Spoken-Indonesian (Ramah Lidah) Guardrails**:
      - Ban: `"di era digital"`, `"mari kita"`, `"tentunya"`, `"sangat penting"`, `"dunia teknologi"`, `"tak hanya itu"`, `"menariknya"`, `"bukan X tapi Y"` templates, triple-negation lists, and long em-dashes (`—`).
-     - Sentence length <= 12 words, address viewer as `"kamu"`, write `"HP"` (not `"hape"` in `vo`).
+     - **Avoid stiff bookish prose (bahasa tulis):**
+       - Cut heavy stacked affixes (`me-kan`, `di-kan`, `-kannya`, e.g. *otomatis menidurkannya*, *menyuruhnya membereskan*, *mengatur memori secara otomatis*) -> replace with light spoken verbs (*langsung tidur*, *suruh dia simpan*, *atur memori otomatis*).
+       - Cut bookish connectors/fillers (*Baik X maupun Y*, *adalah*, *inilah yang*, *secara otomatis*, *menyedot tenaga*) -> use spoken rhythm (*Di X atau Y*, *ibarat*, *ini yang bikin*, *otomatis*, *bikin cepat habis*).
+       - **Read-Aloud / Anti-Tongue-Twister Check:** Catch adjacent consonant collisions (e.g. `kan-kar-kan` in *"Bayangkan karyawan kantor"*, `ks-mny` in *"refleks menyapu"*, `k-rj-k-r` in *"kerja keras"*) and simplify them so a human narrator never stumbles on mic.
+     - Sentence length <= 12 words, cut to natural breath phrasing, address viewer as `"kamu"`, write `"HP"` in `vo` (and `"hape"` in `ttsText`).
      - Introduce technical terms **only after** the analogy is understood.
      - Optional humor: max 1 (or 2 if one is in Outro) following `research/hp-gadget/humor-pola.md`; target scammers/systems/self, never victims.
 4. **Apply Accent / Dialect Layer (if preset != `id-natural`)**:
@@ -40,6 +44,7 @@ Reads `explainer-engine/episodes/<dir>/brief.md` + **only** the matching `brand/
 ## Gate 1 Checklist (Verify before moving to Stage 2b/3)
 - [ ] Total word count fits target duration (120-180 words for 50-75s; ~90-120 for 45s).
 - [ ] Every sentence <= 12 words; zero banned AI filler phrases.
+- [ ] **Read-aloud test passed:** sounds like natural spoken Indonesian (no stacked `me-kan-nya` affixes, no bookish `Baik X maupun Y` / `adalah`, no consonant tongue-twisters).
 - [ ] Every number/claim has a source link in `naskah.md`.
-- [ ] `vo` column is 100% clean standard spelling (no tags/ellipses/phonetic spellings).
+- [ ] `vo` column is clean & readable for captions (natural spoken words OK, zero tags/ellipses/phonetic spellings like `hape`/`batre`/`si-pi-yu`).
 - [ ] English Style Prompt in `tts-pack.md` matches the Brand Module tone and accent preset without caricature rules (e.g. never turning F/V into P).
