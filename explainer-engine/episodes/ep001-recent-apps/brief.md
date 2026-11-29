@@ -1,0 +1,12 @@
+# Brief · ep001-recent-apps · Hapus recent apps bikin boros
+- **Ide #:** HP-019 · **Modul Brand:** 1 (Edukasi) · **Emosi:** Penasaran
+- **Segmen:** S1 + S2 (catatan teknis S3 di caption/pinned comment) · **Platform Utama:** TikTok, IG Reels, YT Shorts
+- **Accent Preset:** sunda-priangan (dosis penuh Modul 1: 4–6 partikel/150 kata, tes telinga nasional) · **Durasi Target:** 45–55 dtk
+- **Information Gap:** Paradoks
+- **Analogi Utama (1 saja):** Karyawan kantor menaruh berkas di meja vs membereskan ke gudang lalu disuruh ambil lagi = RAM (*cached/suspended*) vs Storage (*cold start*)
+- **Narator Visual:** `<TalkingHead iket="simpul" />` (Wayang Golek Sunda modular 4-layer, auto lip-sync ke `captions.json`, sudut kiri bawah safe zone `x 68, y 1095`)
+- **Jargon Terlarang di Hook:** RAM, CPU, cold start, cached process, cgroup, LRU cache, suspended
+- **Wajib Cek Fakta (sebelum naskah):**
+  - [x] Apple Support resmi: tutup paksa aplikasi hanya bila *unresponsive* / macet; iOS otomatis membekukan aplikasi di latar belakang.
+  - [x] Android Developers & Cached Apps Freezer (Android 11+): aplikasi di *recent apps* disimpan dalam status *cached/frozen* di RAM (tanpa siklus CPU aktif); memuat ulang dari nol (*cold start*) memakai CPU dan baterai lebih besar.
+  - [x] Pernyataan Craig Federighi (Apple) & Hiroshi Lockheimer (Google): rutin menyapu *recent apps* tidak menghemat baterai dan justru berpotensi membuatnya lebih boros.

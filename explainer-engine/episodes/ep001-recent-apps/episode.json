@@ -1,0 +1,216 @@
+{
+  "id": "ep001-recent-apps",
+  "title": "Hapus recent apps bikin boros?",
+  "module": "edukasi",
+  "background": "ornamen-wireframe",
+  "voice": {
+    "engine": "gemini-tts",
+    "lang": "id-ID"
+  },
+  "music": "_shared/music/edukasi-lofi-kalimba-98bpm.wav",
+  "musicVolume": 0.085,
+  "narrator": {
+    "enabled": true,
+    "iket": "simpul",
+    "restExpression": "smile",
+    "size": 164,
+    "y": 1350,
+    "framed": false,
+    "shadow": true
+  },
+  "scenes": [
+    {
+      "type": "HookTitle",
+      "variant": "phone-swipe-hook",
+      "vo": "Hobi bersih-bersih recent apps, baterai HP kamu teh malah makin boros.",
+      "ttsText": "Hobi bersih-bersih recent apps? <short pause> Baterai hape kamu teh, malah makin boros.",
+      "onScreen": "Hapus recent apps bikin boros?",
+      "visual": {
+        "object": "alert",
+        "state": "boros"
+      },
+      "narratorCue": {
+        "position": "center",
+        "angle": "tilt-right",
+        "mood": "curious",
+        "eyes": "front",
+        "bubble": "Boros teh?!",
+        "bubbleWindow": [0.48, 0.94]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.45, "volume": 0.5 }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "variant": "phone-cards",
+      "vo": "Habis pakai HP, jempol sok gerak sendiri, buang semua kartu sampai kosong. Rasanya mah lega pisan, kayak HP jadi enteng.",
+      "ttsText": "Habis pakai hape, jempol sok gerak sendiri, buang semua kartu sampai kosong. <short pause> Rasanya mah lega... pisan, kayak hape jadi enteng.",
+      "onScreen": "Swipe semua sampai kosong?",
+      "nodes": ["app-a", "app-b", "app-c"],
+      "edges": [
+        ["app-a", "app-b"],
+        ["app-b", "app-c"]
+      ],
+      "nodeLabels": {
+        "app-a": "Chat",
+        "app-b": "Sosmed",
+        "app-c": "Catatan"
+      },
+      "tone": "error",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "left",
+        "angle": "tilt-right",
+        "mood": "relatable",
+        "eyes": "front",
+        "glanceWindow": [0.35, 0.58]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/whoosh.wav", "atRatio": 0.12, "volume": 0.35 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.66, "volume": 0.55 }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "variant": "phone-freeze",
+      "vo": "Padahal, aplikasi di situ lagi dibekukan sama sistem. Di Android atau iPhone, semuanya langsung tidur begitu kamu keluar.",
+      "ttsText": "Padahal, aplikasi di situ lagi dibekukan sama sistem. Di Android atau iPhone, semuanya langsung tidur begitu kamu keluar.",
+      "onScreen": "Sistem otomatis membekukan",
+      "nodes": ["phone", "lock"],
+      "edges": [
+        ["phone", "lock"]
+      ],
+      "highlight": "lock",
+      "nodeLabels": {
+        "phone": "Android / iPhone",
+        "lock": "Mode Beku"
+      },
+      "tone": "data",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "right",
+        "angle": "tilt-left",
+        "mood": "calm",
+        "eyes": "front"
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.35, "volume": 0.35 },
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.72, "volume": 0.45 }
+      ]
+    },
+    {
+      "type": "Analogy",
+      "variant": "office-runner",
+      "onScreen": "Analogi meja kerja",
+      "vo": "Bayangin karyawan kantor yang taruh berkas penting di meja. Tiap kamu swipe, kamu suruh dia simpan semuanya balik ke gudang. Eh, baru dua menit, kamu sudah teriak minta berkas itu lagi.",
+      "ttsText": "Bayangin karyawan kantor yang taruh berkas penting di meja. Tiap kamu swipe, kamu suruh dia simpan semuanya balik ke gudang. <short pause> [chuckle] Eh, baru dua menit, kamu sudah teriak minta berkas itu lagi.",
+      "left": {
+        "object": "letter",
+        "label": "Meja kerja",
+        "note": "Siap ambil"
+      },
+      "right": {
+        "object": "database",
+        "label": "Gudang berkas",
+        "note": "Bolak-balik!"
+      },
+      "link": "↔",
+      "narratorCue": {
+        "position": "center",
+        "angle": "front",
+        "mood": "funny",
+        "eyes": "front",
+        "glanceWindow": [0.62, 0.86],
+        "bubble": "Ngos-ngosan!",
+        "bubbleWindow": [0.64, 0.94]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/whoosh.wav", "atRatio": 0.1, "volume": 0.35 },
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.48, "volume": 0.4 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.78, "volume": 0.45 }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "variant": "system-pipe",
+      "vo": "Nah, meja itu ibarat RAM, tempat aplikasi siap dibuka kapan saja. Kalau kamu tutup paksa, CPU harus bongkar ulang semuanya dari nol. Kerja ekstra ini mah bikin baterai cepat habis.",
+      "ttsText": "Nah, meja itu ibarat RAM, tempat aplikasi siap dibuka kapan saja. Kalau kamu tutup paksa, <short pause> CPU harus bongkar ulang semuanya dari nol. Kerja ekstra ini mah... bikin baterai cepat habis.",
+      "onScreen": "Bongkar ulang dari nol = boros",
+      "nodes": ["database", "cpu", "battery"],
+      "edges": [
+        ["database", "cpu"],
+        ["cpu", "battery"]
+      ],
+      "highlight": "cpu",
+      "nodeLabels": {
+        "database": "RAM / Memori",
+        "cpu": "CPU Kerja Keras",
+        "battery": "Baterai Drop"
+      },
+      "tone": "data",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "center",
+        "angle": "front",
+        "mood": "serious",
+        "eyes": "front"
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.35, "volume": 0.35 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.8, "volume": 0.5 }
+      ]
+    },
+    {
+      "type": "Analogy",
+      "variant": "auto-vs-error",
+      "onScreen": "Jadi, kapan boleh di-swipe?",
+      "vo": "Jadi, biar sistem HP saja yang atur memori otomatis. Kamu cukup swipe kalau aplikasinya lagi macet atau error.",
+      "ttsText": "Jadi, biar sistem hape saja yang atur memori otomatis. Kamu cukup swipe kalau aplikasinya lagi macet atau error.",
+      "left": {
+        "object": "check",
+        "label": "Biarkan otomatis",
+        "note": "Normal"
+      },
+      "right": {
+        "object": "alert",
+        "label": "Baru di-swipe",
+        "note": "Macet / error"
+      },
+      "link": "vs",
+      "narratorCue": {
+        "position": "left",
+        "moveTo": {
+          "position": "right",
+          "atRatio": 0.48
+        },
+        "angle": "front",
+        "mood": "helpful",
+        "eyes": "front"
+      },
+      "sfx": [
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.18, "volume": 0.4 },
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.55, "volume": 0.4 }
+      ]
+    },
+    {
+      "type": "OutroLoop",
+      "variant": "phone-poll",
+      "onScreen": "Kamu Tim Mana?",
+      "vo": "Lain kali jempol kamu gatal mau bersih-bersih, tahan dulu atuh ya. Kamu tim swipe sampai bersih, atau tim biarin numpuk?",
+      "ttsText": "Lain kali jempol kamu gatal mau bersih-bersih, tahan dulu... atuh ya. <short pause> Kamu tim swipe sampai bersih, atau tim biarin numpuk?",
+      "cta": "Tulis di komentar!",
+      "narratorCue": {
+        "position": "center",
+        "angle": "front",
+        "mood": "playful",
+        "eyes": "front",
+        "bubble": "Tim mana?",
+        "bubbleWindow": [0.52, 0.96]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.78, "volume": 0.45 }
+      ]
+    }
+  ]
+}
