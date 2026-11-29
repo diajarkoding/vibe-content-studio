@@ -9,39 +9,40 @@ import { Icon, resolveNode } from "../primitives/registry";
 import { colors } from "../theme/tokens";
 import type { Scene } from "../schema/episode";
 
-type P = Extract<Scene, { type: "FlowDiagram" }> & { frames: number };
+type P = Extract<Scene, { type: "FlowDiagram" }> & { frames: number; hasCustomSfx?: boolean };
 type Pt = { x: number; y: number };
 
-const CX = 540;
-const CY = 720;
+// Pusat safe zone ketat (x 65-940 => pusat 502) agar tidak tertabrak rel tombol kanan.
+const CX = 502;
+const CY = 735;
 
-/** Posisi node. Diagram dijaga di y 420–1000 supaya tidak menabrak subtitle (y 1050–1200). */
+/** Posisi node. Diagram dijaga di y 470–970 supaya tidak menabrak headline (y 280) maupun subtitle (y 1020–1200). */
 const layoutPoints = (n: number, layout: P["layout"]): { pts: Pt[]; size: number } => {
   if (layout === "ring") {
-    const r = 250;
-    return { size: 150, pts: Array.from({ length: n }, (_, i) => {
+    const r = 225;
+    return { size: 145, pts: Array.from({ length: n }, (_, i) => {
       const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      return { x: CX + r * 1.05 * Math.cos(a), y: 740 + r * 0.92 * Math.sin(a) };
+      return { x: CX + r * 1.05 * Math.cos(a), y: 745 + r * 0.9 * Math.sin(a) };
     }) };
   }
   if (layout === "hub") {
-    const r = 260;
+    const r = 235;
     const k = n - 1;
-    return { size: 130, pts: [{ x: CX, y: 730 }, ...Array.from({ length: k }, (_, i) => {
+    return { size: 125, pts: [{ x: CX, y: 735 }, ...Array.from({ length: k }, (_, i) => {
       const a = -Math.PI / 2 + (i / k) * Math.PI * 2;
-      return { x: CX + r * 1.1 * Math.cos(a), y: 730 + r * 0.88 * Math.sin(a) };
+      return { x: CX + r * 1.08 * Math.cos(a), y: 735 + r * 0.86 * Math.sin(a) };
     })] };
   }
   if (n <= 3) {
-    const gap = 380;
-    return { size: 230, pts: Array.from({ length: n }, (_, i) => ({ x: CX + (i - (n - 1) / 2) * gap, y: CY })) };
+    const gap = n === 2 ? 390 : 320;
+    return { size: n === 2 ? 220 : 195, pts: Array.from({ length: n }, (_, i) => ({ x: CX + (i - (n - 1) / 2) * gap, y: CY })) };
   }
   // ular 2 kolom: kiri→kanan, turun, kanan→kiri ...
   const cols = 2;
-  return { size: 210, pts: Array.from({ length: n }, (_, i) => {
+  return { size: 195, pts: Array.from({ length: n }, (_, i) => {
     const row = Math.floor(i / cols);
     const c = i % cols;
-    return { x: row % 2 === 0 ? 320 + c * 440 : 760 - c * 440, y: 590 + row * 290 };
+    return { x: row % 2 === 0 ? 300 + c * 404 : 704 - c * 404, y: 600 + row * 270 };
   }) };
 };
 
@@ -49,7 +50,7 @@ const layoutPoints = (n: number, layout: P["layout"]): { pts: Pt[]; size: number
 const trim = (a: Pt, b: Pt, size: number): [Pt, Pt] => {
   const dx = b.x - a.x, dy = b.y - a.y;
   const len = Math.hypot(dx, dy) || 1;
-  const m = size / 2 + 22;
+  const m = size / 2 + 20;
   return [
     { x: a.x + (dx / len) * m, y: a.y + (dy / len) * m },
     { x: b.x - (dx / len) * m, y: b.y - (dy / len) * m },
@@ -57,7 +58,7 @@ const trim = (a: Pt, b: Pt, size: number): [Pt, Pt] => {
 };
 
 export const FlowDiagram: React.FC<P> = ({
-  nodes, edges, highlight, onScreen, packet, tone, layout, frames,
+  nodes, edges, highlight, nodeLabels, onScreen, packet, tone, layout, frames, hasCustomSfx,
 }) => {
   const frame = useCurrentFrame();
   const { pts, size } = layoutPoints(nodes.length, layout);
@@ -88,7 +89,7 @@ export const FlowDiagram: React.FC<P> = ({
   };
 
   const badgeAt = (id: string): number | null =>
-    resolveNode(id).badge && arrive[id] !== undefined ? Math.round(arrive[id]) : null;
+    resolveNode(id, nodeLabels).badge && arrive[id] !== undefined ? Math.round(arrive[id]) : null;
 
   const sfx: number[] = [];
   edges.forEach((_, i) => sfx.push(Math.round(edgeWin(i)[1])));
@@ -96,7 +97,7 @@ export const FlowDiagram: React.FC<P> = ({
   return (
     <Stage>
       <Backdrop />
-      {onScreen && <Headline text={onScreen} top={200} size={88} />}
+      {onScreen && <Headline text={onScreen} top={280} size={82} />}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {edges.map(([from, to], i) => {
           const [a, b] = trim(pts[idx(from)], pts[idx(to)], size);
@@ -138,11 +139,12 @@ export const FlowDiagram: React.FC<P> = ({
           y={pts[i].y}
           size={size}
           appearAt={nodeAppear(id, i)}
-          arriveAt={loop ? (i === 0 ? null : null) : arrive[id] ?? null}
+          arriveAt={loop ? null : arrive[id] ?? null}
           highlight={highlight === id}
           badgeAt={badgeAt(id)}
           tone={tone}
-          labelSize={layout === "ring" ? 40 : 46}
+          labelOverride={nodeLabels?.[id]}
+          labelSize={layout === "ring" ? 38 : 44}
           hideLabel={layout === "hub"}
           labelAbove={layout === "chain" && nodes.length > 3 && Math.floor(i / 2) % 2 === 0}
         />
@@ -150,7 +152,7 @@ export const FlowDiagram: React.FC<P> = ({
       {tone === "error" && (
         <div
           style={{
-            position: "absolute", left: CX - 80, top: 740 - 80, width: 160, height: 160, borderRadius: "50%",
+            position: "absolute", left: CX - 80, top: 745 - 80, width: 160, height: 160, borderRadius: "50%",
             background: colors.error, border: `8px solid ${colors.bg}`, display: "flex", alignItems: "center", justifyContent: "center",
             scale: String(interpolate(frame, [Math.round(frames * 0.66), Math.round(frames * 0.66) + 8], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" })),
           }}
@@ -158,12 +160,12 @@ export const FlowDiagram: React.FC<P> = ({
           <Icon icon={X} size={100} color={colors.fg} />
         </div>
       )}
-      {sfx.map((f, i) => (
+      {!hasCustomSfx && sfx.map((f, i) => (
         <Sequence key={i} from={f}>
-          <Audio src={staticFile(tone === "error" ? "_shared/sfx/tick.wav" : "_shared/sfx/tick.wav")} volume={0.35} />
+          <Audio src={staticFile(tone === "error" ? "_shared/sfx/thud.wav" : "_shared/sfx/tick.wav")} volume={tone === "error" ? 0.25 : 0.35} />
         </Sequence>
       ))}
-      {nodes.map((id) => {
+      {!hasCustomSfx && nodes.map((id) => {
         const b = badgeAt(id);
         return b === null ? null : (
           <Sequence key={`b${id}`} from={b}>
@@ -171,7 +173,7 @@ export const FlowDiagram: React.FC<P> = ({
           </Sequence>
         );
       })}
-      {tone === "error" && (
+      {!hasCustomSfx && tone === "error" && (
         <Sequence from={Math.round(frames * 0.66)}>
           <Audio src={staticFile("_shared/sfx/thud.wav")} volume={0.6} />
         </Sequence>

@@ -16,17 +16,18 @@ type Props = {
   /** frame badge (bel) muncul; null = tanpa badge */
   badgeAt: number | null;
   tone: "data" | "error";
+  labelOverride?: string;
   labelSize?: number;
   hideLabel?: boolean;
   labelAbove?: boolean;
 };
 
 export const NodeView: React.FC<Props> = ({
-  id, x, y, size, appearAt, arriveAt, highlight, badgeAt, tone, labelSize = 44, hideLabel = false, labelAbove = false,
+  id, x, y, size, appearAt, arriveAt, highlight, badgeAt, tone, labelOverride, labelSize = 44, hideLabel = false, labelAbove = false,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
-  const spec = resolveNode(id);
+  const spec = resolveNode(id, labelOverride !== undefined ? { [id]: labelOverride } : undefined);
   const appear = spring({ frame: frame - appearAt, fps, config: { damping: 14, stiffness: 150 } });
   const pulseT = arriveAt === null ? 99 : frame - arriveAt;
   const pulse = interpolate(pulseT, [0, 14], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });

@@ -10,7 +10,7 @@ import {
 } from "remotion";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import type { Caption } from "@remotion/captions";
-import type { Episode, Scene } from "./schema/episode";
+import type { Episode, Scene, SfxCue } from "./schema/episode";
 import { colors } from "./theme/tokens";
 import {
   estimateSeconds,
@@ -63,38 +63,81 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeProps> =
   return { durationInFrames: totalFrames(durations), props: { ...props, durations, captions } };
 };
 
+const resolveSfxSrc = (dir: string, file: string): string =>
+  file.startsWith("_shared/") ? staticFile(file) : staticFile(`${dir}/${file}`);
+
+const SceneSfx: React.FC<{ dir: string; sfx: SfxCue[]; frames: number }> = ({ dir, sfx, frames }) => {
+  const { fps } = useVideoConfig();
+  return (
+    <>
+      {sfx.map((cue, idx) => {
+        const rawFrame =
+          cue.atSec !== undefined
+            ? Math.round(cue.atSec * fps)
+            : Math.round((cue.atRatio ?? 0.1) * frames);
+        const from = Math.max(0, Math.min(frames - 1, rawFrame));
+        return (
+          <Sequence key={idx} from={from}>
+            <Audio src={resolveSfxSrc(dir, cue.file)} volume={cue.volume} />
+          </Sequence>
+        );
+      })}
+    </>
+  );
+};
+
 const SceneView: React.FC<{ scene: Scene; frames: number; title: string }> = ({ scene, frames, title }) => {
+  const hasCustomSfx = Boolean(scene.sfx && scene.sfx.length > 0);
   switch (scene.type) {
     case "HookTitle":
-      return <HookTitle {...scene} frames={frames} />;
+      return <HookTitle {...scene} frames={frames} hasCustomSfx={hasCustomSfx} />;
     case "FlowDiagram":
-      return <FlowDiagram {...scene} frames={frames} />;
+      return <FlowDiagram {...scene} frames={frames} hasCustomSfx={hasCustomSfx} />;
     case "Analogy":
-      return <Analogy {...scene} frames={frames} />;
+      return <Analogy {...scene} frames={frames} hasCustomSfx={hasCustomSfx} />;
     case "OutroLoop":
       return <OutroLoop {...scene} title={title} />;
   }
 };
 
-/** Musik latar pelan: fade in/out, jauh di bawah VO. */
-const Music: React.FC<{ src: string }> = ({ src }) => {
+/** Musik latar pelan: fade in/out + ducking otomatis saat VO aktif, naik sedikit di jeda antar-scene. */
+const Music: React.FC<{
+  src: string;
+  baseVolume?: number;
+  offsets: number[];
+  durations: number[];
+}> = ({ src, baseVolume = 0.11, offsets, durations }) => {
   const { durationInFrames, fps } = useVideoConfig();
   return (
     <Audio
       src={src}
-      volume={(f) =>
-        0.11 *
-        interpolate(f, [0, fps, durationInFrames - 2 * fps, durationInFrames], [0, 1, 1, 0], {
-          extrapolateLeft: "clamp",
-          extrapolateRight: "clamp",
-        })
-      }
+      volume={(f) => {
+        const fade = interpolate(
+          f,
+          [0, fps, Math.max(fps + 1, durationInFrames - 2 * fps), durationInFrames],
+          [0, 1, 1, 0],
+          { extrapolateLeft: "clamp", extrapolateRight: "clamp" },
+        );
+        // Duck saat VO berbicara; sedikit naik pada padding jeda scene
+        const voActive = offsets.some((start, idx) => {
+          const voEnd = start + Math.round(durations[idx] * fps);
+          return f >= start && f <= voEnd;
+        });
+        const duckFactor = voActive ? 1.0 : 1.35;
+        return Math.min(0.35, baseVolume * duckFactor) * fade;
+      }}
     />
   );
 };
 
 export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, captions }) => {
   const offsets = sceneOffsetsFrames(durations);
+  const musicSrc = episode.music
+    ? episode.music.startsWith("_shared/")
+      ? staticFile(episode.music)
+      : staticFile(`${dir}/${episode.music}`)
+    : null;
+
   return (
     <AbsoluteFill style={{ backgroundColor: colors.bg }}>
       {episode.scenes.map((scene, i) => {
@@ -103,10 +146,20 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, 
           <Sequence key={i} from={offsets[i]} durationInFrames={frames} name={`${i + 1}. ${scene.type}`}>
             <SceneView scene={scene} frames={frames} title={episode.title} />
             <Audio src={staticFile(`${dir}/vo/${sceneFile(i)}`)} />
+            {scene.sfx && scene.sfx.length > 0 && (
+              <SceneSfx dir={dir} sfx={scene.sfx} frames={frames} />
+            )}
           </Sequence>
         );
       })}
-      {episode.music && <Music src={staticFile(`${dir}/${episode.music}`)} />}
+      {musicSrc && (
+        <Music
+          src={musicSrc}
+          baseVolume={episode.musicVolume}
+          offsets={offsets}
+          durations={durations}
+        />
+      )}
       {captions.length > 0 && <Captions captions={captions} />}
     </AbsoluteFill>
   );

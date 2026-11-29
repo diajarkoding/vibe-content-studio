@@ -1,16 +1,26 @@
 import React from "react";
 import {
+  AlertTriangle,
+  BatteryCharging,
   Bell,
+  Box,
   Building2,
+  CheckCircle2,
+  Cloud,
   Coins,
+  Cpu,
+  Database,
   Landmark,
+  Lock,
   Mail,
   Mailbox,
   Network,
+  QrCode,
+  Shield,
+  ShieldCheck,
   Smartphone,
   Wallet,
-  QrCode,
-  Box,
+  Wifi,
   type LucideIcon,
 } from "lucide-react";
 import { colors } from "../theme/tokens";
@@ -22,24 +32,43 @@ export type NodeSpec = { Icon: LucideIcon; label: string; color: string; badge?:
 
 const phoneBadge: Record<string, LucideIcon> = { "phone-b": Bell };
 
-/** id node (dari episode.json) → ikon, label, warna. Warna = makna. */
-export const resolveNode = (id: string): NodeSpec => {
+/**
+ * id node (dari episode.json) → ikon, label default generik, warna.
+ * Label spesifik episode dikirim via `nodeLabels` di episode.json agar registry tetap reusable.
+ */
+export const resolveNode = (id: string, nodeLabels?: Record<string, string>): NodeSpec => {
   const fixed: Record<string, NodeSpec> = {
     "phone-a": { Icon: Smartphone, label: "HP-mu", color: colors.user },
-    "phone-b": { Icon: Smartphone, label: "HP abang", color: colors.user, badge: phoneBadge["phone-b"] },
+    "phone-b": { Icon: Smartphone, label: "HP penerima", color: colors.user, badge: phoneBadge["phone-b"] },
+    phone: { Icon: Smartphone, label: "HP", color: colors.user },
+    server: { Icon: Building2, label: "Server", color: colors.data },
     switch: { Icon: Network, label: "Switching", color: colors.data },
-    provider: { Icon: Building2, label: "Penyedia abang", color: colors.data },
+    provider: { Icon: Building2, label: "Penyedia", color: colors.data },
     wallet: { Icon: Wallet, label: "Dompetmu", color: colors.user },
-    account: { Icon: Landmark, label: "Rekening abang", color: colors.user },
+    account: { Icon: Landmark, label: "Rekening", color: colors.user },
+    guard: { Icon: Shield, label: "Satpam", color: colors.data },
+    cloud: { Icon: Cloud, label: "Cloud", color: colors.data },
+    database: { Icon: Database, label: "Database", color: colors.data },
+    lock: { Icon: Lock, label: "Kunci", color: colors.data },
+    shield: { Icon: ShieldCheck, label: "Pelindung", color: colors.good },
+    wifi: { Icon: Wifi, label: "Sinyal", color: colors.data },
+    battery: { Icon: BatteryCharging, label: "Baterai", color: colors.good },
+    cpu: { Icon: Cpu, label: "Chip", color: colors.data },
   };
-  if (fixed[id]) return fixed[id];
-  const app = /^app-([a-z])$/.exec(id);
-  if (app) return { Icon: Smartphone, label: `Aplikasi ${app[1].toUpperCase()}`, color: colors.data };
-  if (/^phone-\d+$/.test(id)) return { Icon: Smartphone, label: "", color: colors.user };
-  return { Icon: Box, label: id, color: colors.data };
+  let spec: NodeSpec;
+  if (fixed[id]) {
+    spec = fixed[id];
+  } else {
+    const app = /^app-([a-z])$/.exec(id);
+    if (app) spec = { Icon: Smartphone, label: `Aplikasi ${app[1].toUpperCase()}`, color: colors.data };
+    else if (/^phone-\d+$/.test(id)) spec = { Icon: Smartphone, label: "", color: colors.user };
+    else spec = { Icon: Box, label: id, color: colors.data };
+  }
+  const override = nodeLabels?.[id];
+  return override !== undefined ? { ...spec, label: override } : spec;
 };
 
-/** Benda untuk scene Analogy. */
+/** Benda untuk scene Analogy & HookTitle. */
 export const resolveObject = (obj: string): { Icon: LucideIcon; color: string } => {
   const map: Record<string, { Icon: LucideIcon; color: string }> = {
     switch: { Icon: Network, color: colors.data },
@@ -47,9 +76,23 @@ export const resolveObject = (obj: string): { Icon: LucideIcon; color: string } 
     bell: { Icon: Bell, color: colors.data },
     coins: { Icon: Coins, color: colors.user },
     phone: { Icon: Smartphone, color: colors.user },
+    "phone-a": { Icon: Smartphone, color: colors.user },
+    "phone-b": { Icon: Smartphone, color: colors.user },
     server: { Icon: Building2, color: colors.data },
     qr: { Icon: QrCode, color: colors.fg },
     letter: { Icon: Mail, color: colors.data },
+    wallet: { Icon: Wallet, color: colors.user },
+    account: { Icon: Landmark, color: colors.user },
+    guard: { Icon: Shield, color: colors.data },
+    shield: { Icon: ShieldCheck, color: colors.good },
+    lock: { Icon: Lock, color: colors.data },
+    database: { Icon: Database, color: colors.data },
+    cloud: { Icon: Cloud, color: colors.data },
+    wifi: { Icon: Wifi, color: colors.data },
+    battery: { Icon: BatteryCharging, color: colors.good },
+    cpu: { Icon: Cpu, color: colors.data },
+    alert: { Icon: AlertTriangle, color: colors.error },
+    check: { Icon: CheckCircle2, color: colors.good },
   };
   return map[obj] ?? { Icon: Box, color: colors.data };
 };

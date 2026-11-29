@@ -3,7 +3,7 @@ import { createTikTokStyleCaptions, type Caption } from "@remotion/captions";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { colors, font, safeZone } from "../theme/tokens";
 
-/** Subtitle burned-in per kata. Teks dari naskah (ep-captions), posisi di safe zone y 1050–1200. */
+/** Subtitle burned-in per kata. Teks dari naskah (ep-captions), posisi di safe zone x 65-940, y 1020-1200. */
 export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
@@ -19,19 +19,19 @@ export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
     <div
       style={{
         position: "absolute",
-        left: (width - 1080 * scale) / 2,
+        left: (width - 1080 * scale) / 2 + safeZone.left * scale,
         top: (height - 1920 * scale) / 2 + safeZone.subtitleY.from * scale,
-        width: 1080,
+        width: safeZone.width,
         height: safeZone.subtitleY.to - safeZone.subtitleY.from + 40,
         transformOrigin: "0 0",
         scale: String(scale),
         display: "flex",
         alignItems: "center",
         justifyContent: "center",
-        padding: "0 90px",
+        padding: "0 16px",
       }}
     >
-      <div style={{ textAlign: "center", fontFamily: font.family, fontWeight: font.weightBold, fontSize: 64, lineHeight: 1.2, color: colors.fg }}>
+      <div style={{ textAlign: "center", fontFamily: font.family, fontWeight: font.weightBold, fontSize: 60, lineHeight: 1.2, color: colors.fg }}>
         {page.tokens.map((t, i) => {
           const active = ms >= t.fromMs && ms < t.toMs;
           return (

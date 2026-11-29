@@ -1,20 +1,40 @@
 /**
  * naskah/episode.json → episodes/<dir>/vo/scene-NN.wav (1 WAV per scene).
- * Engine: say (Damayanti, sementara) | chirp3-hd (stub) | file (rekaman sendiri, tidak digenerate).
- * Pakai: npm run ep:vo -- <dir> [--engine say|chirp3-hd]
+ * Engine: say (Damayanti, sementara) | chirp3-hd (stub) | file / elevenlabs / gemini-tts (via --import).
+ *
+ * Pakai:
+ *   npm run ep:vo -- <dir> [--engine say|chirp3-hd]
+ *   npm run ep:vo -- <dir> --import <folder-audio-mentah>   # normalisasi -14 LUFS dari AI Studio/ElevenLabs/mic
  */
-import { mkdir, rm } from "node:fs/promises";
+import { mkdir, readdir, rm } from "node:fs/promises";
 import os from "node:os";
 import path from "node:path";
 import { sceneFile } from "../src/timing";
-import { episodeDir, flag, loadEpisode, requireDirArg, run } from "./lib/common";
+import { audioSeconds, episodeDir, flag, loadEpisode, requireDirArg, run } from "./lib/common";
 
 type Tts = (text: string, outWav: string, lang: string) => Promise<void>;
+
+const normalizeToWav = async (inputPath: string, outWav: string): Promise<void> => {
+  await run("ffmpeg", [
+    "-y",
+    "-v",
+    "error",
+    "-i",
+    inputPath,
+    "-af",
+    "loudnorm=I=-14:TP=-1.0:LRA=11",
+    "-ar",
+    "44100",
+    "-ac",
+    "1",
+    outWav,
+  ]);
+};
 
 const say: Tts = async (text, outWav) => {
   const aiff = path.join(os.tmpdir(), `ep-vo-${process.pid}-${Date.now()}.aiff`);
   await run("say", ["-v", "Damayanti", "-o", aiff, text]);
-  await run("ffmpeg", ["-y", "-v", "error", "-i", aiff, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11", "-ar", "44100", "-ac", "1", outWav]);
+  await normalizeToWav(aiff, outWav);
   await rm(aiff, { force: true });
 };
 
@@ -30,17 +50,49 @@ const engines: Record<string, Tts | undefined> = { say, "chirp3-hd": chirp3hd };
 
 const dir = requireDirArg();
 const ep = await loadEpisode(dir);
+const voDir = path.join(episodeDir(dir), "vo");
+await mkdir(voDir, { recursive: true });
+
+const importFolder = flag("import");
+if (importFolder) {
+  const srcDir = path.resolve(process.cwd(), importFolder);
+  const AUDIO_EXT = /\.(wav|mp3|m4a|aac|ogg|flac)$/i;
+  const files = (await readdir(srcDir))
+    .filter((f) => AUDIO_EXT.test(f))
+    .sort((a, b) => a.localeCompare(b, undefined, { numeric: true }));
+
+  if (files.length < ep.scenes.length) {
+    console.error(
+      `Jumlah file audio di ${srcDir} (${files.length}) kurang dari jumlah scene (${ep.scenes.length}).`,
+    );
+    process.exit(1);
+  }
+
+  for (const [i] of ep.scenes.entries()) {
+    const expectedPrefix = `scene-${String(i + 1).padStart(2, "0")}`;
+    const match = files.find((f) => f.toLowerCase().startsWith(expectedPrefix)) ?? files[i];
+    const inFile = path.join(srcDir, match);
+    const out = path.join(voDir, sceneFile(i));
+    await normalizeToWav(inFile, out);
+    const sec = await audioSeconds(out);
+    console.log(`✓ ${sceneFile(i)} <= ${match} (${sec.toFixed(2)}s, -14 LUFS)`);
+  }
+  process.exit(0);
+}
+
 const engineName = flag("engine") ?? ep.voice.engine;
 const tts = engines[engineName];
 if (!tts) {
-  console.error(`Engine "${engineName}" tidak menggenerate audio (letakkan scene-NN.wav sendiri di vo/).`);
+  console.error(
+    `Engine "${engineName}" memakai audio eksternal/rekaman. Jalankan:\n` +
+      `  npm run ep:vo -- ${dir} --import <folder-audio-hasil-ai-studio-atau-elevenlabs>`,
+  );
   process.exit(1);
 }
 
-const voDir = path.join(episodeDir(dir), "vo");
-await mkdir(voDir, { recursive: true });
 for (const [i, scene] of ep.scenes.entries()) {
   const out = path.join(voDir, sceneFile(i));
-  await tts(scene.vo, out, ep.voice.lang);
+  const spoken = scene.ttsText ?? scene.vo;
+  await tts(spoken, out, ep.voice.lang);
   console.log(`✓ ${sceneFile(i)}`);
 }

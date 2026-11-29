@@ -14,7 +14,8 @@
       "vo": "Pesanmu tidak langsung ke HP temanmu. Ia mampir dulu ke server.",
       "nodes": ["phone-a", "server", "phone-b"],
       "edges": [["phone-a", "server"], ["server", "phone-b"]],
-      "highlight": "server"
+      "highlight": "server",
+      "nodeLabels": { "phone-b": "HP teman" }
     },
     {
       "type": "Analogy",

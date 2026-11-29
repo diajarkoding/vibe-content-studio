@@ -4,12 +4,12 @@ import { spring, useCurrentFrame, useVideoConfig } from "remotion";
 import { Backdrop, Stage } from "../primitives/Stage";
 import { Headline } from "../primitives/Headline";
 import { Icon } from "../primitives/registry";
-import { colors, font } from "../theme/tokens";
+import { colors, font, safeZone } from "../theme/tokens";
 import type { Scene } from "../schema/episode";
 
 type P = Extract<Scene, { type: "OutroLoop" }> & { title: string };
 
-/** Penutup: ulang pertanyaan pembuka (loop) + ajakan komentar. */
+/** Penutup: ulang pertanyaan pembuka (loop) + ajakan komentar. Mematuhi safe zone ketat. */
 export const OutroLoop: React.FC<P> = ({ cta, title }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
@@ -17,14 +17,14 @@ export const OutroLoop: React.FC<P> = ({ cta, title }) => {
   return (
     <Stage>
       <Backdrop />
-      <Headline text={title} top={230} size={96} />
-      <div style={{ position: "absolute", left: 410, top: 500, width: 260, height: 260, borderRadius: "50%", border: `8px solid ${colors.data}`, background: "#1E293B", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 80px ${colors.data}55` }}>
+      <Headline text={title} top={280} size={86} />
+      <div style={{ position: "absolute", left: 502 - 120, top: 530, width: 240, height: 240, borderRadius: "50%", border: `8px solid ${colors.data}`, background: "#1E293B", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 80px ${colors.data}55` }}>
         <div style={{ rotate: `${-frame * 4}deg` }}>
-          <Icon icon={Repeat} size={130} color={colors.data} />
+          <Icon icon={Repeat} size={120} color={colors.data} />
         </div>
       </div>
-      <div style={{ position: "absolute", left: 90, width: 900, top: 820, display: "flex", justifyContent: "center", opacity: p, scale: String(0.9 + 0.1 * p) }}>
-        <div style={{ padding: "22px 44px", borderRadius: 44, background: colors.user, color: colors.bg, fontFamily: font.family, fontWeight: font.weightBold, fontSize: 48, lineHeight: 1.15, textAlign: "center" }}>
+      <div style={{ position: "absolute", left: safeZone.left, width: safeZone.width, top: 820, display: "flex", justifyContent: "center", opacity: p, scale: String(0.9 + 0.1 * p) }}>
+        <div style={{ padding: "20px 40px", borderRadius: 40, background: colors.user, color: colors.bg, fontFamily: font.family, fontWeight: font.weightBold, fontSize: 44, lineHeight: 1.15, textAlign: "center" }}>
           {cta}
         </div>
       </div>

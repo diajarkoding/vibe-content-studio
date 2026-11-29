@@ -456,22 +456,23 @@ Aturan pakai di M2:
 
 ```mermaid
 flowchart TD
-  A["1. Ide dari bank ide B1"] --> B["2. Validasi angle: cek 5 video sejenis + autocomplete pencarian"]
-  B --> C["3. Naskah: hook-value-CTA, 120-180 kata"]
-  C --> D{"Lolos uji baca ke orang non-IT?"}
-  D -- tidak --> C
-  D -- ya --> E["4. ep-json: LLM via OpenCode + validasi Zod"]
-  E --> F["5. ep-vo: TTS per scene / rekam suara sendiri"]
-  F --> G["6. calculateMetadata: durasi dari audio"]
-  G --> H["7. Preview di Remotion Studio"]
-  H --> I{"Butuh visual baru?"}
-  I -- "ya, dan sudah 3 episode butuh" --> J["Agent berbayar: buat komponen baru"]
-  J --> H
-  I -- tidak --> K["8. ep-captions: whisper.cpp, teks dikoreksi dari naskah"]
-  K --> L["9. Render 9:16 H.264 VideoToolbox"]
-  L --> M["10. Caption per platform dari episode.json"]
-  M --> N["11. Jadwalkan: YouTube Studio, TikTok Studio, Meta Business Suite"]
-  N --> O["12. Catat metrik 48 jam dan 7 hari"]
+  A["1. Ide Konten (/content-ideation) → brief.md + Modul 1-5"] --> B["2. Naskah, Hooks & TTS Pack (/script-tts-id) → naskah.md + tts-pack.md"]
+  B --> D{"Gate 1: Lolos uji baca & cek sumber?"}
+  D -- tidak --> B
+  D -- ya --> F["2b. VO Final (AI Studio / ElevenLabs / Mic) → ep:vo --import (-14 LUFS)"]
+  D -- paralel --> S["3. Storyboard (/motion-storyboard) → storyboard.md + Safe Zone + Gap Check"]
+  S --> I{"Butuh visual baru & ≥ 3 episode?"}
+  I -- ya --> J["4. Reusable Assets (/reusable-assets) → catalog.json + LICENSES.md"]
+  I -- tidak --> AU["5. Audio Anti-AI (/audio-curation-anti-ai) → BGM & Foley per Modul"]
+  J --> AU
+  F --> E["6a. ep-json (validasi Zod) + calculateMetadata"]
+  AU --> E
+  E --> K["6b. ep-captions: whisper.cpp + vo baku → captions.json"]
+  K --> H["6c. Still QC & Preview Studio (safe zone + caption + audio)"]
+  H --> L["6d. Render 9:16 H.264 VideoToolbox (+ 16:9 kompilasi)"]
+  L --> M["6e. Caption per platform (publishing/captions/)"]
+  M --> N["7. Jadwalkan: YouTube Studio, TikTok Studio, Meta Business Suite"]
+  N --> O["8. Catat metrik 48 jam & 7 hari (publishing/metrics.csv)"]
   O --> A
 ```
 

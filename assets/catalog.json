@@ -1,0 +1,83 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "1.0.0",
+  "description": "Single Source of Truth aset visual & audio reusable. Dibaca oleh skill storyboard/assets/audio dan ep-json.ts. Path relatif terhadap assets/ (diakses Remotion lewat staticFile('_shared/<path>')).",
+  "scenes": [
+    {
+      "type": "HookTitle",
+      "useFor": "Pembuka 0-3 dtk: pertanyaan/paradoks + objek visual langsung bergerak + teks <= 40 karakter",
+      "requiredProps": ["vo", "onScreen", "visual"]
+    },
+    {
+      "type": "FlowDiagram",
+      "useFor": "Alur proses, solusi naif gagal (tone: error), atau skala pengguna (layout: hub)",
+      "requiredProps": ["vo", "nodes", "edges"]
+    },
+    {
+      "type": "Analogy",
+      "useFor": "Perbandingan dua benda (left vs right) atau sebelum/sesudah dengan link penghubung",
+      "requiredProps": ["vo", "left", "right"]
+    },
+    {
+      "type": "OutroLoop",
+      "useFor": "Penutup: reframe kalimat akhir yang menyambung ke hook + CTA komentar/follow",
+      "requiredProps": ["vo", "cta"]
+    }
+  ],
+  "objects": [
+    { "id": "phone", "kind": "lucide", "defaultLabel": "HP", "role": "user", "modules": [1, 2, 3, 4, 5] },
+    { "id": "phone-a", "kind": "node", "defaultLabel": "HP-mu", "role": "user", "modules": [1, 3, 4, 5] },
+    { "id": "phone-b", "kind": "node", "defaultLabel": "HP penerima", "role": "user", "modules": [1, 3, 4, 5] },
+    { "id": "server", "kind": "lucide", "defaultLabel": "Server", "role": "data", "modules": [1, 2, 3, 4, 5] },
+    { "id": "switch", "kind": "lucide", "defaultLabel": "Switching", "role": "data", "modules": [1] },
+    { "id": "provider", "kind": "node", "defaultLabel": "Penyedia", "role": "data", "modules": [1, 3] },
+    { "id": "postoffice", "kind": "lucide", "defaultLabel": "Kantor pos pusat", "role": "user", "modules": [1] },
+    { "id": "wallet", "kind": "lucide", "defaultLabel": "Dompetmu", "role": "user", "modules": [1, 3] },
+    { "id": "account", "kind": "lucide", "defaultLabel": "Rekening", "role": "user", "modules": [1, 3] },
+    { "id": "bell", "kind": "lucide", "defaultLabel": "Notifikasi", "role": "data", "modules": [1, 3, 5] },
+    { "id": "coins", "kind": "lucide", "defaultLabel": "Uang", "role": "user", "modules": [1, 3, 4] },
+    { "id": "qr", "kind": "lucide", "defaultLabel": "QR", "role": "neutral", "modules": [1, 3] },
+    { "id": "letter", "kind": "lucide", "defaultLabel": "Surat", "role": "data", "modules": [1, 2] },
+    { "id": "guard", "kind": "lucide", "defaultLabel": "Satpam", "role": "data", "modules": [1, 3] },
+    { "id": "shield", "kind": "lucide", "defaultLabel": "Pelindung", "role": "good", "modules": [1, 3] },
+    { "id": "lock", "kind": "lucide", "defaultLabel": "Kunci", "role": "data", "modules": [1, 3] },
+    { "id": "database", "kind": "lucide", "defaultLabel": "Arsip data", "role": "data", "modules": [1, 2, 3] },
+    { "id": "cloud", "kind": "lucide", "defaultLabel": "Cloud", "role": "data", "modules": [1, 2] },
+    { "id": "wifi", "kind": "lucide", "defaultLabel": "Sinyal", "role": "data", "modules": [1, 4] },
+    { "id": "battery", "kind": "lucide", "defaultLabel": "Baterai", "role": "good", "modules": [1, 4, 5] },
+    { "id": "cpu", "kind": "lucide", "defaultLabel": "Chip", "role": "data", "modules": [1, 4] },
+    { "id": "alert", "kind": "lucide", "defaultLabel": "Peringatan", "role": "error", "modules": [3, 4, 5] },
+    { "id": "check", "kind": "lucide", "defaultLabel": "Aman", "role": "good", "modules": [1, 3, 4] }
+  ],
+  "sfx": [
+    {
+      "id": "ping",
+      "file": "sfx/ping.wav",
+      "category": "accent",
+      "quality": "synthetic-placeholder",
+      "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan ganti/layer dengan chime/bell organik atau glass tap"
+    },
+    {
+      "id": "tick",
+      "file": "sfx/tick.wav",
+      "category": "pop",
+      "quality": "synthetic-placeholder",
+      "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan ganti dengan wood tap / mechanical key / tactile click"
+    },
+    {
+      "id": "whoosh",
+      "file": "sfx/whoosh.wav",
+      "category": "transition",
+      "quality": "synthetic-placeholder",
+      "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan layer dengan paper flutter / cloth brush"
+    },
+    {
+      "id": "thud",
+      "file": "sfx/thud.wav",
+      "category": "error",
+      "quality": "synthetic-placeholder",
+      "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan ganti dengan muffled desk thud + sub drop pendek"
+    }
+  ],
+  "music": []
+}

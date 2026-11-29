@@ -1,12 +1,12 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, font } from "../theme/tokens";
+import { colors, font, safeZone } from "../theme/tokens";
 
-/** Teks besar di atas layar; terbaca tanpa suara. Area aman: ≥100px dari atas, lebar 900. */
+/** Teks besar di atas layar; terbaca tanpa suara. Mematuhi safe zone ketat (x 65-940, y >= 270). */
 export const Headline: React.FC<{ text: string; top?: number; size?: number; delay?: number }> = ({
   text,
-  top = 210,
-  size = 92,
+  top = 280,
+  size = 86,
   delay = 0,
 }) => {
   const frame = useCurrentFrame();
@@ -16,9 +16,9 @@ export const Headline: React.FC<{ text: string; top?: number; size?: number; del
     <div
       style={{
         position: "absolute",
-        top,
-        left: 90,
-        width: 900,
+        top: Math.max(safeZone.top, top),
+        left: safeZone.left,
+        width: safeZone.width,
         textAlign: "center",
         color: colors.fg,
         fontFamily: font.family,

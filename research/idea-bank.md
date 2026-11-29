@@ -3,6 +3,7 @@
 Sumber: Blueprint Bagian B1 (ide 1-36) dan ekspansi tema (ide 37-196).
 Status per ide: `ide` -> `naskah` -> `episode.json` -> `tayang`.
 Urutan produksi dan tayang: ikuti [jadwal 4 minggu](#jadwal-tayang-4-minggu-top-30) di bawah (menggantikan urutan awal 11, 12, 6, 32, 35, 26).
+Bank terpisah untuk topik HP & gadget (200 ide `HP-001`..`HP-200`) beserta 200 sisipan humor dan meme ada di [hp-gadget/](hp-gadget/README.md); nomornya tidak bentrok dengan bank ini.
 
 ## Aturan singkat
 
@@ -39,7 +40,7 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 - Topik serumpun tidak menumpuk dalam satu minggu: iklan (17, 168), tiket (158, 162, 157), BlackBerry (117, 123), Nokia dan Java (109, 101, 102, 115), Android (49, 48), dan 11 tayang sebelum 12.
 - Kolom **Inti** menandai satu ide terbaik untuk tiap emosi di minggu itu (4 per minggu). Kalau kapasitas hanya 4 video per minggu, kerjakan Inti saja: keseimbangan emosi tetap terjaga.
 
-**Catatan kapasitas.** Blueprint menargetkan 3-4 video per minggu (± 3,5 jam per video). Top 30 dalam 4 minggu berarti 7-8 video per minggu, ± 26 jam kerja per minggu. Pilih salah satu: (a) kerjakan semuanya, (b) kerjakan 16 ide Inti saja (± 14 jam per minggu), atau (c) tetap 8/8/7/7 tapi mulai produksi sebelum 7 Des. Stok siap saat ini: #7 QRIS (video sudah dirender; VO masih sementara), bisa dipakai sebagai cadangan di hari yang bolong.
+**Catatan kapasitas.** Blueprint menargetkan 3-4 video per minggu (± 3,5 jam per video). Top 30 dalam 4 minggu berarti 7-8 video per minggu, ± 26 jam kerja per minggu. Pilih salah satu: (a) kerjakan semuanya, (b) kerjakan 16 ide Inti saja (± 14 jam per minggu), atau (c) tetap 8/8/7/7 tapi mulai produksi sebelum 7 Des.
 
 ### Minggu 1 · 7 Des - 13 Des
 
@@ -164,7 +165,7 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 35 | 14 | Video call patah-patah tapi suara jalan | Kesal | Chat & notifikasi | ide | - |
 | 36 | 22 | Beberapa aplikasi mati bersamaan | Kaget | Error & crash | ide | - |
 | 37 | 4 | Jutaan orang buka aplikasi bersamaan | Penasaran | Aplikasi ↔ server | ide | - |
-| 38 | 7 | QRIS sampai dalam hitungan detik | Penasaran | Belanja & uang | episode.json | `ep007-qris-detik` |
+| 38 | 7 | QRIS sampai dalam hitungan detik | Penasaran | Belanja & uang | ide | - |
 | 39 | 128 | Ojol dapat driver terdekat | Penasaran | Aplikasi sehari-hari | ide | - |
 | 40 | 33 | Cara ojol menghitung rute tercepat | Penasaran | Lokasi & sensor | ide | - |
 | 41 | 61 | Face ID tidak bisa dibuka pakai foto | Penasaran | iPhone | ide | - |
