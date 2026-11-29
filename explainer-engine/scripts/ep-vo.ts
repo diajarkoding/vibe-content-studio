@@ -14,7 +14,17 @@ import { audioSeconds, episodeDir, flag, loadEpisode, requireDirArg, run } from 
 
 type Tts = (text: string, outWav: string, lang: string) => Promise<void>;
 
+const trimSilence = process.argv.includes("--trim-silence");
+
 const normalizeToWav = async (inputPath: string, outWav: string): Promise<void> => {
+  // Pangkas jeda sunyi panjang (>0.28s) bila --trim-silence aktif, lalu normalisasi -14 LUFS + limiter -1 dBTP.
+  const filters = [
+    ...(trimSilence
+      ? ["silenceremove=start_periods=1:start_duration=0.05:start_threshold=-38dB:stop_periods=-1:stop_duration=0.28:stop_threshold=-38dB"]
+      : []),
+    "loudnorm=I=-14:TP=-1.0:LRA=11",
+    "alimiter=limit=-1.0dB:level=false:attack=5:release=50",
+  ];
   await run("ffmpeg", [
     "-y",
     "-v",
@@ -22,7 +32,7 @@ const normalizeToWav = async (inputPath: string, outWav: string): Promise<void> 
     "-i",
     inputPath,
     "-af",
-    "loudnorm=I=-14:TP=-1.0:LRA=11",
+    filters.join(","),
     "-ar",
     "44100",
     "-ac",

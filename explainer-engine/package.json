@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit",
     "ep:json": "tsx scripts/ep-json.ts",
     "ep:vo": "tsx scripts/ep-vo.ts",
+    "ep:lipsync": "tsx scripts/ep-lip-sync.ts",
     "ep:captions": "tsx scripts/ep-captions.ts",
     "ep:render": "tsx scripts/ep-render.ts",
     "whisper:install": "tsx scripts/install-whisper.ts"

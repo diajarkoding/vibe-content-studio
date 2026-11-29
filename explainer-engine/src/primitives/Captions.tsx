@@ -1,52 +1,68 @@
 import React, { useMemo } from "react";
-import { createTikTokStyleCaptions, type Caption } from "@remotion/captions";
+import type { Caption } from "@remotion/captions";
 import { useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, font, safeZone } from "../theme/tokens";
+import { chunkCaptions } from "../captionPages";
+import { colors, font, safeZone, zones } from "../theme/tokens";
 
-/** Subtitle burned-in per kata. Teks dari naskah (ep-captions), posisi di safe zone x 65-940, y 1020-1200. */
+/**
+ * Subtitle karaoke satu baris, bawah-rata ke batas safe zone (zones.caption: y 1130-1245).
+ * Kata aktif = stabilo kuning (colors.accent) dengan teks gelap; oranye dicadangkan untuk makna RAM/pengguna.
+ */
 export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
-  const { pages } = useMemo(
-    () => createTikTokStyleCaptions({ captions, combineTokensWithinMilliseconds: 900 }),
-    [captions],
-  );
+  const pages = useMemo(() => chunkCaptions(captions), [captions]);
   const ms = (frame / fps) * 1000;
-  const page = pages.find((p, i) => ms >= p.startMs && (i === pages.length - 1 ? ms < p.startMs + 5000 : ms < pages[i + 1].startMs));
+  const page = pages.find((p) => ms >= p.startMs && ms < p.visibleUntilMs);
   if (!page) return null;
   const scale = Math.min(width / 1080, height / 1920);
+  const z = zones.caption;
   return (
     <div
       style={{
         position: "absolute",
         left: (width - 1080 * scale) / 2 + safeZone.left * scale,
-        top: (height - 1920 * scale) / 2 + safeZone.subtitleY.from * scale,
+        top: (height - 1920 * scale) / 2 + z.from * scale,
         width: safeZone.width,
-        height: safeZone.subtitleY.to - safeZone.subtitleY.from + 40,
+        height: z.to - z.from,
         transformOrigin: "0 0",
         scale: String(scale),
         display: "flex",
-        alignItems: "center",
+        alignItems: "flex-end",
         justifyContent: "center",
-        padding: "0 16px",
       }}
     >
-      <div style={{ textAlign: "center", fontFamily: font.family, fontWeight: font.weightBold, fontSize: 60, lineHeight: 1.2, color: colors.fg }}>
+      <div
+        style={{
+          display: "flex",
+          gap: 0,
+          whiteSpace: "nowrap",
+          fontFamily: font.family,
+          fontWeight: font.weightBold,
+          fontSize: z.fontSize,
+          lineHeight: 1.2,
+          letterSpacing: "-0.01em",
+          color: colors.fg,
+        }}
+      >
         {page.tokens.map((t, i) => {
-          const active = ms >= t.fromMs && ms < t.toMs;
+          const active = ms >= t.startMs && ms < t.endMs;
           return (
             <span
               key={i}
               style={{
-                whiteSpace: "pre",
-                background: active ? colors.data : "transparent",
-                borderRadius: 14,
-                padding: "2px 10px",
-                margin: "0 -4px",
-                textShadow: active ? "none" : "0 4px 16px #0F172A",
+                background: active ? colors.accent : "transparent",
+                color: colors.fg,
+                border: active ? `3px solid ${colors.fg}` : "3px solid transparent",
+                boxShadow: active ? `4px 4px 0 ${colors.fg}` : "none",
+                borderRadius: 16,
+                padding: "2px 9px",
+                textShadow: active
+                  ? "none"
+                  : "0 0 10px #F6F4EF, 0 0 10px #F6F4EF, 2px 2px 0 #FFFFFF, -2px -2px 0 #FFFFFF, 2px -2px 0 #FFFFFF, -2px 2px 0 #FFFFFF",
               }}
             >
-              {t.text.replace(/^ /, "") + " "}
+              {t.text}
             </span>
           );
         })}

@@ -1,36 +1,40 @@
 import React from "react";
 import { Audio, Easing, interpolate, Sequence, staticFile, useCurrentFrame } from "remotion";
 import { X } from "lucide-react";
-import { Backdrop, Stage } from "../primitives/Stage";
+import { Backdrop, Stage, VisualFrame } from "../primitives/Stage";
 import { Headline } from "../primitives/Headline";
+import { PhoneCardsSwipeVisual, PhoneFreezeVisual, SystemPipeVisual } from "../primitives/MockupMotion";
 import { NodeView } from "../primitives/NodeView";
 import { Packet } from "../primitives/Packet";
 import { Icon, resolveNode } from "../primitives/registry";
-import { colors } from "../theme/tokens";
+import { colors, zones } from "../theme/tokens";
 import type { Scene } from "../schema/episode";
+
+// fit = min(1.3, 875 / lebar asli visual) agar tetap di x 65-940
+const FIT = { cards: 1.2, freeze: 1.2, pipe: 1.0 };
 
 type P = Extract<Scene, { type: "FlowDiagram" }> & { frames: number; hasCustomSfx?: boolean };
 type Pt = { x: number; y: number };
 
 // Pusat safe zone ketat (x 65-940 => pusat 502) agar tidak tertabrak rel tombol kanan.
-const CX = 502;
-const CY = 735;
+const CX = zones.stage.centerX;
+const CY = zones.stage.centerY;
 
-/** Posisi node. Diagram dijaga di y 470–970 supaya tidak menabrak headline (y 280) maupun subtitle (y 1020–1200). */
+/** Posisi node. Diagram berpusat di zones.stage.centerY (y 430–1120); headline mengecil jadi chip (y 282) dan caption di y 1130–1245. */
 const layoutPoints = (n: number, layout: P["layout"]): { pts: Pt[]; size: number } => {
   if (layout === "ring") {
     const r = 225;
     return { size: 145, pts: Array.from({ length: n }, (_, i) => {
       const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      return { x: CX + r * 1.05 * Math.cos(a), y: 745 + r * 0.9 * Math.sin(a) };
+      return { x: CX + r * 1.05 * Math.cos(a), y: CY + 10 + r * 0.9 * Math.sin(a) };
     }) };
   }
   if (layout === "hub") {
     const r = 235;
     const k = n - 1;
-    return { size: 125, pts: [{ x: CX, y: 735 }, ...Array.from({ length: k }, (_, i) => {
+    return { size: 125, pts: [{ x: CX, y: CY }, ...Array.from({ length: k }, (_, i) => {
       const a = -Math.PI / 2 + (i / k) * Math.PI * 2;
-      return { x: CX + r * 1.08 * Math.cos(a), y: 735 + r * 0.86 * Math.sin(a) };
+      return { x: CX + r * 1.08 * Math.cos(a), y: CY + r * 0.86 * Math.sin(a) };
     })] };
   }
   if (n <= 3) {
@@ -58,8 +62,19 @@ const trim = (a: Pt, b: Pt, size: number): [Pt, Pt] => {
 };
 
 export const FlowDiagram: React.FC<P> = ({
-  nodes, edges, highlight, nodeLabels, onScreen, packet, tone, layout, frames, hasCustomSfx,
+  nodes, edges, highlight, nodeLabels, onScreen, packet, tone, layout, variant, frames, hasCustomSfx,
 }) => {
+  if (variant === "phone-cards" || variant === "phone-freeze" || variant === "system-pipe") {
+    return (
+      <Stage>
+        <Backdrop />
+        {onScreen && <Headline text={onScreen} />}
+        {variant === "phone-cards" && <VisualFrame fit={FIT.cards}><PhoneCardsSwipeVisual frames={frames} /></VisualFrame>}
+        {variant === "phone-freeze" && <VisualFrame fit={FIT.freeze}><PhoneFreezeVisual frames={frames} /></VisualFrame>}
+        {variant === "system-pipe" && <VisualFrame fit={FIT.pipe}><SystemPipeVisual frames={frames} /></VisualFrame>}
+      </Stage>
+    );
+  }
   const frame = useCurrentFrame();
   const { pts, size } = layoutPoints(nodes.length, layout);
   const idx = (id: string) => Math.max(0, nodes.indexOf(id));
@@ -97,7 +112,7 @@ export const FlowDiagram: React.FC<P> = ({
   return (
     <Stage>
       <Backdrop />
-      {onScreen && <Headline text={onScreen} top={280} size={82} />}
+      {onScreen && <Headline text={onScreen} />}
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         {edges.map(([from, to], i) => {
           const [a, b] = trim(pts[idx(from)], pts[idx(to)], size);
@@ -152,7 +167,7 @@ export const FlowDiagram: React.FC<P> = ({
       {tone === "error" && (
         <div
           style={{
-            position: "absolute", left: CX - 80, top: 745 - 80, width: 160, height: 160, borderRadius: "50%",
+            position: "absolute", left: CX - 80, top: CY + 10 - 80, width: 160, height: 160, borderRadius: "50%",
             background: colors.error, border: `8px solid ${colors.bg}`, display: "flex", alignItems: "center", justifyContent: "center",
             scale: String(interpolate(frame, [Math.round(frames * 0.66), Math.round(frames * 0.66) + 8], [0, 1], { easing: Easing.out(Easing.back(2)), extrapolateLeft: "clamp", extrapolateRight: "clamp" })),
           }}

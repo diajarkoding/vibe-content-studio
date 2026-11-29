@@ -1,10 +1,13 @@
 import React from "react";
 import { Audio, Sequence, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Backdrop, Stage } from "../primitives/Stage";
+import { Backdrop, Stage, VisualFrame } from "../primitives/Stage";
 import { Headline } from "../primitives/Headline";
+import { PhoneSwipeHookVisual } from "../primitives/MockupMotion";
 import { Icon, resolveObject } from "../primitives/registry";
 import { colors, font } from "../theme/tokens";
 import type { Scene } from "../schema/episode";
+
+const FIT = { hook: 1.2 };
 
 type P = Extract<Scene, { type: "HookTitle" }> & { frames: number; hasCustomSfx?: boolean };
 
@@ -25,7 +28,7 @@ const HookObjectCard: React.FC<{ object: string; state?: string; frames: number 
       style={{
         position: "absolute",
         left: 502 - 180,
-        top: 560 + bob,
+        top: 615 + bob,
         width: 360,
         textAlign: "center",
         opacity: Math.min(1, enter * 1.5),
@@ -72,11 +75,15 @@ const HookObjectCard: React.FC<{ object: string; state?: string; frames: number 
 };
 
 /** Frame pertama sudah bergerak: benda akrab di tengah + teks hook besar (terbaca tanpa suara). */
-export const HookTitle: React.FC<P> = ({ onScreen, visual, frames, hasCustomSfx }) => (
+export const HookTitle: React.FC<P> = ({ onScreen, visual, variant, frames, hasCustomSfx }) => (
   <Stage fadeIn={1}>
     <Backdrop />
-    <Headline text={onScreen} top={280} size={88} />
-    <HookObjectCard object={visual.object} state={visual.state} frames={frames} />
+    <Headline text={onScreen} mode="hero" heroSize={64} />
+    {variant === "phone-swipe-hook" ? (
+      <VisualFrame fit={FIT.hook}><PhoneSwipeHookVisual frames={frames} /></VisualFrame>
+    ) : (
+      <HookObjectCard object={visual.object} state={visual.state} frames={frames} />
+    )}
     {!hasCustomSfx && (
       <Sequence from={Math.min(64, Math.max(8, Math.round(frames * 0.55)))}>
         <Audio src={staticFile("_shared/sfx/ping.wav")} volume={0.55} />

@@ -28,11 +28,71 @@ export const SfxCue = z.object({
 });
 export type SfxCue = z.infer<typeof SfxCue>;
 
+export const NarratorPosition = z.enum(["left", "center", "right"]);
+export type NarratorPosition = z.infer<typeof NarratorPosition>;
+
+export const NarratorAngle = z.enum(["front", "tilt-left", "tilt-right", "peek-left", "peek-right"]);
+export type NarratorAngle = z.infer<typeof NarratorAngle>;
+
+export const NarratorMood = z.enum([
+  "curious",
+  "relatable",
+  "calm",
+  "funny",
+  "serious",
+  "helpful",
+  "playful",
+]);
+export type NarratorMood = z.infer<typeof NarratorMood>;
+
+/** Koreografi narator per scene (opsional, backward-compatible). */
+export const NarratorCue = z.object({
+  /** Sembunyikan avatar pada scene ini bila fokus 100% ke diagram. */
+  hidden: z.boolean().optional(),
+  position: NarratorPosition.optional(),
+  /** Perpindahan posisi opsional di tengah scene mengikuti pergeseran fokus visual (mis. kartu kiri -> kanan). */
+  moveTo: z
+    .object({
+      position: NarratorPosition,
+      atRatio: z.number().min(0.05).max(0.95),
+    })
+    .optional(),
+  angle: NarratorAngle.optional(),
+  mood: NarratorMood.optional(),
+  eyes: z.enum(["front", "side"]).optional(),
+  /** Jendela rasio [mulai, selesai] (0..1) untuk lirikan singkat ke samping lalu kembali front. */
+  glanceWindow: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).optional(),
+  iket: z.enum(["samping", "simpul", "lilit"]).optional(),
+  bubble: z.string().max(24).optional(),
+  /** Jendela rasio [mulai, selesai] (0..1) kapan balon reaksi muncul singkat lalu hilang. */
+  bubbleWindow: z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]).optional(),
+});
+export type NarratorCue = z.infer<typeof NarratorCue>;
+
+export const BackdropVariant = z.enum([
+  "dots",
+  "batik-circuit",
+  "wayang-cyber",
+  "pegunungan-signal",
+  "kujang-bambu",
+  "ornamen-wireframe",
+]);
+export type BackdropVariant = z.infer<typeof BackdropVariant>;
+
 const sceneCommon = {
-  /** Teks ejaan baku bersih untuk subtitle/caption (tanpa tag TTS atau elipsis aksen). */
+  /** Teks ejaan rapi bersih untuk subtitle/caption (tanpa tag TTS atau elipsis aksen). */
   vo: z.string(),
   /** Teks opsional khusus TTS (jeda, koma ritmis, aksen, audio tag) agar tidak membocori caption. */
   ttsText: z.string().optional(),
+  /** Varian visual mockup-motion opsional (backward-compatible). */
+  variant: z.string().optional(),
+  /** Override background Sunda-Tech per scene (opsional). */
+  background: BackdropVariant.optional(),
+  /** Batas timestamp opsional (ms) dari captions.json untuk sinkronisasi storyboard. */
+  startMs: z.number().min(0).optional(),
+  endMs: z.number().min(0).optional(),
+  /** Koreografi talking head per scene (posisi kiri/tengah/kanan, angle, mood, bubble). */
+  narratorCue: NarratorCue.optional(),
   /** Cue SFX/Foley spesifik scene. Bila diisi, menggantikan SFX placeholder bawaan scene. */
   sfx: z.array(SfxCue).optional(),
 };
@@ -64,6 +124,8 @@ export const Scene = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("Analogy"),
     ...sceneCommon,
+    /** judul singkat di atas perbandingan (opsional agar ritme header konsisten) */
+    onScreen: z.string().max(40).optional(),
     left: Labeled,
     right: Labeled,
     /** penghubung di antara dua benda (default "=") */
@@ -72,6 +134,8 @@ export const Scene = z.discriminatedUnion("type", [
   z.object({
     type: z.literal("OutroLoop"),
     ...sceneCommon,
+    /** judul CTA di atas layar (opsional; fallback ke episode.title) */
+    onScreen: z.string().max(40).optional(),
     cta: z.string(),
   }),
 ]);
@@ -85,11 +149,28 @@ export const Voice = z.object({
 export const BrandModule = z.enum(["edukasi", "dokumenter", "protektif", "keputusan", "observasi"]);
 export type BrandModule = z.infer<typeof BrandModule>;
 
+/** Konfigurasi opsional avatar narator / talking head di seluruh episode. */
+export const Narrator = z.object({
+  enabled: z.boolean().default(true),
+  iket: z.enum(["samping", "simpul", "lilit"]).default("simpul"),
+  restExpression: z.enum(["idle", "smile"]).default("smile"),
+  size: z.number().min(100).max(320).default(164),
+  x: z.number().optional(),
+  y: z.number().default(1350),
+  framed: z.boolean().default(false),
+  shadow: z.boolean().default(true),
+});
+export type Narrator = z.infer<typeof Narrator>;
+
 export const Episode = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/i, "hanya huruf, angka, dash"),
   title: z.string(),
   module: BrandModule.default("edukasi"),
+  /** Background reusable Sunda-Tech (default "dots" dot-grid editorial). */
+  background: BackdropVariant.optional(),
   voice: Voice,
+  /** Narator visual / talking head opsional (sinkron otomatis ke captions.json). */
+  narrator: Narrator.optional(),
   /** file musik latar relatif terhadap folder episode atau _shared/music/... (opsional) */
   music: z.string().optional(),
   /** level dasar BGM (default 0.11, otomatis di-duck saat VO aktif) */

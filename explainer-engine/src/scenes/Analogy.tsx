@@ -1,9 +1,14 @@
 import React from "react";
 import { Audio, Sequence, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { Backdrop, Stage } from "../primitives/Stage";
+import { Backdrop, Stage, VisualFrame } from "../primitives/Stage";
+import { Headline } from "../primitives/Headline";
+import { AutoVsErrorVisual, OfficeRunnerVisual } from "../primitives/MockupMotion";
 import { Icon, resolveObject } from "../primitives/registry";
 import { colors, font } from "../theme/tokens";
 import type { Scene } from "../schema/episode";
+
+// visual selebar zona aman (875 px) tidak bisa diperbesar; hanya digeser ke pusat stage
+const FIT = { office: 1, autoError: 1 };
 
 type P = Extract<Scene, { type: "Analogy" }> & { frames: number; hasCustomSfx?: boolean };
 
@@ -13,7 +18,7 @@ const Card: React.FC<{ obj: string; label: string; note?: string; x: number; at:
   const p = spring({ frame: frame - at, fps, config: { damping: 13, stiffness: 150 } });
   const { Icon: I, color } = resolveObject(obj);
   return (
-    <div style={{ position: "absolute", left: x - 190, top: 520, width: 380, opacity: Math.min(1, p * 1.5), scale: String(0.7 + 0.3 * p), textAlign: "center" }}>
+    <div style={{ position: "absolute", left: x - 190, top: 575, width: 380, opacity: Math.min(1, p * 1.5), scale: String(0.7 + 0.3 * p), textAlign: "center" }}>
       <div style={{ width: 270, height: 270, margin: "0 auto", borderRadius: 64, background: "#1E293B", border: `8px solid ${color}`, display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 70px ${color}55` }}>
         <Icon icon={I} size={148} color={color} />
       </div>
@@ -25,7 +30,17 @@ const Card: React.FC<{ obj: string; label: string; note?: string; x: number; at:
   );
 };
 
-export const Analogy: React.FC<P> = ({ left, right, link, frames, hasCustomSfx }) => {
+export const Analogy: React.FC<P> = ({ onScreen, left, right, link, variant, frames, hasCustomSfx }) => {
+  if (variant === "office-runner" || variant === "auto-vs-error") {
+    return (
+      <Stage>
+        <Backdrop />
+        {onScreen && <Headline text={onScreen} mode="chip" />}
+        {variant === "office-runner" && <VisualFrame fit={FIT.office}><OfficeRunnerVisual frames={frames} /></VisualFrame>}
+        {variant === "auto-vs-error" && <VisualFrame fit={FIT.autoError}><AutoVsErrorVisual frames={frames} /></VisualFrame>}
+      </Stage>
+    );
+  }
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const rightAt = Math.round(frames * 0.45);
@@ -35,7 +50,7 @@ export const Analogy: React.FC<P> = ({ left, right, link, frames, hasCustomSfx }
     <Stage>
       <Backdrop />
       <Card obj={left.object} label={left.label} note={left.note} x={265} at={6} />
-      <div style={{ position: "absolute", left: 402, width: 200, top: 615, textAlign: "center", color: colors.fg, fontFamily: font.family, fontWeight: font.weightBold, fontSize: link.length > 2 ? 50 : 112, opacity: lp, scale: String(0.5 + 0.5 * lp) }}>
+      <div style={{ position: "absolute", left: 402, width: 200, top: 670, textAlign: "center", color: colors.fg, fontFamily: font.family, fontWeight: font.weightBold, fontSize: link.length > 2 ? 50 : 112, opacity: lp, scale: String(0.5 + 0.5 * lp) }}>
         {link}
       </div>
       <Card obj={right.object} label={right.label} note={right.note} x={740} at={rightAt} />

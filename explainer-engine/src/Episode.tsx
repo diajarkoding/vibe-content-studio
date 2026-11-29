@@ -5,6 +5,7 @@ import {
   Sequence,
   interpolate,
   staticFile,
+  useCurrentFrame,
   useVideoConfig,
   type CalculateMetadataFunction,
 } from "remotion";
@@ -24,6 +25,8 @@ import { FlowDiagram } from "./scenes/FlowDiagram";
 import { Analogy } from "./scenes/Analogy";
 import { OutroLoop } from "./scenes/OutroLoop";
 import { Captions } from "./primitives/Captions";
+import { BackdropContext } from "./primitives/SundaBackdrop";
+import { TalkingHead } from "./primitives/TalkingHead";
 
 export type EpisodeProps = {
   /** nama folder di episodes/ */
@@ -33,6 +36,8 @@ export type EpisodeProps = {
   durations: number[];
   /** subtitle per kata (captions.json); kosong bila belum dibuat */
   captions: Caption[];
+  /** envelope RMS audio 30 fps (vo/amplitude.json); opsional untuk lip-sync nyata */
+  amplitudes?: number[];
 };
 
 const loadCaptions = async (dir: string): Promise<Caption[]> => {
@@ -41,6 +46,17 @@ const loadCaptions = async (dir: string): Promise<Caption[]> => {
     if (!res.ok) return [];
     const data = await res.json();
     return Array.isArray(data) ? (data as Caption[]) : [];
+  } catch {
+    return [];
+  }
+};
+
+const loadAmplitudes = async (dir: string): Promise<number[]> => {
+  try {
+    const res = await fetch(staticFile(`${dir}/vo/amplitude.json`));
+    if (!res.ok) return [];
+    const data = (await res.json()) as { frames?: unknown };
+    return Array.isArray(data?.frames) ? (data.frames as number[]) : [];
   } catch {
     return [];
   }
@@ -59,8 +75,11 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeProps> =
       }
     }),
   );
-  const captions = await loadCaptions(props.dir);
-  return { durationInFrames: totalFrames(durations), props: { ...props, durations, captions } };
+  const [captions, amplitudes] = await Promise.all([
+    loadCaptions(props.dir),
+    loadAmplitudes(props.dir),
+  ]);
+  return { durationInFrames: totalFrames(durations), props: { ...props, durations, captions, amplitudes } };
 };
 
 const resolveSfxSrc = (dir: string, file: string): string =>
@@ -96,7 +115,7 @@ const SceneView: React.FC<{ scene: Scene; frames: number; title: string }> = ({ 
     case "Analogy":
       return <Analogy {...scene} frames={frames} hasCustomSfx={hasCustomSfx} />;
     case "OutroLoop":
-      return <OutroLoop {...scene} title={title} />;
+      return <OutroLoop {...scene} title={title} frames={frames} />;
   }
 };
 
@@ -130,7 +149,70 @@ const Music: React.FC<{
   );
 };
 
-export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, captions }) => {
+/** Orkestrator narator lintas-scene: meluncur mulus tanpa reset & meneruskan amplitude RMS nyata. */
+const DynamicNarrator: React.FC<{
+  episode: Episode;
+  offsets: number[];
+  durations: number[];
+  captions: Caption[];
+  amplitudes?: number[];
+}> = ({ episode, offsets, durations, captions, amplitudes }) => {
+  const frame = useCurrentFrame();
+  const { width, height } = useVideoConfig();
+  const narrator = episode.narrator;
+  if (!narrator?.enabled) return null;
+
+  const stageScale = Math.min(width / 1080, height / 1920);
+  let activeIdx = 0;
+  for (let i = 0; i < offsets.length; i++) {
+    if (frame >= offsets[i]) activeIdx = i;
+  }
+  const currCue = episode.scenes[activeIdx]?.narratorCue;
+  if (currCue?.hidden) return null;
+  const prevCue = activeIdx > 0 ? episode.scenes[activeIdx - 1]?.narratorCue : currCue;
+  const sceneFrame = Math.max(0, frame - offsets[activeIdx]);
+  const sceneDurationFrames = sceneFrames(durations[activeIdx] ?? 5);
+
+  return (
+    <div
+      style={{
+        position: "absolute",
+        left: (width - 1080 * stageScale) / 2,
+        top: (height - 1920 * stageScale) / 2,
+        width: 1080,
+        height: 1920,
+        transformOrigin: "0 0",
+        scale: String(stageScale),
+        pointerEvents: "none",
+      }}
+    >
+      <TalkingHead
+        iket={currCue?.iket ?? narrator.iket}
+        restExpression={narrator.restExpression}
+        position={currCue?.position ?? "center"}
+        prevPosition={prevCue?.moveTo?.position ?? prevCue?.position ?? currCue?.position ?? "center"}
+        moveTo={currCue?.moveTo}
+        sceneFrame={sceneFrame}
+        sceneDurationFrames={sceneDurationFrames}
+        angle={currCue?.angle ?? "front"}
+        mood={currCue?.mood ?? "curious"}
+        eyes={currCue?.eyes}
+        glanceWindow={currCue?.glanceWindow}
+        bubble={currCue?.bubble}
+        bubbleWindow={currCue?.bubbleWindow}
+        size={narrator.size}
+        x={narrator.x}
+        y={narrator.y}
+        framed={narrator.framed}
+        shadow={narrator.shadow}
+        captions={captions}
+        amplitudes={amplitudes}
+      />
+    </div>
+  );
+};
+
+export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, captions, amplitudes }) => {
   const offsets = sceneOffsetsFrames(durations);
   const musicSrc = episode.music
     ? episode.music.startsWith("_shared/")
@@ -142,9 +224,12 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, 
     <AbsoluteFill style={{ backgroundColor: colors.bg }}>
       {episode.scenes.map((scene, i) => {
         const frames = sceneFrames(durations[i]);
+        const bg = scene.background ?? episode.background ?? "dots";
         return (
           <Sequence key={i} from={offsets[i]} durationInFrames={frames} name={`${i + 1}. ${scene.type}`}>
-            <SceneView scene={scene} frames={frames} title={episode.title} />
+            <BackdropContext.Provider value={bg}>
+              <SceneView scene={scene} frames={frames} title={episode.title} />
+            </BackdropContext.Provider>
             <Audio src={staticFile(`${dir}/vo/${sceneFile(i)}`)} />
             {scene.sfx && scene.sfx.length > 0 && (
               <SceneSfx dir={dir} sfx={scene.sfx} frames={frames} />
@@ -160,6 +245,13 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, 
           durations={durations}
         />
       )}
+      <DynamicNarrator
+        episode={episode}
+        offsets={offsets}
+        durations={durations}
+        captions={captions}
+        amplitudes={amplitudes}
+      />
       {captions.length > 0 && <Captions captions={captions} />}
     </AbsoluteFill>
   );
