@@ -1,6 +1,6 @@
 # Strategi produksi bank HP & gadget
 
-Berlaku untuk 200 ide HP (HP-001 s.d. HP-200). Jadwal tayang 4 minggu yang sudah ada di [`../idea-bank.md`](../idea-bank.md#jadwal-tayang-4-minggu-top-30) tidak memakai ide-ide ini; lihat [README](README.md#hubungan-dengan-bank-ide-lama) untuk keputusan yang masih terbuka.
+Berlaku untuk 200 ide HP (HP-001 s.d. HP-200). **Jadwal produksi aktif kini disatukan di [`../roadmap-2026.md`](../roadmap-2026.md)** (model Inti + Orbit 60/25/15, 4 video/minggu, dimulai dari `HP-019` → `ep001-recent-apps` [`in-progress`]; serial 6 & 7 Vibe Coding diparkir `[BACKLOG-M5]`). Urutan pembuka di bawah disimpan sebagai referensi riset awal bank HP.
 
 ## Top 10 prioritas produksi
 

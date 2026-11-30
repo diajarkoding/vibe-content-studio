@@ -1,8 +1,8 @@
 # Bank ide (196 ide, 25 kategori)
 
 Sumber: Blueprint Bagian B1 (ide 1-36) dan ekspansi tema (ide 37-196).
-Status per ide: `ide` -> `naskah` -> `episode.json` -> `tayang`.
-Urutan produksi dan tayang: ikuti [jadwal 4 minggu](#jadwal-tayang-4-minggu-top-30) di bawah (menggantikan urutan awal 11, 12, 6, 32, 35, 26).
+Status per ide: `ide` -> `naskah` -> `episode.json` -> `tayang` (atau `[MERGED -> <ID>]` bila digabung ke versi kanonik).
+> **Jadwal Produksi Aktif:** Mulai 30 Nov 2026, urutan produksi dan tayang terpadu mengikuti [**`roadmap-2026.md`**](roadmap-2026.md) (model **Inti + Orbit 60/25/15**, 4 video/minggu, dimulai dari `ep001-recent-apps` / `HP-019`). Jadwal 4 minggu Top 30 di bawah ini disimpan sebagai arsip referensi.
 Bank terpisah untuk topik HP & gadget (200 ide `HP-001`..`HP-200`) beserta 200 sisipan humor dan meme ada di [hp-gadget/](hp-gadget/README.md); nomornya tidak bentrok dengan bank ini.
 
 ## Aturan singkat
@@ -128,7 +128,7 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 3 | 35 | Kenapa FYP "kenal" kamu | Penasaran | AI & rekomendasi | 4 | ide | - |
 | 4 | 117 | Kenapa BBM pakai PIN, bukan nomor HP | Nostalgia | BlackBerry | 1 | ide | - |
 | 5 | 6 | Tombol "beli" saat flash sale | Kesal | Belanja & uang | 3 | ide | - |
-| 6 | 17 | Iklan "tahu" isi obrolanmu | Kaget | Privasi & data | 4 | ide | - |
+| 6 | 17 | Iklan "tahu" isi obrolanmu | Kaget | Privasi & data | 4 | `[MERGED -> HP-128]` | - |
 | 7 | 168 | Iklan barang yang baru dicari | Kaget | Belanja | 2 | ide | - |
 | 8 | 101 | Kenapa game Snake sesederhana itu tapi semua orang main | Nostalgia | Symbian | 2 | ide | - |
 | 9 | 64 | Arti chat biru dan hijau | Penasaran | iPhone | 2 | ide | - |
@@ -141,11 +141,11 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 16 | 102 | Baterai Nokia tahan seminggu | Nostalgia | Symbian | 3 | ide | - |
 | 17 | 11 | Notifikasi chat sampai cepat | Penasaran | Chat & notifikasi | 1 | ide | - |
 | 18 | 28 | Sinyal penuh tapi lemot | Kesal | Internet & infrastruktur | 4 | ide | - |
-| 19 | 31 | HP makin lambat | Kesal | HP & performa | 1 | ide | - |
+| 19 | 31 | HP makin lambat | Kesal | HP & performa | 1 | `[MERGED -> HP-024]` | - |
 | 20 | 87 | Kalau kamu di-tag 10.000 orang sekaligus | Kaget | Notifikasi banjir dan tag massal | 2 | ide | - |
 | 21 | 36 | Cara AI chatbot menjawab | Penasaran | AI & rekomendasi | 3 | ide | - |
-| 22 | 48 | Kenapa update Android berhenti | Kesal | Android | 2 | ide | - |
-| 23 | 49 | Aplikasi bawaan yang tidak bisa dihapus | Kesal | Android | 1 | ide | - |
+| 22 | 48 | Kenapa update Android berhenti | Kesal | Android | 2 | `[MERGED -> HP-021]` | - |
+| 23 | 49 | Aplikasi bawaan yang tidak bisa dihapus | Kesal | Android | 1 | `[MERGED -> HP-020]` | - |
 | 24 | 115 | Beli game lewat pulsa | Nostalgia | HP Java | 4 | ide | - |
 | 25 | 109 | Cara Opera Mini menghemat data internet | Nostalgia | HP Java | 1 | ide | - |
 | 26 | 162 | Harga tiket berubah saat dibuka lagi | Kaget | Tiket | 3 | ide | - |
@@ -168,8 +168,8 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 38 | 7 | QRIS sampai dalam hitungan detik | Penasaran | Belanja & uang | ide | - |
 | 39 | 128 | Ojol dapat driver terdekat | Penasaran | Aplikasi sehari-hari | ide | - |
 | 40 | 33 | Cara ojol menghitung rute tercepat | Penasaran | Lokasi & sensor | ide | - |
-| 41 | 61 | Face ID tidak bisa dibuka pakai foto | Penasaran | iPhone | ide | - |
-| 42 | 62 | Kamera megapiksel kecil tapi hasil bagus | Kaget | iPhone | ide | - |
+| 41 | 61 | Face ID tidak bisa dibuka pakai foto | Penasaran | iPhone | `[MERGED -> HP-110]` | - |
+| 42 | 62 | Kamera megapiksel kecil tapi hasil bagus | Kaget | iPhone | `[MERGED -> HP-067]` | - |
 | 43 | 66 | Kenapa iPhone lama tetap lancar | Penasaran | iPhone | ide | - |
 | 44 | 63 | Kenapa iPhone lama pindah ke USB-C | Kesal | iPhone | ide | - |
 | 45 | 88 | Notifikasi telat berjam-jam | Kesal | Notifikasi banjir dan tag massal | ide | - |
@@ -183,7 +183,7 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 53 | 83 | Chip Kirin setelah dilarang | Penasaran | Huawei tanpa Android | ide | - |
 | 54 | 79 | Kenapa Huawei bikin HarmonyOS | Penasaran | Huawei tanpa Android | ide | - |
 | 55 | 130 | Film streaming langsung main | Penasaran | Aplikasi sehari-hari | ide | - |
-| 56 | 136 | Kamera membuat foto lebih bagus | Kaget | Aplikasi sehari-hari | ide | - |
+| 56 | 136 | Kamera membuat foto lebih bagus | Kaget | Aplikasi sehari-hari | `[MERGED -> HP-096]` | - |
 | 57 | 155 | GPS bisa dipalsukan | Kaget | GPS | ide | - |
 | 58 | 151 | GPS meleset di kota | Penasaran | GPS | ide | - |
 | 59 | 160 | QR tiket sekali pakai | Penasaran | Tiket | ide | - |
@@ -204,7 +204,7 @@ Rentang Senin 7 Des 2026 sampai Minggu 3 Jan 2027, sama dengan Fase 1 roadmap (B
 | 74 | 45 | Kenapa HP tetap dapat sinyal di luar negeri | Penasaran | Sejarah seluler | ide | - |
 | 75 | 3 | Kenapa aplikasi minta update terus | Kesal | Aplikasi ↔ server | ide | - |
 | 76 | 127 | Cara top up e-wallet membuat saldo langsung naik | Penasaran | Aplikasi sehari-hari | ide | - |
-| 77 | 135 | Langganan auto-debit | Kaget | Aplikasi sehari-hari | ide | - |
+| 77 | 135 | Langganan auto-debit | Kaget | Aplikasi sehari-hari | `[MERGED -> HP-085]` | - |
 | 78 | 5 | Login pakai akun Google tanpa bikin password | Penasaran | Aplikasi ↔ server | ide | - |
 | 79 | 34 | HP menghitung langkah | Penasaran | Lokasi & sensor | ide | - |
 | 80 | 118 | Kenapa email masuk ke BlackBerry duluan | Nostalgia | BlackBerry | ide | - |
@@ -235,7 +235,7 @@ Cukup bagus untuk pengisi atau seri. Urutan mengikuti kelompok di bawah, bukan p
 | 98 | 122 | BlackBerry makin lambat | BlackBerry | ide | - |
 | 99 | 124 | Kenapa aplikasi di BlackBerry sedikit | BlackBerry | ide | - |
 | 100 | 125 | BlackBerry dan keamanan | BlackBerry | ide | - |
-| 101 | 50 | Kenapa Android butuh RAM lebih besar | Android | ide | - |
+| 101 | 50 | Kenapa Android butuh RAM lebih besar | Android | `[MERGED -> HP-122]` | - |
 | 102 | 51 | Kenapa APK bisa dipasang di luar Play Store | Android | ide | - |
 | 103 | 52 | Google Play Services yang tidak kelihatan | Android | ide | - |
 | 104 | 55 | Kenapa Android bisa di-root | Android | ide | - |
@@ -244,7 +244,7 @@ Cukup bagus untuk pengisi atau seri. Urutan mengikuti kelompok di bawah, bukan p
 | 107 | 59 | Kenapa chip buatan Apple sendiri bisa secepat itu | iPhone | ide | - |
 | 108 | 60 | Kenapa iPhone tidak punya slot microSD | iPhone | ide | - |
 | 109 | 65 | Apple bilang privasi itu fitur | iPhone | ide | - |
-| 110 | 69 | Kenapa iOS tidak butuh antivirus | iOS | ide | - |
+| 110 | 69 | Kenapa iOS tidak butuh antivirus | iOS | `[MERGED -> HP-169]` | - |
 | 111 | 73 | Kenapa aplikasi cuma dari App Store | iOS | ide | - |
 | 112 | 74 | Baterai terasa boros setelah update | iOS | ide | - |
 | 113 | 78 | Beda Android gratis (AOSP) dan layanan Google (GMS) | Huawei tanpa Android | ide | - |
@@ -309,7 +309,7 @@ Prioritas rendah: terlalu teknis, abstrak, atau nanggung. Urutan di dalam tier i
 | 165 | 53 | Kenapa developer bikin versi ringan | Android | ide | - |
 | 166 | 54 | Kenapa satu bug cuma muncul di beberapa model HP | Android | ide | - |
 | 167 | 67 | Kenapa aplikasi iOS tidak bebas di latar belakang | iOS | ide | - |
-| 168 | 68 | Kenapa aplikasi iOS tidak bisa mengintip aplikasi lain | iOS | ide | - |
+| 168 | 68 | Kenapa aplikasi iOS tidak bisa mengintip aplikasi lain | iOS | `[MERGED -> HP-127]` | - |
 | 169 | 70 | Kenapa update aplikasi harus menunggu review App Store | iOS | ide | - |
 | 170 | 71 | Kenapa APK tidak bisa dibuka di iPhone | iOS | ide | - |
 | 171 | 72 | Kenapa update iOS sampai ke semua iPhone serentak | iOS | ide | - |

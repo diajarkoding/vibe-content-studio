@@ -22,23 +22,20 @@ Dua bank terpisah yang saling menunjuk: **200 ide konten** dan **200 sisipan hum
 - **Platform:** TT = TikTok, IG = Instagram Reels, YT = YouTube Shorts, FB = Facebook Reels.
 - Status per ide belum dilacak di sini. Kalau sebuah ide naik ke naskah, catat statusnya di [`../idea-bank.md`](../idea-bank.md) dengan nomor baru agar satu sumber kebenaran (lihat aturan "status hanya di tabel Peringkat").
 
-## Hubungan dengan bank ide lama
+## Hubungan dengan bank ide lama & roadmap aktif
 
-[`../idea-bank.md`](../idea-bank.md) (196 ide) berisi cara kerja aplikasi dan layanan: tiket, belanja, BBM, notifikasi. Bank HP ini berisi hardware, mitos, keamanan, perbandingan, dan vibe coding. Topiknya jarang sama, tetapi beberapa ide beririsan:
+[`../idea-bank.md`](../idea-bank.md) (196 ide) berisi cara kerja aplikasi dan layanan, sedangkan bank HP ini berisi hardware, mitos, keamanan, perbandingan, dan AI di HP. Keduanya kini disatukan dalam satu jadwal produksi aktif di [**`../roadmap-2026.md`**](../roadmap-2026.md) (model Inti + Orbit 60/25/15, fokus 1 kanal Indonesia + lokalisasi 40 ide global, 18 ide Vibe Coding diparkir `[BACKLOG-M5]`).
 
-| Bank HP | Bank lama | Catatan |
+Seluruh **19 pasang irisan/duplikasi** sudah ditetapkan versi kanoniknya dan ditandai tag baku `[MERGED -> <ID>]` di file sumbernya (rincian lengkap ada di [`../roadmap-2026.md#tabel-deduplikasi-kanonik-19-pasang`](../roadmap-2026.md#tabel-deduplikasi-kanonik-19-pasang)):
+
+| Versi Kanonik | Non-Kanonik (Tag di Sumber) | Catatan |
 | --- | --- | --- |
-| HP-020 Iklan bawaan di Android murah | #49 Aplikasi bawaan yang tidak bisa dihapus | Satu episode bisa mencakup keduanya |
-| HP-021 Update OS Android telat | #48 Kenapa update Android berhenti | Hampir sama; pilih satu |
-| HP-024 HP lama makin lambat | #31 HP makin lambat | Hampir sama; pilih satu |
-| HP-067 Kamera 108MP vs 12MP | #62 Kamera megapiksel kecil tapi hasil bagus | Sudut mitos vs sudut analogi; bisa dua episode |
-| HP-110 Face ID 30.000 titik | #61 Face ID tidak bisa dibuka pakai foto | Hampir sama; pilih satu |
-| HP-119, HP-124 Gelembung hijau iMessage dan RCS | #64 Arti chat biru dan hijau | Satu episode cukup |
-| HP-128 HP tidak menyadap mikrofon | #17 Iklan "tahu" isi obrolanmu | Klaim sama; sumber bersama |
-| HP-188 Aplikasi boros baterai di background | #30 Aplikasi penguras baterai | Hampir sama |
-| HP-001, HP-006, HP-163 BlackBerry | #117-#126 BlackBerry | Cek agar tidak menumpuk di satu minggu |
+| `HP-020`, `HP-021`, `HP-024`, `HP-067`, `HP-110`, `HP-128`, `HP-122`, `HP-127`, `HP-169`, `HP-085`, `HP-096` | `#49`, `#48`, `#31`, `#62`, `#61`, `#17`, `#50`, `#68`, `#69`, `#135`, `#136` (`[MERGED -> HP-xxx]`) | Versi HP lebih tajam untuk format Mitos/Perbandingan/Keamanan |
+| `#64`, `#30`, `#28`, `#70` | `HP-119`/`HP-124` (`[GLOBAL-ONLY]`), `HP-188`, `HP-164`, `HP-154` (`[MERGED -> #xx]`) | Versi `idea-bank.md` lebih cocok untuk audiens umum Indonesia |
+| `HP-078`, `HP-012`, `HP-087`, `HP-081`, `HP-099` | `HP-198`, `HP-180`, `HP-186`, `HP-185`, `HP-191` (`[MERGED -> HP-0xx]`) | Pasangan kembar ID vs Global — pakai versi ID sebagai kanonik |
+| `NEW-15` | `HP-135` (`[MERGED -> NEW-15]`) | Perbandingan 3 metode login (SMS OTP vs authenticator vs Passkey) lebih lengkap |
 
-**Keputusan yang masih terbuka:** jadwal tayang 4 minggu di idea-bank (7 Des 2026 s.d. 3 Jan 2027) belum memakai ide HP sama sekali, sedangkan [strategi](strategi.md) mengusulkan urutan pembuka sendiri. Pilih salah satu: (a) tetap pakai jadwal lama, ide HP jadi batch berikutnya; (b) sisipkan beberapa ide HP ke jadwal lama; (c) kanal terpisah untuk pasar global.
+**Status keputusan terbuka (Selesai 30 Nov 2026):** jadwal tayang aktif kini mengikuti [`../roadmap-2026.md`](../roadmap-2026.md) (4 video/minggu, dimulai dari `ep001-recent-apps` = `HP-019`). Seluruh 9 *hook* > 12 kata sudah dirapikan ke ≤ 12 kata dan 7 klaim rawan cek fakta sudah ditandai `[NEEDS-REFRAME]` langsung di tabel ide.
 
 ## Cek fakta sebelum naskah
 

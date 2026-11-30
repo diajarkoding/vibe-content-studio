@@ -1,6 +1,6 @@
 # Bank ide HP & gadget · pasar Indonesia (HP-001 s.d. HP-100)
 
-Kode `HP-xxx` dipakai agar tidak bentrok dengan nomor 1-196 di [`../idea-bank.md`](../idea-bank.md). Konvensi kolom ada di [README](README.md).
+Kode `HP-xxx` dipakai agar tidak bentrok dengan nomor 1-196 di [`../idea-bank.md`](../idea-bank.md). Konvensi kolom ada di [README](README.md); jadwal produksi aktif & konvensi tag (`[MERGED -> <ID>]`, `[NEEDS-REFRAME]`, `[BACKLOG-M5]`) ada di [`../roadmap-2026.md`](../roadmap-2026.md).
 Kolom **Humor** menunjuk baris di [humor-indonesia](humor-indonesia.md) (`ID-n`) atau [humor-global](humor-global.md) (`GL-n`) yang cocok untuk ide itu; `-` berarti belum ada.
 
 ## Sejarah & nostalgia (HP-001 s.d. HP-009)
@@ -73,32 +73,32 @@ Kolom **Humor** menunjuk baris di [humor-indonesia](humor-indonesia.md) (`ID-n`)
 | HP-044 | Kenapa layar HP sering disentuh saat tidur bisa kirim chat aneh | Pernah ketiduran sambil pegang HP lalu tanpa sadar nelpon mantan? | geli | mockup-motion | IG, TT | Humor ringan berbasis mekanisme touchscreen | - |
 | HP-045 | Dampak kebiasaan cas HP sambil main Mobile Legends di kasur | Main game sambil cas di atas kasur adalah resep bikin HP meledak. | takut | animasi | FB, TT | Kebiasaan gamer mobile lokal yang berbahaya | - |
 
-## Vibe coding (HP-046 s.d. HP-054)
+## Vibe coding (HP-046 s.d. HP-054) · `[BACKLOG-M5]`
 
 | Kode | Ide | Hook | Emosi | Format | Platform | Alasan viral | Humor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| HP-046 | Gue bikin aplikasi patungan makan siang pakai AI dalam 3 jam | Gue tantang diri bikin APK Android dari nol cuma modal prompt. | kagum | screen-record | IG, TT, YT | Eksperimen nyata, bukti kecepatan vibe coding | ID-50 |
-| HP-047 | Biaya sebenarnya bikin aplikasi mirip Gojek dari nol sampai rilis | Punya ide bikin aplikasi kayak Gojek? Siapkan uang segini dulu. | penasaran | teks-kinetik | IG, TT, YT | Mematahkan ekspektasi naif soal biaya dev | - |
-| HP-048 | Kenapa 90% aplikasi yang diunggah ke Play Store mati sepi | Gue pernah bikin app sebulan penuh, yang download cuma 12 orang. | geli | screen-record | TT, YT | Konfesi jujur developer yang menarik empati | ID-48 |
-| HP-049 | Ide aplikasi receh penghitung cicilan warung yang cuan diam-diam | Aplikasi jelek buatan satu orang ini omzetnya kalahin startup keren. | kagum | mockup-motion | IG, TT, YT | Inspirasi micro-SaaS lokal yang realistis | ID-46 |
-| HP-050 | Bedanya bikin APK sendiri untuk dipakai pribadi vs masuk Play Store | Bikin aplikasi buat HP sendiri itu gratis, tapi masuk Play Store ribet. | penasaran | screen-record | TT, YT | Mengedukasi aturan developer console Google | ID-47 |
-| HP-051 | Eksperimen bikin aplikasi pengingat minum air dalam 30 menit pakai AI | Cuma 30 menit ngobrol sama AI, aplikasi ini langsung jalan di HP. | kagum | screen-record | IG, TT, YT | Demo cepat yang memicu rasa ingin mencoba | ID-49 |
-| HP-052 | Kenapa satu bug kecil bisa bikin seluruh aplikasi bank error | Cuma gara-gara satu tanda koma salah, jutaan orang nggak bisa transfer. | geli | animasi | IG, TT, YT | Menjelaskan realita coding secara ringan | - |
-| HP-053 | Cara developer menyembunyikan fitur rahasia di dalam kode aplikasi | Gue developer, dan kami sering selipkan menu rahasia di dalam app. | penasaran | screen-record | TT, YT | Angle insider yang bikin penonton penasaran | - |
-| HP-054 | Kenapa bikin aplikasi iOS lebih mahal modalnya daripada Android | Mau bikin aplikasi iPhone? Kamu dipaksa beli barang ini dulu. | marah | teks-kinetik | TT, YT | Fakta ekosistem Apple yang bikin kaget awam | GL-47 |
+| HP-046 | Bikin aplikasi patungan makan siang pakai AI dalam 3 jam | Aku tantang diri bikin APK Android dari nol cuma modal prompt. | kagum | screen-record | IG, TT, YT | Eksperimen nyata, bukti kecepatan vibe coding `[BACKLOG-M5]` | ID-50 |
+| HP-047 | Biaya sebenarnya bikin aplikasi mirip Gojek dari nol sampai rilis | Punya ide bikin aplikasi kayak Gojek? Siapkan uang segini dulu. | penasaran | teks-kinetik | IG, TT, YT | Mematahkan ekspektasi naif soal biaya dev `[BACKLOG-M5]` | - |
+| HP-048 | Kenapa 90% aplikasi yang diunggah ke Play Store mati sepi | Pernah bikin app sebulan penuh, yang download cuma 12 orang. | geli | screen-record | TT, YT | Konfesi jujur developer yang menarik empati `[BACKLOG-M5]` | ID-48 |
+| HP-049 | Ide aplikasi receh penghitung cicilan warung yang cuan diam-diam | Aplikasi jelek buatan satu orang ini omzetnya kalahin startup keren. | kagum | mockup-motion | IG, TT, YT | Inspirasi micro-SaaS lokal yang realistis `[BACKLOG-M5]` | ID-46 |
+| HP-050 | Bedanya bikin APK sendiri untuk dipakai pribadi vs masuk Play Store | Bikin aplikasi buat HP sendiri itu gratis, tapi masuk Play Store ribet. | penasaran | screen-record | TT, YT | Mengedukasi aturan developer console Google `[BACKLOG-M5]` | ID-47 |
+| HP-051 | Eksperimen bikin aplikasi pengingat minum air dalam 30 menit pakai AI | Cuma 30 menit ngobrol sama AI, aplikasi ini langsung jalan di HP. | kagum | screen-record | IG, TT, YT | Demo cepat yang memicu rasa ingin mencoba `[BACKLOG-M5]` | ID-49 |
+| HP-052 | Kenapa satu bug kecil bisa bikin seluruh aplikasi bank error | Cuma gara-gara satu tanda koma salah, jutaan orang nggak bisa transfer. | geli | animasi | IG, TT, YT | Menjelaskan realita coding secara ringan `[BACKLOG-M5]` | - |
+| HP-053 | Cara developer menyembunyikan fitur rahasia di dalam kode aplikasi | Developer sering menyelipkan menu rahasia tersembunyi di dalam aplikasi HP-mu. | penasaran | screen-record | TT, YT | Angle insider yang bikin penonton penasaran `[BACKLOG-M5]` | - |
+| HP-054 | Kenapa bikin aplikasi iOS lebih mahal modalnya daripada Android | Mau bikin aplikasi iPhone? Kamu dipaksa beli barang ini dulu. | marah | teks-kinetik | TT, YT | Fakta ekosistem Apple yang bikin kaget awam `[BACKLOG-M5]` | GL-47 |
 
 ## Industri & bisnis (HP-055 s.d. HP-063)
 
 | Kode | Ide | Hook | Emosi | Format | Platform | Alasan viral | Humor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| HP-055 | Alasan HP Tiongkok bisa jual spek dewa dengan harga miring | Kenapa Xiaomi berani jual HP murah banget? Mereka nggak cari untung di sini. | penasaran | animasi | IG, TT, YT | Mengungkap strategi margin 5% dan monetisasi layanan | ID-55 |
-| HP-056 | Kenapa harga HP flagship Android anjlok parah setelah satu tahun | Beli HP 18 juta tahun lalu, hari ini dijual cuma laku 9 juta. | marah | animasi | FB, TT, YT | Topik panas depresiasi nilai jual kembali | ID-58 |
+| HP-055 | Alasan HP Tiongkok bisa jual spek dewa dengan harga miring | Kenapa Xiaomi berani jual HP murah? Bukan dari sini untungnya. | penasaran | animasi | IG, TT, YT | Mengungkap strategi margin 5% dan monetisasi layanan | ID-55 |
+| HP-056 | Kenapa harga HP flagship Android anjlok parah setelah satu tahun | Beli flagship tahun lalu, hari ini harganya anjlok hampir separuh. | marah | animasi | FB, TT, YT | Topik panas depresiasi nilai jual kembali | ID-58 |
 | HP-057 | Efek aturan blokir IMEI bikin harga iPhone resmi makin tinggi | Gara-gara satu aturan pemerintah ini, harga iPhone di Indonesia beda jauh. | marah | teks-kinetik | FB, IG, TT | Isu lokal sensitif soal pajak IMEI | ID-56, ID-57 |
 | HP-058 | Kenapa LG dan Sony menyerah jualan smartphone di Indonesia | Dulu raja elektronik rumah tangga, kenapa HP mereka kalah telak di sini? | penasaran | arsip-stock | FB, YT | Analisis bisnis singkat tentang kegagalan pasar | GL-61 |
 | HP-059 | Alasan merek HP sekarang sengaja menghilangkan kepala charger dari kotak | Bilangnya demi lingkungan, padahal ini cuan triliunan di balik kotak tipis. | marah | animasi | FB, IG, TT | Menguliti alasan greenwashing industri HP | ID-60 |
 | HP-060 | Kenapa semua HP sekarang bentuknya kotak hitam yang sama persis | HP zaman dulu punya bentuk gila, kenapa sekarang semuanya kembar? | penasaran | animasi | IG, TT, YT | Evolusi desain yang membosankan demi efisiensi | - |
 | HP-061 | Cara kerja bisnis HP "iPhone Inter" yang sering bikin pembeli nangis | Tergiur iPhone murah di marketplace? Ini jebakan sinyal 3 bulan. | takut | mockup-motion | FB, IG, TT | Kasus penipuan pasar abu-abu paling sering | - |
-| HP-062 | Kenapa HP lipat masih mahal banget meski sudah ada sejak 2019 | Sudah 7 tahun lewat, kenapa HP lipat belum juga turun ke 5 juta? | penasaran | animasi | TT, YT | Menjelaskan biaya engsel dan layar UTG | - |
+| HP-062 | Kenapa HP lipat masih mahal banget meski sudah ada sejak 2019 | Sudah bertahun-tahun rilis, kenapa HP lipat masih belum murah juga? | penasaran | animasi | TT, YT | Menjelaskan biaya engsel dan layar UTG | - |
 | HP-063 | Kemana perginya jutaan HP bekas rusak yang dibuang orang Indonesia | HP rusak yang kamu jual ke tukang loak akhirnya berakhir di sini. | kagum | arsip-stock | FB, YT | Fakta e-waste dan ekstraksi emas dari PCB | ID-62, GL-62 |
 
 ## Mitos vs fakta (HP-064 s.d. HP-072)
@@ -107,9 +107,9 @@ Kolom **Humor** menunjuk baris di [humor-indonesia](humor-indonesia.md) (`ID-n`)
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | HP-064 | Mitos HP kena air wajib langsung dimasukkan ke dalam beras | HP nyemplung langsung masukin beras? Justru itu bikin mesinnya makin parah. | penasaran | animasi | FB, IG, TT | Membantah mitos paling dipercaya di Indonesia | ID-64 |
 | HP-065 | Mitos charge HP semalaman bikin baterai langsung meledak atau hamil | Semua orang salah paham soal ngecas HP sampai pagi. Ini faktanya. | penasaran | animasi | FB, IG, TT | Menjelaskan chip manajemen daya modern | ID-65 |
-| HP-066 | Mitos sinyal 5G bikin sakit kepala atau merusak tubuh manusia | Takut radiasi 5G? Cahaya matahari di luar rumah jauh lebih berbahaya. | penasaran | animasi | FB, YT | Klarifikasi sains radiasi non-ionisasi | ID-66 |
+| HP-066 | Mitos sinyal 5G bikin sakit kepala atau merusak tubuh manusia | Takut radiasi sinyal 5G bikin sakit? Begini penjelasan sains sebenarnya. | penasaran | animasi | FB, YT | Klarifikasi sains radiasi non-ionisasi `[NEEDS-REFRAME: hindari perbandingan 5G vs matahari]` | ID-66 |
 | HP-067 | Mitos kamera 108MP pasti hasil fotonya lebih bagus dari 12MP | Kamera 108MP kalah tajam dari 12MP? Kamu baru saja kena trik angka. | marah | animasi | IG, TT, YT | Membongkar mitos megapixel vs ukuran sensor | ID-15 |
-| HP-068 | Mitos baterai harus dikuras sampai 0% dulu sebelum dicas penuh | Jangan tunggu baterai 0% baru dicas, aturan itu sudah mati 20 tahun lalu. | penasaran | animasi | FB, IG, YT | Perbedaan baterai NiCad lama vs Lithium-ion | ID-67 |
+| HP-068 | Mitos baterai harus dikuras sampai 0% dulu sebelum dicas penuh | Jangan tunggu baterai 0% baru dicas—aturan itu sudah usang. | penasaran | animasi | FB, IG, YT | Perbedaan baterai NiCad lama vs Lithium-ion | ID-67 |
 | HP-069 | Mitos pakai charger beda merek langsung merusak IC power HP | Boleh nggak cas iPhone pakai charger Xiaomi? Jawabannya bikin kaget. | penasaran | animasi | FB, IG, TT | Menjelaskan protokol USB-PD secara simpel | ID-69 |
 | HP-070 | Mitos mode pesawat bikin proses charging HP dua kali lebih cepat | Nyalain mode pesawat saat ngecas beneran ngebut atau cuma sugesti? | penasaran | teks-kinetik | IG, TT | Menguji klaim populer dengan data konsumsi daya | - |
 | HP-071 | Mitos RAM lebih besar selalu bikin performa HP makin kencang | RAM 12GB tapi chipset kentang tetap patah-patah. Ini analoginya. | geli | animasi | TT, YT | Analogi meja kerja vs pekerja yang mudah dipahami | ID-68 |
@@ -119,14 +119,14 @@ Kolom **Humor** menunjuk baris di [humor-indonesia](humor-indonesia.md) (`ID-n`)
 
 | Kode | Ide | Hook | Emosi | Format | Platform | Alasan viral | Humor |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| HP-073 | Beda nyata HP 2 juta vs 10 juta untuk pengguna kasual | Cuma buat WhatsApp dan TikTok, apa bedanya HP 2 juta dan 10 juta? | penasaran | animasi | FB, IG, TT | Relevan dengan daya beli audiens Indonesia | ID-75, ID-76 |
+| HP-073 | Beda nyata HP 2 juta vs 10 juta untuk pengguna kasual | Cuma buat WhatsApp dan TikTok, beda HP murah dan mahal apa? | penasaran | animasi | FB, IG, TT | Relevan dengan daya beli audiens Indonesia | ID-75, ID-76 |
 | HP-074 | iPhone bekas 5 jutaan vs Android baru 5 jutaan tahun ini | Punya budget 5 juta, mending iPhone jadul atau Android baru gres? | penasaran | teks-kinetik | IG, TT, YT | Pertanyaan abadi yang memancing ribuan komentar | - |
 | HP-075 | Fast charging 120W vs 20W: seberapa cepat bikin baterai rusak | Ngecas 15 menit penuh memang enak, tapi ini harga yang dibayar bateraimu. | penasaran | animasi | TT, YT | Perbandingan teknis yang menjawab keraguan pembeli | ID-78, GL-68 |
 | HP-076 | Layar 120Hz vs 60Hz: kenapa sekali coba susah balik lagi | Awalnya bilang 60Hz cukup, tapi setelah 3 hari pakai 120Hz mata berubah. | kagum | animasi | IG, TT, YT | Visualisasi frame rate langsung di layar | ID-79 |
 | HP-077 | Chipset Snapdragon vs MediaTek sekarang: masih relevan stigma panas? | Masih anggap MediaTek gampang panas? Kamu terjebak di tahun 2015. | penasaran | animasi | TT, YT | Mematahkan stigma lama komunitas gadget lokal | - |
 | HP-078 | Zoom optik vs zoom digital: kenapa foto bulan sering kelihatan palsu | HP kamu nggak beneran motret bulan, dia cuma nempelin gambar ini. | kagum | animasi | IG, TT, YT | Kontroversi AI moon shot yang selalu ramai | ID-99 |
 | HP-079 | eSIM vs kartu SIM fisik di Indonesia: mana yang lebih aman | HP dicuri pakai SIM fisik gampang dicabut, tapi eSIM beda cerita. | penasaran | animasi | FB, IG, YT | Edukasi teknologi baru yang mulai diadopsi operator | ID-80 |
-| HP-080 | HP gaming pakai kipas bawaan vs HP biasa ditambah cooler eksternal | Lebih dingin mana: HP gaming mahal atau HP biasa dikasih kipas 100 ribuan? | penasaran | animasi | TT, YT | Menarik bagi audiens gamer mobile budget | - |
+| HP-080 | HP gaming pakai kipas bawaan vs HP biasa ditambah cooler eksternal | Lebih dingin HP gaming mahal atau HP biasa pakai kipas tambahan? | penasaran | animasi | TT, YT | Menarik bagi audiens gamer mobile budget | - |
 | HP-081 | Google Photos vs memori HP: mana yang lebih aman untuk kenangan | HP hilang, foto 5 tahun ikut lenyap. Kenapa cloud jauh lebih murah? | takut | mockup-motion | FB, IG | Edukasi backup untuk pengguna umum | GL-90 |
 
 ## Tips hemat & anti-tipu (HP-082 s.d. HP-090)
@@ -140,7 +140,7 @@ Kolom **Humor** menunjuk baris di [humor-indonesia](humor-indonesia.md) (`ID-n`)
 | HP-086 | Tanda baterai HP pengganti itu palsu sebelum kamu pasang | Baterai ori harga 50 ribu? Ini cara bedain yang asli dan abal-abal. | penasaran | teks-kinetik | FB, TT | Menghindari risiko baterai kembung/meledak | - |
 | HP-087 | Cara bedakan iPhone bekas rekondisi dengan iPhone second resmi | Jangan cuma cek battery health 100%, penjual nakal bisa suntik angkanya. | takut | mockup-motion | IG, TT, YT | Membongkar trik suntik BH di pasar lokal | ID-83, ID-88 |
 | HP-088 | Trik hemat baterai darurat saat mati lampu dan powerbank habis | Mati lampu dan baterai sisa 10%? Lakukan ini biar tahan 6 jam. | penasaran | screen-record | FB, IG, TT | Tips darurat praktis dengan save rate tinggi | - |
-| HP-089 | Kenapa ganti layar HP rusak di konter sering bikin warna pucat | Ganti LCD murah 200 ribuan bikin layar jadi aneh? Ini bedanya OLED dan KW. | penasaran | animasi | FB, TT | Edukasi kualitas part servis HP | ID-41 |
+| HP-089 | Kenapa ganti layar HP rusak di konter sering bikin warna pucat | Ganti layar murah bikin warna pucat? Ini beda OLED dan KW. | penasaran | animasi | FB, TT | Edukasi kualitas part servis HP | ID-41 |
 | HP-090 | Cara cek status garansi dan keaslian IMEI sebelum beli online | Sebelum klik terima pesanan HP online, wajib cek situs pemerintah ini. | takut | screen-record | FB, IG, TT | Mencegah kerugian jutaan saat belanja online | GL-86 |
 
 ## AI di HP (HP-091 s.d. HP-100)
