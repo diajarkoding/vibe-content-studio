@@ -11,7 +11,7 @@ description: >-
 Produces a compact `explainer-engine/episodes/<dir>/brief.md` (<= 40 lines) without loading entire research banks into context.
 
 ## Token-Saving Lookup Rules
-- **Do not read entire idea files.** Use targeted search (`rg -n`) on `research/idea-bank.md` or `research/hp-gadget/README.md` to pick one candidate row or read only the relevant week/serial table.
+- **Do not read entire idea files.** Start by reading the active batch table in `research/roadmap-2026.md` (Single Source of Truth, Inti + Orbit 60/25/15), then use targeted search (`rg -n`) on `research/idea-bank.md` or `research/hp-gadget/` only for the chosen ID. Skip rows tagged `[MERGED -> <ID>]`, `[GLOBAL-ONLY]`, or `[BACKLOG-M5]`, and always apply the safe hook note on `[NEEDS-REFRAME]` rows.
 - Read [idea-scoring.md](./references/idea-scoring.md) only if validating a brand-new topic outside the banks.
 - Read **only the mapping table** in `brand/README.md` (lines 22-66) to assign Module 1-5.
 
