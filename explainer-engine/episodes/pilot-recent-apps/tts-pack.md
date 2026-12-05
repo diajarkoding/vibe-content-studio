@@ -1,4 +1,4 @@
-# TTS Pack · ep001-recent-apps · Hapus recent apps bikin boros (Sunda Priangan)
+# TTS Pack · pilot-recent-apps · Hapus recent apps bikin boros (Sunda Priangan)
 
 - **Modul Brand:** 1 (Edukasi) · **Accent Preset:** `sunda-priangan` (dosis penuh: 6 partikel / 149 kata; melodi Priangan hangat tanpa parodi F/V → P)
 - **Catatan Pipeline:** `HP` diubah jadi `hape` di kedua transkrip TTS; untuk ElevenLabs, `baterai` ditulis `batre` dan `CPU` ditulis `si-pi-yu`. Subtitle `captions.json` tetap memakai naskah `vo` bersih dari `naskah.md`.

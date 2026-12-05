@@ -1,4 +1,4 @@
-# Storyboard · ep001-recent-apps · Modul 1 (Edukasi)
+# Storyboard · pilot-recent-apps · Modul 1 (Edukasi)
 
 - **Ide #:** HP-019 · **Modul:** 1 Edukasi (`edukasi`) · **Safe Zone:** `x 65–940`, `y 270–1250` (visual `y 430–1120` pusat `y 790`; caption 1 baris maks 3 kata di `y 1130–1245`; `y > 1250` hanya latar + gradien)
 - **Durasi Aktual (VO dipangkas jeda sunyi + limiter `-1 dBTP`):** ~52,9 dtk VO + padding = **~55,7 dtk** (< 60 dtk Shorts).

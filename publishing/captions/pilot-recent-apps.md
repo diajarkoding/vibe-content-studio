@@ -1,4 +1,4 @@
-# Publishing Captions · ep001-recent-apps · HP-019
+# Publishing Captions · pilot-recent-apps · HP-019
 
 - **Topik:** Kenapa hapus aplikasi dari recent apps justru bikin HP boros
 - **Modul:** 1 (Edukasi) · **Serial:** Di Balik Layar OS

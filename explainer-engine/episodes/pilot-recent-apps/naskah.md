@@ -1,4 +1,4 @@
-# Naskah · ep001-recent-apps · Hapus recent apps bikin boros
+# Naskah · pilot-recent-apps · Hapus recent apps bikin boros
 
 - **Ide #:** HP-019 (Serial 3: Di Balik Layar OS)
 - **Modul Brand:** 1 (Edukasi) · **Accent Preset:** `sunda-priangan` (dosis penuh: **6 partikel** / 149 kata — `teh` 1×, `sok` 1×, `mah` 2×, `pisan` 1×, `atuh` 1×; lolos tes telinga non-Sunda, tanpa mengapit istilah teknis)

@@ -1,4 +1,4 @@
-# Brief · ep001-recent-apps · Hapus recent apps bikin boros
+# Brief · pilot-recent-apps · Hapus recent apps bikin boros
 - **Ide #:** HP-019 · **Modul Brand:** 1 (Edukasi) · **Emosi:** Penasaran
 - **Segmen:** S1 + S2 (catatan teknis S3 di caption/pinned comment) · **Platform Utama:** TikTok, IG Reels, YT Shorts
 - **Accent Preset:** sunda-priangan (dosis penuh Modul 1: 4–6 partikel/150 kata, tes telinga nasional) · **Durasi Target:** 45–55 dtk
