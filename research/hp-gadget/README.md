@@ -35,7 +35,7 @@ Seluruh **19 pasang irisan/duplikasi** sudah ditetapkan versi kanoniknya dan dit
 | `HP-078`, `HP-012`, `HP-087`, `HP-081`, `HP-099` | `HP-198`, `HP-180`, `HP-186`, `HP-185`, `HP-191` (`[MERGED -> HP-0xx]`) | Pasangan kembar ID vs Global — pakai versi ID sebagai kanonik |
 | `NEW-15` | `HP-135` (`[MERGED -> NEW-15]`) | Perbandingan 3 metode login (SMS OTP vs authenticator vs Passkey) lebih lengkap |
 
-**Status keputusan terbuka (Selesai 30 Nov 2026):** jadwal tayang aktif kini mengikuti [`../roadmap-2026.md`](../roadmap-2026.md) (4 video/minggu, dimulai dari `ep001-recent-apps` = `HP-019`). Seluruh 9 *hook* > 12 kata sudah dirapikan ke ≤ 12 kata dan 7 klaim rawan cek fakta sudah ditandai `[NEEDS-REFRAME]` langsung di tabel ide.
+**Status keputusan terbuka (Selesai 30 Nov 2026):** jadwal tayang aktif kini mengikuti [`../roadmap-2026.md`](../roadmap-2026.md) (4 video/minggu, dimulai dari episode pilot `pilot-recent-apps` = `HP-019`). Seluruh 9 *hook* > 12 kata sudah dirapikan ke ≤ 12 kata dan 7 klaim rawan cek fakta sudah ditandai `[NEEDS-REFRAME]` langsung di tabel ide.
 
 ## Cek fakta sebelum naskah
 

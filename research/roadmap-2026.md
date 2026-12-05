@@ -37,7 +37,7 @@ Digunakan di `idea-bank.md`, `ide-indonesia.md`, dan `ide-global.md` agar `/cont
 
 | Slot | Kode | Lapisan | Pilar | Modul | Emosi | Judul Kerja & Hook (≤ 12 kata) | Format | Status | Folder Episode |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `HP-019` | Inti | 1 · Mitos/OS | 1 | Penasaran | **Hapus recent apps bikin boros** — *Kebiasaan tutup semua aplikasi ini justru bikin baterai HP kamu jebol.* | mockup-motion | `in-progress` | `ep001-recent-apps` |
+| 1 | `HP-019` | Inti | 1 · Mitos/OS | 1 | Penasaran | **Hapus recent apps bikin boros** — *Kebiasaan tutup semua aplikasi ini justru bikin baterai HP kamu jebol.* | mockup-motion | `in-progress` (pilot) | `pilot-recent-apps` |
 | 2 | `HP-028` | Orbit Dekat | 2 · Anti-Scam | 3 | Takut | **Bahaya APK undangan nikah WA** — *Satu klik file undangan di WhatsApp, saldo rekening bisa habis seketika.* | mockup-motion | `ide` | - |
 | 3 | `#139` | Inti | 2 · Aplikasi Harian | 1 | Kaget | **Dari mana Maps tahu jalan macet** — *Google Maps tahu jalanan macet sebelum kamu lewat. Siapa yang lapor?* | animasi | `ide` | - |
 | 4 | `#102` | Orbit Budaya | 3 · Nostalgia | 2 | Nostalgia | **Baterai Nokia tahan seminggu** — *Nokia dulu seminggu tanpa cas. Sekarang sehari dua kali. Kenapa?* | animasi | `ide` | - |

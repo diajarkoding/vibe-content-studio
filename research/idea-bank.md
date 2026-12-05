@@ -2,7 +2,7 @@
 
 Sumber: Blueprint Bagian B1 (ide 1-36) dan ekspansi tema (ide 37-196).
 Status per ide: `ide` -> `naskah` -> `episode.json` -> `tayang` (atau `[MERGED -> <ID>]` bila digabung ke versi kanonik).
-> **Jadwal Produksi Aktif:** Mulai 30 Nov 2026, urutan produksi dan tayang terpadu mengikuti [**`roadmap-2026.md`**](roadmap-2026.md) (model **Inti + Orbit 60/25/15**, 4 video/minggu, dimulai dari `ep001-recent-apps` / `HP-019`). Jadwal 4 minggu Top 30 di bawah ini disimpan sebagai arsip referensi.
+> **Jadwal Produksi Aktif:** Mulai 30 Nov 2026, urutan produksi dan tayang terpadu mengikuti [**`roadmap-2026.md`**](roadmap-2026.md) (model **Inti + Orbit 60/25/15**, 4 video/minggu, dimulai dari episode pilot `pilot-recent-apps` / `HP-019`). Jadwal 4 minggu Top 30 di bawah ini disimpan sebagai arsip referensi.
 Bank terpisah untuk topik HP & gadget (200 ide `HP-001`..`HP-200`) beserta 200 sisipan humor dan meme ada di [hp-gadget/](hp-gadget/README.md); nomornya tidak bentrok dengan bank ini.
 
 ## Aturan singkat
