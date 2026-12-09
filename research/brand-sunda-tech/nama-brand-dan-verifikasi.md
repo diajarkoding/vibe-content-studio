@@ -96,6 +96,25 @@ Dokumen ini menyimpan **Deliverable A** (50 kandidat nama kanal berbasis teori M
 
 ---
 
+## Kandidat Terkuat yang Akan Dipilih (Shortlist Final — 4 Nama)
+
+Hasil kurasi akhir berdasarkan kesesuaian niche (**edukasi & bedah mitos HP/gadget/teknologi sehari-hari berbasis motion graphic 9:16 dengan sentuhan *Sunda-Tech* yang tetap dipahami secara nasional**) serta pengecekan indeks pencarian publik lintas platform (TikTok, Instagram, YouTube, Facebook) per **10 Desember 2026**:
+
+| No | Nama | Sumber | Handle Utama | Karakter | Tagline / Sign-off | Alasan Terpilih & Status Cek |
+| --- | --- | --- | --- | --- | --- | --- |
+| **1** | **Saung Sinyal** | Daftar (No. 2) | `@saungsinyal` | 11 | *"Mampir terus biar makin paham, di Saung Sinyal."* | Terkuat untuk *world-building* semesta karakter Sunda (*Kang Dadan, Mang Oded*, dll.) sekaligus relevan dengan niche HP/jaringan. Belum terindeks dipakai akun/kanal aktif di TT/IG/YT/FB. |
+| **2** | **Kitu Tekno** | Daftar (No. 4) | `@kitutekno` | 9 | *"Oh jadi gitu? Ya Kitu Tekno!"* | Sangat ringkas dan cocok untuk format *aha-moment* video pendek (<60 detik). Aksen Sunda halus (*kitu* = begitu) yang mudah dipahami secara nasional. Belum terindeks dipakai akun/kanal kreator Indonesia di TT/IG/YT/FB. |
+| **3** | **Bale Gawai** | Baru (di luar daftar) | `@balegawai` | 9 | *"Urusan HP nggak usah pusing, obrolin di Bale Gawai."* | Memadukan nuansa *Sunda-Tech* hangat (*bale* = balai kumpul santai) dengan kata *gawai* (HP/gadget). Belum terindeks dipakai akun/kanal di TT/IG/YT/FB. |
+| **4** | **Ulik Gawai** | Baru (di luar daftar) | `@ulikgawai` | 9 | *"Biar nggak asal pakai, yuk Ulik Gawai!"* | *Explainer* nasional yang santai dan langsung menggambarkan isi konten (*ulik* = membongkar/menyelidiki sampai paham + *gawai*). Belum terindeks dipakai akun/kanal di TT/IG/YT/FB. |
+
+> **Catatan Pembaruan Evaluasi Daftar Awal (2026-12-10):**
+> - **Logika Saku (No. 1):** Ditemukan kanal YouTube aktif **Logika Saku (`@Logikasaku`)** di niche edukasi keuangan pribadi, sehingga diturunkan dari prioritas utama.
+> - **Sakedap Tekno (No. 5):** Memiliki kemiripan tinggi dengan kanal YouTube aktif **Tekno Sakedap (`@teknosakedap`)**.
+> - **Paham Duluan (No. 3):** Banyak bertabrakan dengan kode promo bimbel (`PAHAMDULUAN`) dan terlalu umum di luar niche teknologi.
+> - **Langkah Wajib:** Keempat kandidat di atas tetap harus dicek langsung melalui menu **Edit Profile / Daftar Akun** di TikTok, Instagram, YouTube, dan Facebook sesuai protokol Deliverable E sebelum finalisasi aset/logo.
+
+---
+
 ## Deliverable E — Protokol Verifikasi & Rencana Cadangan
 
 ### 1. Tabel Ringkasan Status Verifikasi (Top 10 Kandidat Utama)
