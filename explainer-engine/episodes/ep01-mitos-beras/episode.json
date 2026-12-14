@@ -1,0 +1,331 @@
+{
+  "id": "ep01-mitos-beras",
+  "title": "Mitos HP kena air masuk beras",
+  "module": "keputusan",
+  "layoutProfile": "full",
+  "background": "ornamen-wireframe",
+  "voice": {
+    "engine": "gemini-tts",
+    "lang": "id-ID"
+  },
+  "music": "_shared/music/keputusan-percussive-groove-118bpm.wav",
+  "musicVolume": 0.09,
+  "narrator": {
+    "enabled": true,
+    "iket": "simpul",
+    "restExpression": "smile",
+    "size": 164,
+    "framed": false,
+    "shadow": true
+  },
+  "scenes": [
+    {
+      "type": "HookTitle",
+      "vo": "HP Mang Asep jatuh ke bak mandi. Mang Asep panik, langsung kubur HP-nya di karung beras.",
+      "ttsText": "[excited] Hape Mang Asep jatuh ke bak mandi. <short pause> Mang Asep panik, langsung kubur hape-nya di karung beras.",
+      "onScreen": "HP jatuh ke bak mandi!",
+      "visual": {
+        "object": "phone",
+        "state": "bak mandi"
+      },
+      "narratorCue": {
+        "hidden": true
+      },
+      "sfx": [
+        { "file": "_shared/sfx/splash.wav", "atRatio": 0.18, "volume": 0.65 },
+        { "file": "_shared/sfx/whoosh.wav", "atRatio": 0.62, "volume": 0.4 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-01-bak-mandi.png",
+          "weight": 0.48,
+          "motion": "shake-zoom",
+          "atmosphere": "splash"
+        },
+        {
+          "file": "clips/keyframe-01b-kubur-beras.png",
+          "weight": 0.52,
+          "motion": "zoom-in",
+          "atmosphere": "none"
+        }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "vo": "Dia tunggu seharian. Bajak sawah, naik kerbau, nongkrong pos ronda, lalu tidur. Pas bangun, HP-nya dinyalain, layar kedip sekali, lalu mati total.",
+      "ttsText": "Dia tunggu seharian. Bajak sawah, naik kerbau, nongkrong pos ronda, lalu tidur. <short pause> Pas bangun, [surprised] hape-nya dinyalain, layar kedip sekali, lalu mati total.",
+      "onScreen": "Dikubur 24 jam malah mati",
+      "nodes": ["clock", "phone", "skull"],
+      "edges": [
+        ["clock", "phone"],
+        ["phone", "skull"]
+      ],
+      "nodeLabels": {
+        "clock": "Tunggu 24 Jam",
+        "phone": "Dinyalain Pagi",
+        "skull": "MATI TOTAL"
+      },
+      "highlight": "skull",
+      "packet": "data",
+      "tone": "error",
+      "layout": "chain",
+      "narratorCue": {
+        "hidden": true
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.15, "volume": 0.35 },
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.42, "volume": 0.35 },
+        { "file": "_shared/sfx/power-fail.wav", "atRatio": 0.78, "volume": 0.68 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-02a-timelapse.png",
+          "weight": 0.34,
+          "motion": "pan-right",
+          "atmosphere": "sunlight"
+        },
+        {
+          "file": "clips/keyframe-02b-pos-ronda-malam.png",
+          "weight": 0.28,
+          "motion": "pan-left",
+          "atmosphere": "fireflies"
+        },
+        {
+          "file": "clips/keyframe-02b-mati-total.png",
+          "weight": 0.38,
+          "motion": "flash-punch",
+          "atmosphere": "danger"
+        }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "vo": "Tahan dulu, Mang! HP nyemplung ke air malah dikubur di beras? HP-nya teh atuh makin rusak.",
+      "ttsText": "[surprised] Tahan dulu, Mang! Hape nyemplung ke air malah dikubur di beras? <short pause> Hape-nya teh, atuh makin rusak.",
+      "onScreen": "Mitos beras bikin makin rusak",
+      "nodes": ["droplet", "alert"],
+      "edges": [
+        ["droplet", "alert"]
+      ],
+      "nodeLabels": {
+        "droplet": "HP Basah",
+        "alert": "Beras · MITOS"
+      },
+      "highlight": "alert",
+      "packet": "data",
+      "tone": "error",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "center",
+        "angle": "tilt-right",
+        "mood": "curious",
+        "eyes": "front",
+        "bubble": "Tahan, Mang!",
+        "bubbleWindow": [0.05, 0.35]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/stamp.wav", "atRatio": 0.42, "volume": 0.65 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-01b-kubur-beras.png",
+          "weight": 1,
+          "motion": "zoom-out",
+          "atmosphere": "danger",
+          "overlay": "mitos-stamp"
+        }
+      ]
+    },
+    {
+      "type": "Analogy",
+      "vo": "Coba cek hasil tes 24 jam ini, buktina teh jelas. Diangin-anginin biasa hampir dua kali lebih cepat kering. Daripada dikubur di beras, keringnya lama pisan.",
+      "ttsText": "[curious] Coba cek hasil tes 24 jam ini, buktina teh jelas. <short pause> Diangin-anginin biasa hampir dua kali lebih cepat kering. Daripada dikubur di beras, keringnya la...ma pisan.",
+      "onScreen": "Angin biasa 2x lebih cepat",
+      "left": {
+        "object": "wind",
+        "label": "Angin Biasa",
+        "note": "7,6 ml · 24 jam"
+      },
+      "right": {
+        "object": "clock",
+        "label": "Beras",
+        "note": "4 ml · Lama"
+      },
+      "link": ">",
+      "narratorCue": {
+        "position": "left",
+        "moveTo": {
+          "position": "right",
+          "atRatio": 0.55
+        },
+        "mood": "curious",
+        "eyes": "front",
+        "glanceWindow": [0.45, 0.7]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.18, "volume": 0.4 },
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.52, "volume": 0.5 },
+        { "file": "_shared/sfx/stamp.wav", "atRatio": 0.82, "volume": 0.5 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-08-rebutan-beras.png",
+          "weight": 1,
+          "motion": "zoom-in",
+          "atmosphere": "sunlight",
+          "overlay": "drying-chart"
+        }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "vo": "Parahnya lagi, debu pati beras teh gampang nyangkut di lubang charger. Kena sisa air, jadinya lengket kayak adonan gorengan. Sampai Apple melarang keras, takut HP-nya malah jadi gorengan beneran.",
+      "ttsText": "Parahnya lagi, debu pati beras teh gampang nyangkut di lubang charger. Kena sisa air, [chuckle] jadinya lengket kayak adonan gorengan. <short pause> [amused] Sampai Apple melarang keras, takut hape-nya malah jadi gorengan beneran.",
+      "onScreen": "Pati beras nyangkut di charger",
+      "nodes": ["droplet", "alert", "skull"],
+      "edges": [
+        ["droplet", "alert"],
+        ["alert", "skull"]
+      ],
+      "nodeLabels": {
+        "droplet": "Pati + Air",
+        "alert": "Gorengan",
+        "skull": "Stop Apple"
+      },
+      "highlight": "skull",
+      "packet": "data",
+      "tone": "error",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "right",
+        "mood": "funny",
+        "eyes": "front",
+        "bubble": "Gorengan?!",
+        "bubbleWindow": [0.35, 0.65]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.42, "volume": 0.45 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.76, "volume": 0.55 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-05-adonan-gorengan.png",
+          "weight": 1,
+          "motion": "pan-right",
+          "atmosphere": "danger",
+          "overlay": "none"
+        }
+      ]
+    },
+    {
+      "type": "Analogy",
+      "vo": "Bayangin cucian basah yang kamu tutup rapat di toples. Airnya nggak ke mana-mana, terjebak di dalam. Nah gitu, di mesin HP juga sama. Sisa air ini teh malah bikin mesin HP karatan.",
+      "ttsText": "[warmly] Bayangin cucian basah yang kamu tutup rapat di toples. Airnya nggak ke mana-mana, terjebak di dalam. <short pause> Nah gitu, di mesin hape juga sama. Sisa air ini teh, malah bikin mesin hape karatan.",
+      "onScreen": "Air terjebak bikin karatan",
+      "left": {
+        "object": "droplet",
+        "label": "Cucian di Toples",
+        "note": "Air terjebak"
+      },
+      "right": {
+        "object": "phone",
+        "label": "Mesin HP di Beras",
+        "note": "Cepat karatan"
+      },
+      "link": "=",
+      "narratorCue": {
+        "position": "center",
+        "mood": "relatable",
+        "eyes": "front"
+      },
+      "sfx": [
+        { "file": "_shared/sfx/whoosh.wav", "atRatio": 0.15, "volume": 0.35 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.78, "volume": 0.5 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-02b-mati-total.png",
+          "weight": 1,
+          "motion": "zoom-in",
+          "atmosphere": "none",
+          "overlay": "jar-corrosion"
+        }
+      ]
+    },
+    {
+      "type": "FlowDiagram",
+      "vo": "Kalau HP kena air, langsung matikan dulu. Tepuk pelan dengan lubang charger menghadap bawah biar airnya keluar. Taruh di tempat kering berangin, tunggu 30 menit sampai 24 jam. Jangan juga pakai pengering rambut, panasnya bisa merusak segel HP.",
+      "ttsText": "[calm] Kalau hape kena air, <short pause> langsung matikan dulu. Tepuk pelan dengan lubang charger menghadap bawah biar airnya keluar. Taruh di tempat kering berangin, tunggu 30 menit sampai 24 jam. Jangan juga pakai pengering rambut, panasnya bisa merusak segel hape.",
+      "onScreen": "3 langkah aman HP kena air",
+      "nodes": ["power", "droplet", "wind", "flame"],
+      "edges": [
+        ["power", "droplet"],
+        ["droplet", "wind"],
+        ["wind", "flame"]
+      ],
+      "nodeLabels": {
+        "power": "1. Matikan HP",
+        "droplet": "2. Tepuk ke Bawah",
+        "wind": "3. Anginkan 30m-24j",
+        "flame": "Jangan Hair Dryer"
+      },
+      "highlight": "wind",
+      "packet": "data",
+      "tone": "data",
+      "layout": "chain",
+      "narratorCue": {
+        "position": "center",
+        "mood": "serious",
+        "eyes": "front"
+      },
+      "sfx": [
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.18, "volume": 0.4 },
+        { "file": "_shared/sfx/tick.wav", "atRatio": 0.42, "volume": 0.4 },
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.68, "volume": 0.5 },
+        { "file": "_shared/sfx/thud.wav", "atRatio": 0.86, "volume": 0.45 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-08-rebutan-beras.png",
+          "weight": 0.65,
+          "motion": "zoom-in",
+          "atmosphere": "breeze",
+          "overlay": "safe-steps"
+        },
+        {
+          "file": "clips/keyframe-07b-jangan-hairdryer.png",
+          "weight": 0.35,
+          "motion": "shake-zoom",
+          "atmosphere": "danger",
+          "overlay": "none"
+        }
+      ]
+    },
+    {
+      "type": "OutroLoop",
+      "vo": "Tahan dulu atuh Mang, niat kubur HP di karung berasnya. Simpan video ini, biar pas HP kecebur nggak ikut rebutan beras. Nantikan bongkar mitos HP jadul lainnya di episode berikutnya.",
+      "ttsText": "[warmly] Tahan du...lu atuh Mang, niat kubur hape di karung berasnya. <short pause> Simpan video ini, biar pas hape kecebur, [chuckle] nggak ikut rebutan beras. Nantikan bongkar mitos hape jadul lainnya di episode berikutnya.",
+      "onScreen": "Simpan biar nggak rebutan beras",
+      "cta": "Simpan · @saungsinyal",
+      "narratorCue": {
+        "position": "right",
+        "mood": "playful",
+        "eyes": "front",
+        "bubble": "Jangan rebutan!",
+        "bubbleWindow": [0.42, 0.78]
+      },
+      "sfx": [
+        { "file": "_shared/sfx/ping.wav", "atRatio": 0.48, "volume": 0.48 },
+        { "file": "_shared/sfx/whoosh.wav", "atRatio": 0.85, "volume": 0.35 }
+      ],
+      "storySlides": [
+        {
+          "file": "clips/keyframe-08-rebutan-beras.png",
+          "weight": 1,
+          "motion": "zoom-out",
+          "atmosphere": "breeze"
+        }
+      ]
+    }
+  ]
+}

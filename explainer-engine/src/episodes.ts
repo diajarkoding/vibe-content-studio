@@ -1,5 +1,6 @@
 import { Episode } from "./schema/episode";
 import smoke from "../episodes/_template/episode.json";
+import ep01MitosBeras from "../episodes/ep01-mitos-beras/episode.json";
 import pilotRecentApps from "../episodes/pilot-recent-apps/episode.json";
 
 /**
@@ -8,6 +9,7 @@ import pilotRecentApps from "../episodes/pilot-recent-apps/episode.json";
  */
 export const episodes = [
   { dir: "_template", episode: Episode.parse(smoke) },
+  { dir: "ep01-mitos-beras", episode: Episode.parse(ep01MitosBeras) },
   { dir: "pilot-recent-apps", episode: Episode.parse(pilotRecentApps) },
 ];
 
