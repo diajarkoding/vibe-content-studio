@@ -1,6 +1,7 @@
 import React from "react";
 import { spring, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, font, safeZone, springs, zones } from "../theme/tokens";
+import { colors, font, springs } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 
 /**
  * Judul editorial stabil tanpa layout shift di tengah scene.
@@ -15,6 +16,7 @@ export const Headline: React.FC<{
 }> = ({ text, mode = "chip", delay = 0, heroSize }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { safeZone, zones } = useLayoutProfile();
   const p = spring({ frame: frame - delay, fps, config: springs.snappy });
   const isHero = mode === "hero";
   const fontSize = isHero ? (heroSize ?? 64) : 44;

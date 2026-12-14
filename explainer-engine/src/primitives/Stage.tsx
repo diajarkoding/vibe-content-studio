@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, LEGACY_VISUAL_CENTER_Y, video, zones } from "../theme/tokens";
+import { colors, LEGACY_VISUAL_CENTER_X, LEGACY_VISUAL_CENTER_Y, video } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 import { SundaBackdrop, useBackdropVariant, type BackdropId } from "./SundaBackdrop";
 
 const W = video.portrait.width;
@@ -39,22 +40,29 @@ export const Stage: React.FC<{ children: React.ReactNode; fadeIn?: number }> = (
  * memperbesarnya sebesar `fit`. `fit` dipilih per visual agar lebar akhir tetap ≤ 875 px (x 65-940).
  * Visual MockupMotion digambar di sekitar y ±710, jadi digeser ke centerY baru.
  */
-export const VisualFrame: React.FC<{ children: React.ReactNode; fit?: number }> = ({ children, fit = 1 }) => (
-  <AbsoluteFill
-    style={{
-      transformOrigin: `${zones.stage.centerX}px ${LEGACY_VISUAL_CENTER_Y}px`,
-      transform: `translateY(${zones.stage.centerY - LEGACY_VISUAL_CENTER_Y}px) scale(${fit})`,
-    }}
-  >
-    {children}
-  </AbsoluteFill>
-);
+export const VisualFrame: React.FC<{ children: React.ReactNode; fit?: number }> = ({ children, fit = 1 }) => {
+  const profile = useLayoutProfile();
+  const dx = profile.zones.stage.centerX - LEGACY_VISUAL_CENTER_X;
+  const dy = profile.zones.stage.centerY - LEGACY_VISUAL_CENTER_Y;
+  const effectiveScale = fit * profile.stageScaleBoost;
+  return (
+    <AbsoluteFill
+      style={{
+        transformOrigin: `${LEGACY_VISUAL_CENTER_X}px ${LEGACY_VISUAL_CENTER_Y}px`,
+        transform: `translate(${dx}px, ${dy}px) scale(${effectiveScale})`,
+      }}
+    >
+      {children}
+    </AbsoluteFill>
+  );
+};
 
 /** Latar Clean Editorial Tech: memakai SundaBackdrop bila aktif di episode/scene, atau dot-grid default. */
 export const Backdrop: React.FC<{ variant?: BackdropId }> = ({ variant }) => {
   const ctxVariant = useBackdropVariant();
   const active = variant ?? ctxVariant;
   const frame = useCurrentFrame();
+  const { zones } = useLayoutProfile();
   if (active !== "dots") {
     return <SundaBackdrop variant={active} />;
   }
@@ -69,11 +77,13 @@ export const Backdrop: React.FC<{ variant?: BackdropId }> = ({ variant }) => {
         }}
       />
       {/* zona ambient (y > 1500): gradien gelap halus agar teks putih UI platform tetap terbaca di latar terang */}
-      <AbsoluteFill
-        style={{
-          background: `linear-gradient(to bottom, transparent ${zones.ambient.gradientFrom}px, rgba(14,18,32,${zones.ambient.gradientMaxAlpha}) ${video.portrait.height}px)`,
-        }}
-      />
+      {zones.ambient.gradientMaxAlpha > 0 && (
+        <AbsoluteFill
+          style={{
+            background: `linear-gradient(to bottom, transparent ${zones.ambient.gradientFrom}px, rgba(14,18,32,${zones.ambient.gradientMaxAlpha}) ${video.portrait.height}px)`,
+          }}
+        />
+      )}
       <AbsoluteFill
         style={{
           background:

@@ -70,20 +70,33 @@ Modul hanya boleh menambah satu font aksen (misalnya serif untuk dokumenter). Ma
 
 ## Layout dan safe zone
 
-UI aplikasi menutupi bagian atas, bawah, dan kanan video, dan besarnya berbeda tiap platform. Pengukuran yang beredar untuk kanvas 1080×1920:
+UI aplikasi menutupi bagian atas, bawah, dan kanan video, dan besarnya berbeda tiap platform. Pengukuran acuan untuk kanvas 1080×1920:
 
 | Platform | Atas | Bawah | Kiri | Kanan |
 | --- | --- | --- | --- | --- |
-| TikTok | 220 px | 480 px | 60 px | 140 px |
-| Instagram Reels | 270 px | 670 px | 65 px | 120 px |
+| TikTok | 220–230 px | 480–540 px | 60 px | 140–160 px |
+| Instagram Reels | 270 px | 670 px | 65 px | 120–140 px |
+| Facebook Reels | 270 px | 680 px | 65 px | 120–140 px |
+| YouTube Shorts | 260 px | 500 px | 60 px | 180–190 px |
 
-**Aturan channel** (ambil yang paling ketat dari keduanya): teks dan objek penting hanya di area **x 65-940 px, y 270-1250 px**. Di luar area itu hanya latar dan dekorasi. YouTube Shorts punya rel tombol kanan yang lebih lebar, jadi jaga sisi kanan tetap kosong. Angka ini bisa berubah saat aplikasi diperbarui. Remotion punya overlay Social Safe Zones untuk mengeceknya saat preview.
+### 3 Mode Layout (`layoutProfile`)
 
-**Batas bawah y 1250 tetap dipertahankan.** Angka TikTok (bawah 480 px) saja akan mengizinkan informasi sampai y 1440, tetapi Reels (bawah 670 px) mulai menutup di y 1250. Memakai y 1250-1450 berarti kehilangan satu platform, jadi area itu hanya untuk latar. Cek ulang dengan template resmi tiap platform bila channel hanya menarget satu platform.
+Satu sumber di kode: `explainer-engine/src/theme/layoutProfiles.ts`. Agent menentukan `layoutProfile` di `brief.md` (Stage 1) dan menyimpannya di `episode.json`:
 
-### Pemetaan zona layar 9:16
+| `layoutProfile` | Kapan Dipakai | Safe Zone (`x`, `y`) | Pusat Stage | Headline / Caption | Ambient & TalkingHead |
+| --- | --- | --- | --- | --- | --- |
+| **`multi`** *(Default)* | 1 file untuk upload serentak ke IG Reels, FB Reels, TikTok, YT Shorts. | `x 65–940`, `y 270–1250`, `railRight 900` (`y ≥ 800`) | `502, 790` | Headline `270–420` (`chip y 282`), Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` |
+| **`full`** *(Tanpa Safe Zone)* | Master clean, portofolio, embed web, presentasi, atau edit lanjutan. | `x 48–1032`, `y 80–1840` (margin estetika tipis) | `540, 870` (`boost 1.12x`, bisa diubah ke `1.0` di `layoutProfiles.ts`) | Headline `100–240`, Caption `1510–1640` | Tanpa gradien gelap, `TalkingHead` `y = 1680` |
+| **`ig-reels`** | Konten khusus Instagram Reels / crop grid 3:4. | `x 65–940`, `y 270–1250`, `railRight 920` | `502, 790` | Headline `270–420`, Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` *(hindari `left`)* |
+| **`fb-reels`** | Konten khusus Facebook Reels (overlay bawah tinggi). | `x 65–940`, `y 270–1240`, `railRight 920` | `502, 785` | Headline `270–415`, Caption `1120–1235` | Gradien `1480–1920`, `TalkingHead` `y = 1340` *(hindari `left`)* |
+| **`tiktok`** | Konten khusus TikTok (area bawah lebih lega). | `x 60–920`, `y 230–1380`, `railRight 900` | `490, 840` | Headline `230–380`, Caption `1255–1375` | Gradien `1550–1920`, `TalkingHead` `y = 1435` |
+| **`yt-shorts`** | Konten khusus YouTube Shorts (vertikal lega, rel kanan lebar). | `x 60–900`, `y 260–1420`, `railRight 890` | `480, 870` | Headline `260–410`, Caption `1295–1415` | Gradien `1580–1920`, `TalkingHead` `y = 1470` |
 
-Satu sumber di kode: `zones` di `explainer-engine/src/theme/tokens.ts`. Semua scene memakai zona yang sama; jangan menaruh elemen di luar peruntukannya.
+**Catatan peralihan:** Satu `episode.json` dapat di-render ulang ke profil mana pun lewat `npm run ep:render -- <dir> --profile <id|all-platforms>`. Untuk mengecek batas zona saat QC, pakai `--props='{"showSafeZone":true}'`.
+
+### Pemetaan zona layar 9:16 (Acuan Default `multi`)
+
+Semua scene membaca zona secara dinamis dari `useLayoutProfile()` (nilai di bawah adalah acuan default `multi` di `layoutProfiles.ts` & `tokens.ts`):
 
 | Zona | Rentang y | Isi | Aturan |
 | --- | --- | --- | --- |

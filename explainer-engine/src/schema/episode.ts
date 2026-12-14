@@ -1,4 +1,8 @@
 import { z } from "zod";
+import { LAYOUT_PROFILE_IDS } from "../theme/layoutProfiles";
+
+export const LayoutProfileId = z.enum(LAYOUT_PROFILE_IDS);
+export type LayoutProfileId = z.infer<typeof LayoutProfileId>;
 
 /**
  * Kontrak antara AI dan engine. Dipakai 3x:
@@ -156,7 +160,8 @@ export const Narrator = z.object({
   restExpression: z.enum(["idle", "smile"]).default("smile"),
   size: z.number().min(100).max(320).default(164),
   x: z.number().optional(),
-  y: z.number().default(1350),
+  /** Kosongkan agar otomatis mengikuti profile.narrator.y sesuai layoutProfile aktif. */
+  y: z.number().optional(),
   framed: z.boolean().default(false),
   shadow: z.boolean().default(true),
 });
@@ -166,6 +171,8 @@ export const Episode = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/i, "hanya huruf, angka, dash"),
   title: z.string(),
   module: BrandModule.default("edukasi"),
+  /** Profil layar & safe zone: "multi" (default lintas platform), "full" (tanpa safe zone), atau per platform. */
+  layoutProfile: LayoutProfileId.default("multi"),
   /** Background reusable Sunda-Tech (default "dots" dot-grid editorial). */
   background: BackdropVariant.optional(),
   voice: Voice,

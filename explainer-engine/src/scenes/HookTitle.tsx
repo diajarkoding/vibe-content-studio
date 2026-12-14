@@ -5,6 +5,7 @@ import { Headline } from "../primitives/Headline";
 import { PhoneSwipeHookVisual } from "../primitives/MockupMotion";
 import { Icon, resolveObject } from "../primitives/registry";
 import { colors, font } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 import type { Scene } from "../schema/episode";
 
 const FIT = { hook: 1.2 };
@@ -18,6 +19,7 @@ const HookObjectCard: React.FC<{ object: string; state?: string; frames: number 
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const { zones } = useLayoutProfile();
   const enter = spring({ frame, fps, config: { damping: 12, stiffness: 140 } });
   const drift = interpolate(frame, [0, frames], [1, 1.06], { extrapolateRight: "clamp" });
   const bob = Math.sin(frame / 10) * 6;
@@ -27,8 +29,8 @@ const HookObjectCard: React.FC<{ object: string; state?: string; frames: number 
     <div
       style={{
         position: "absolute",
-        left: 502 - 180,
-        top: 615 + bob,
+        left: zones.stage.centerX - 180,
+        top: zones.stage.centerY - 175 + bob,
         width: 360,
         textAlign: "center",
         opacity: Math.min(1, enter * 1.5),

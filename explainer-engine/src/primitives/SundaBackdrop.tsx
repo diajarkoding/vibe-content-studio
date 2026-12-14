@@ -1,6 +1,7 @@
 import React, { createContext, useContext } from "react";
 import { AbsoluteFill, Img, interpolate, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
-import { colors, video, zones } from "../theme/tokens";
+import { colors, video } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 
 export type BackdropId =
   | "dots"
@@ -31,6 +32,7 @@ export const useBackdropVariant = (): BackdropId => useContext(BackdropContext);
 export const SundaBackdrop: React.FC<{ variant: SundaBackdropId }> = ({ variant }) => {
   const frame = useCurrentFrame();
   const { durationInFrames } = useVideoConfig();
+  const { zones } = useLayoutProfile();
   const progress = interpolate(frame, [0, Math.max(1, durationInFrames)], [0, 1], {
     extrapolateRight: "clamp",
   });
@@ -113,12 +115,14 @@ export const SundaBackdrop: React.FC<{ variant: SundaBackdropId }> = ({ variant 
         />
       )}
 
-      {/* Zona ambient bawah (y > 1500): gradien gelap halus untuk teks putih UI TikTok/Reels */}
-      <AbsoluteFill
-        style={{
-          background: `linear-gradient(to bottom, transparent ${zones.ambient.gradientFrom}px, rgba(14,18,32,${zones.ambient.gradientMaxAlpha}) ${video.portrait.height}px)`,
-        }}
-      />
+      {/* Zona ambient bawah: gradien gelap halus untuk teks putih UI TikTok/Reels */}
+      {zones.ambient.gradientMaxAlpha > 0 && (
+        <AbsoluteFill
+          style={{
+            background: `linear-gradient(to bottom, transparent ${zones.ambient.gradientFrom}px, rgba(14,18,32,${zones.ambient.gradientMaxAlpha}) ${video.portrait.height}px)`,
+          }}
+        />
+      )}
     </AbsoluteFill>
   );
 };

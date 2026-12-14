@@ -2,7 +2,8 @@ import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
 import { Easing, Img, interpolate, spring, staticFile, useCurrentFrame, useVideoConfig } from "remotion";
 import type { NarratorAngle, NarratorMood, NarratorPosition } from "../schema/episode";
-import { colors, font, safeZone, springs, zones } from "../theme/tokens";
+import { colors, font, springs } from "../theme/tokens";
+import { LAYOUT_PROFILES, type LayoutProfile, useLayoutProfile } from "../theme/layoutProfiles";
 
 export type IketStyle = "samping" | "simpul" | "lilit";
 export type MouthExpression = "idle" | "talk" | "smile";
@@ -27,15 +28,19 @@ const PART_FILES = {
   } satisfies Record<EyeGaze, string>,
 };
 
-/** Hitung koordinat X simetris & aman (x 185..819, jauh dari rail UI 920) untuk kiri / tengah / kanan. */
-export const resolveNarratorX = (pos: NarratorPosition, size: number): number => {
+/** Hitung koordinat X simetris & aman sesuai layoutProfile aktif (jauh dari rel UI kanan). */
+export const resolveNarratorX = (
+  pos: NarratorPosition,
+  size: number,
+  profile: LayoutProfile = LAYOUT_PROFILES.multi,
+): number => {
   switch (pos) {
     case "left":
-      return 185;
+      return profile.narrator.leftX;
     case "center":
-      return Math.round(zones.stage.centerX - size / 2);
+      return Math.round(profile.zones.stage.centerX - size / 2);
     case "right":
-      return Math.min(655, safeZone.railRight - size - 20);
+      return Math.min(profile.narrator.rightMaxX, profile.safeZone.railRight - size - 20);
   }
 };
 
@@ -156,7 +161,7 @@ export const TalkingHead: React.FC<TalkingHeadProps> = ({
   autoLipSync = true,
   size = 164,
   x,
-  y = 1350,
+  y,
   captions,
   amplitudes,
   speaking,
@@ -169,6 +174,8 @@ export const TalkingHead: React.FC<TalkingHeadProps> = ({
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
+  const profile = useLayoutProfile();
+  const resolvedY = y ?? profile.narrator.y;
   const ms = (frame / fps) * 1000;
 
   const enter = spring({ frame: frame - enterAt, fps, config: springs.snappy });
@@ -184,8 +191,8 @@ export const TalkingHead: React.FC<TalkingHeadProps> = ({
 
   // Transisi posisi horizontal smooth ease-in-out (antar-scene + gerak kontekstual tengah-scene)
   const fromPos = prevPosition ?? position;
-  const fromX = x ?? resolveNarratorX(fromPos, size);
-  const baseX = x ?? resolveNarratorX(position, size);
+  const fromX = x ?? resolveNarratorX(fromPos, size, profile);
+  const baseX = x ?? resolveNarratorX(position, size, profile);
   const entryDx = baseX - fromX;
   const entryDur = Math.abs(entryDx) > 260 ? 30 : 24;
   const entryDelay = 3;
@@ -204,7 +211,7 @@ export const TalkingHead: React.FC<TalkingHeadProps> = ({
   let effectivePosition: NarratorPosition = position;
 
   if (moveTo && moveTo.position !== position) {
-    const moveTargetX = x ?? resolveNarratorX(moveTo.position, size);
+    const moveTargetX = x ?? resolveNarratorX(moveTo.position, size, profile);
     const moveDx = moveTargetX - baseX;
     const moveDur = Math.abs(moveDx) > 260 ? 30 : 24;
     const moveStart = Math.round(moveTo.atRatio * sceneDurationFrames);
@@ -295,7 +302,7 @@ export const TalkingHead: React.FC<TalkingHeadProps> = ({
       style={{
         position: "absolute",
         left: currentX,
-        top: y,
+        top: resolvedY,
         width: size,
         height: size + 24,
         opacity: Math.min(1, enter * 1.5),

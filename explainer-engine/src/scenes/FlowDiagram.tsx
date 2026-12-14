@@ -7,7 +7,8 @@ import { PhoneCardsSwipeVisual, PhoneFreezeVisual, SystemPipeVisual } from "../p
 import { NodeView } from "../primitives/NodeView";
 import { Packet } from "../primitives/Packet";
 import { Icon, resolveNode } from "../primitives/registry";
-import { colors, zones } from "../theme/tokens";
+import { colors } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 import type { Scene } from "../schema/episode";
 
 // fit = min(1.3, 875 / lebar asli visual) agar tetap di x 65-940
@@ -16,37 +17,33 @@ const FIT = { cards: 1.2, freeze: 1.2, pipe: 1.0 };
 type P = Extract<Scene, { type: "FlowDiagram" }> & { frames: number; hasCustomSfx?: boolean };
 type Pt = { x: number; y: number };
 
-// Pusat safe zone ketat (x 65-940 => pusat 502) agar tidak tertabrak rel tombol kanan.
-const CX = zones.stage.centerX;
-const CY = zones.stage.centerY;
-
-/** Posisi node. Diagram berpusat di zones.stage.centerY (y 430–1120); headline mengecil jadi chip (y 282) dan caption di y 1130–1245. */
-const layoutPoints = (n: number, layout: P["layout"]): { pts: Pt[]; size: number } => {
+/** Posisi node. Diagram berpusat di zones.stage (centerX, centerY) sesuai layoutProfile aktif. */
+const layoutPoints = (n: number, layout: P["layout"], cx: number, cy: number): { pts: Pt[]; size: number } => {
   if (layout === "ring") {
     const r = 225;
     return { size: 145, pts: Array.from({ length: n }, (_, i) => {
       const a = -Math.PI / 2 + (i / n) * Math.PI * 2;
-      return { x: CX + r * 1.05 * Math.cos(a), y: CY + 10 + r * 0.9 * Math.sin(a) };
+      return { x: cx + r * 1.05 * Math.cos(a), y: cy + 10 + r * 0.9 * Math.sin(a) };
     }) };
   }
   if (layout === "hub") {
     const r = 235;
     const k = n - 1;
-    return { size: 125, pts: [{ x: CX, y: CY }, ...Array.from({ length: k }, (_, i) => {
+    return { size: 125, pts: [{ x: cx, y: cy }, ...Array.from({ length: k }, (_, i) => {
       const a = -Math.PI / 2 + (i / k) * Math.PI * 2;
-      return { x: CX + r * 1.08 * Math.cos(a), y: CY + r * 0.86 * Math.sin(a) };
+      return { x: cx + r * 1.08 * Math.cos(a), y: cy + r * 0.86 * Math.sin(a) };
     })] };
   }
   if (n <= 3) {
     const gap = n === 2 ? 390 : 320;
-    return { size: n === 2 ? 220 : 195, pts: Array.from({ length: n }, (_, i) => ({ x: CX + (i - (n - 1) / 2) * gap, y: CY })) };
+    return { size: n === 2 ? 220 : 195, pts: Array.from({ length: n }, (_, i) => ({ x: cx + (i - (n - 1) / 2) * gap, y: cy })) };
   }
   // ular 2 kolom: kiri→kanan, turun, kanan→kiri ...
   const cols = 2;
   return { size: 195, pts: Array.from({ length: n }, (_, i) => {
     const row = Math.floor(i / cols);
     const c = i % cols;
-    return { x: row % 2 === 0 ? 300 + c * 404 : 704 - c * 404, y: 600 + row * 270 };
+    return { x: row % 2 === 0 ? cx - 202 + c * 404 : cx + 202 - c * 404, y: cy - 190 + row * 270 };
   }) };
 };
 
@@ -76,7 +73,10 @@ export const FlowDiagram: React.FC<P> = ({
     );
   }
   const frame = useCurrentFrame();
-  const { pts, size } = layoutPoints(nodes.length, layout);
+  const { zones } = useLayoutProfile();
+  const CX = zones.stage.centerX;
+  const CY = zones.stage.centerY;
+  const { pts, size } = layoutPoints(nodes.length, layout, CX, CY);
   const idx = (id: string) => Math.max(0, nodes.indexOf(id));
   const color = tone === "error" ? colors.error : packet === "money" ? colors.user : colors.data;
   const loop = layout === "hub";

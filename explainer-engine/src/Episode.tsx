@@ -11,8 +11,9 @@ import {
 } from "remotion";
 import { getAudioDurationInSeconds } from "@remotion/media-utils";
 import type { Caption } from "@remotion/captions";
-import type { Episode, Scene, SfxCue } from "./schema/episode";
+import type { Episode, LayoutProfileId, Scene, SfxCue } from "./schema/episode";
 import { colors } from "./theme/tokens";
+import { getLayoutProfile, LayoutContext, useLayoutProfile } from "./theme/layoutProfiles";
 import {
   estimateSeconds,
   sceneFile,
@@ -27,6 +28,7 @@ import { OutroLoop } from "./scenes/OutroLoop";
 import { Captions } from "./primitives/Captions";
 import { BackdropContext } from "./primitives/SundaBackdrop";
 import { TalkingHead } from "./primitives/TalkingHead";
+import { SafeZoneOverlay } from "./primitives/SafeZoneOverlay";
 
 export type EpisodeProps = {
   /** nama folder di episodes/ */
@@ -38,6 +40,10 @@ export type EpisodeProps = {
   captions: Caption[];
   /** envelope RMS audio 30 fps (vo/amplitude.json); opsional untuk lip-sync nyata */
   amplitudes?: number[];
+  /** Override profil layar (mis. via --props saat render --profile atau QC) */
+  layoutProfile?: LayoutProfileId;
+  /** Tampilkan overlay batas safe zone saat preview/QC still-frame */
+  showSafeZone?: boolean;
 };
 
 const loadCaptions = async (dir: string): Promise<Caption[]> => {
@@ -156,9 +162,11 @@ const DynamicNarrator: React.FC<{
   durations: number[];
   captions: Caption[];
   amplitudes?: number[];
-}> = ({ episode, offsets, durations, captions, amplitudes }) => {
+  isProfileOverridden?: boolean;
+}> = ({ episode, offsets, durations, captions, amplitudes, isProfileOverridden }) => {
   const frame = useCurrentFrame();
   const { width, height } = useVideoConfig();
+  const profile = useLayoutProfile();
   const narrator = episode.narrator;
   if (!narrator?.enabled) return null;
 
@@ -202,7 +210,7 @@ const DynamicNarrator: React.FC<{
         bubbleWindow={currCue?.bubbleWindow}
         size={narrator.size}
         x={narrator.x}
-        y={narrator.y}
+        y={isProfileOverridden ? profile.narrator.y : (narrator.y ?? profile.narrator.y)}
         framed={narrator.framed}
         shadow={narrator.shadow}
         captions={captions}
@@ -212,7 +220,18 @@ const DynamicNarrator: React.FC<{
   );
 };
 
-export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, captions, amplitudes }) => {
+export const EpisodeVideo: React.FC<EpisodeProps> = ({
+  dir,
+  episode,
+  durations,
+  captions,
+  amplitudes,
+  layoutProfile,
+  showSafeZone = false,
+}) => {
+  const activeProfileId = layoutProfile ?? episode.layoutProfile ?? "multi";
+  const profile = getLayoutProfile(activeProfileId);
+  const isProfileOverridden = Boolean(layoutProfile && layoutProfile !== episode.layoutProfile);
   const offsets = sceneOffsetsFrames(durations);
   const musicSrc = episode.music
     ? episode.music.startsWith("_shared/")
@@ -221,38 +240,42 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({ dir, episode, durations, 
     : null;
 
   return (
-    <AbsoluteFill style={{ backgroundColor: colors.bg }}>
-      {episode.scenes.map((scene, i) => {
-        const frames = sceneFrames(durations[i]);
-        const bg = scene.background ?? episode.background ?? "dots";
-        return (
-          <Sequence key={i} from={offsets[i]} durationInFrames={frames} name={`${i + 1}. ${scene.type}`}>
-            <BackdropContext.Provider value={bg}>
-              <SceneView scene={scene} frames={frames} title={episode.title} />
-            </BackdropContext.Provider>
-            <Audio src={staticFile(`${dir}/vo/${sceneFile(i)}`)} />
-            {scene.sfx && scene.sfx.length > 0 && (
-              <SceneSfx dir={dir} sfx={scene.sfx} frames={frames} />
-            )}
-          </Sequence>
-        );
-      })}
-      {musicSrc && (
-        <Music
-          src={musicSrc}
-          baseVolume={episode.musicVolume}
+    <LayoutContext.Provider value={profile}>
+      <AbsoluteFill style={{ backgroundColor: colors.bg }}>
+        {episode.scenes.map((scene, i) => {
+          const frames = sceneFrames(durations[i]);
+          const bg = scene.background ?? episode.background ?? "dots";
+          return (
+            <Sequence key={i} from={offsets[i]} durationInFrames={frames} name={`${i + 1}. ${scene.type}`}>
+              <BackdropContext.Provider value={bg}>
+                <SceneView scene={scene} frames={frames} title={episode.title} />
+              </BackdropContext.Provider>
+              <Audio src={staticFile(`${dir}/vo/${sceneFile(i)}`)} />
+              {scene.sfx && scene.sfx.length > 0 && (
+                <SceneSfx dir={dir} sfx={scene.sfx} frames={frames} />
+              )}
+            </Sequence>
+          );
+        })}
+        {musicSrc && (
+          <Music
+            src={musicSrc}
+            baseVolume={episode.musicVolume}
+            offsets={offsets}
+            durations={durations}
+          />
+        )}
+        <DynamicNarrator
+          episode={episode}
           offsets={offsets}
           durations={durations}
+          captions={captions}
+          amplitudes={amplitudes}
+          isProfileOverridden={isProfileOverridden}
         />
-      )}
-      <DynamicNarrator
-        episode={episode}
-        offsets={offsets}
-        durations={durations}
-        captions={captions}
-        amplitudes={amplitudes}
-      />
-      {captions.length > 0 && <Captions captions={captions} />}
-    </AbsoluteFill>
+        {captions.length > 0 && <Captions captions={captions} />}
+        {showSafeZone && <SafeZoneOverlay />}
+      </AbsoluteFill>
+    </LayoutContext.Provider>
   );
 };

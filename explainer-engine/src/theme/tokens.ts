@@ -1,3 +1,5 @@
+import { LAYOUT_PROFILES } from "./layoutProfiles";
+
 /** Warna = makna. Clean Editorial Tech (Modul 1 Edukasi) disinkronkan dengan brand/inti-brand.md. */
 export const colors = {
   // Latar & tinta editorial hangat
@@ -40,35 +42,17 @@ export const video = {
   landscape: { width: 1920, height: 1080 },
 } as const;
 
-/** Safe zone ketat 9:16 (brand/inti-brand.md): x 65-940 (lebar 875), y 270-1250. */
-export const safeZone = {
-  left: 65,
-  right: 940,
-  top: 270,
-  bottom: 1250,
-  width: 875,
-  height: 980,
-  /** paruh bawah (y >= railFromY) menjauh dari rel ikon like/comment di kanan */
-  railFromY: 800,
-  railRight: 920,
-} as const;
-
 /**
- * Peta zona layar 9:16 (brand/inti-brand.md → "Pemetaan zona"). Satu sumber untuk semua scene:
- *  - headline: hero besar ±1,5 dtk lalu mengecil jadi chip, sehingga ruangnya kembali ke visual.
- *  - stage: area visual utama; pusat visual di stage.centerY (sedikit di atas tengah).
- *  - caption: satu baris, bawah-rata ke batas safe zone (y 1250) supaya dekat dengan visual
- *    tetapi tidak menyentuh UI deskripsi/username Reels (y > 1250).
- *  - ambient: y >= 1250 hanya latar + gradien gelap halus, tanpa informasi.
+ * Safe zone & peta zona default ("multi" — irisan teraman lintas platform).
+ * Sumber utama seluruh 6 profil ada di src/theme/layoutProfiles.ts; ekspor ini dipertahankan
+ * untuk kompatibilitas skrip/komponen lama.
  */
-export const zones = {
-  headline: { hero: { top: 280, size: 76 }, chip: { top: 282, size: 40 }, heroSec: 1.5, morphSec: 0.4 },
-  stage: { from: 430, to: 1120, centerX: 502, centerY: 790 },
-  caption: { from: 1130, to: 1245, fontSize: 56, maxWords: 3, maxChars: 20, gapMs: 150, holdMs: 220 },
-  ambient: { from: 1250, gradientFrom: 1500, gradientMaxAlpha: 0.25 },
-} as const;
+export const safeZone = LAYOUT_PROFILES.multi.safeZone;
 
-/** Pusat visual lama (sebelum zona stage) — dipakai untuk menggeser visual MockupMotion ke centerY baru. */
+export const zones = LAYOUT_PROFILES.multi.zones;
+
+/** Pusat visual lama (sebelum zona stage / layoutProfiles) — dipakai menggeser visual MockupMotion ke centerX/centerY profil aktif. */
+export const LEGACY_VISUAL_CENTER_X = 502;
 export const LEGACY_VISUAL_CENTER_Y = 710;
 
 export const motion = {

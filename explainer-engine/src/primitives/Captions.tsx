@@ -2,7 +2,8 @@ import React, { useMemo } from "react";
 import type { Caption } from "@remotion/captions";
 import { useCurrentFrame, useVideoConfig } from "remotion";
 import { chunkCaptions } from "../captionPages";
-import { colors, font, safeZone, zones } from "../theme/tokens";
+import { colors, font } from "../theme/tokens";
+import { useLayoutProfile } from "../theme/layoutProfiles";
 
 /**
  * Subtitle karaoke satu baris, bawah-rata ke batas safe zone (zones.caption: y 1130-1245).
@@ -11,6 +12,7 @@ import { colors, font, safeZone, zones } from "../theme/tokens";
 export const Captions: React.FC<{ captions: Caption[] }> = ({ captions }) => {
   const frame = useCurrentFrame();
   const { fps, width, height } = useVideoConfig();
+  const { safeZone, zones } = useLayoutProfile();
   const pages = useMemo(() => chunkCaptions(captions), [captions]);
   const ms = (frame / fps) * 1000;
   const page = pages.find((p) => ms >= p.startMs && ms < p.visibleUntilMs);

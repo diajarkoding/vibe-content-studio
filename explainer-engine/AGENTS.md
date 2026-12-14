@@ -8,13 +8,17 @@ Engine Remotion "Konten sebagai Kode": satu `episode.json` per episode → video
 - **Pemisahan `vo` vs `ttsText`.** `ep:captions` memakai `scene.vo` (ejaan baku); `ep:vo` memakai `scene.ttsText ?? scene.vo`.
 - **Aturan "3 episode".** Komponen scene/primitive baru hanya dibuat jika ≥ 3 episode membutuhkannya; sebelumnya susun dari scene yang ada.
 - **Aset terpusat.** Semua aset reusable ada di `../assets/` (terhubung via symlink `episodes/_shared -> ../../assets`) dan tercatat di `../assets/catalog.json`. Pakai `nodeLabels` di `FlowDiagram` untuk label spesifik episode, jangan hardcode di `registry.tsx`.
-- **Safe zone & zona layar** (`src/theme/tokens.ts` → `safeZone`, `zones`; sinkron dengan `brand/inti-brand.md`): `x 65–940`, `y 270–1250`.
-  - `Headline`: chip stabil di `y ≈ 282` tanpa *layout shift* menyusut di tengah scene (`mode="hero"` hanya untuk `OutroLoop`); `Analogy` dan `OutroLoop` mendukung prop `onScreen` agar ritme header konsisten.
-  - Visual utama dibungkus `VisualFrame` (`primitives/Stage.tsx`): pusat `y 790`, `fit = min(1,3; 875 / lebar asli)`. Konstanta `FIT` ada per varian di tiap scene; jangan melebihi lebar zona aman. Label mikro `≥ 22–26 px`, state visual harus sinkron dengan angka & narasi VO.
-  - Caption (`primitives/Captions.tsx` + `captionPages.ts`): satu baris, maks **3 kata / 20 karakter**, DP word alignment (`ep:captions`), pecah di tanda baca & jeda > 150 ms, `y 1130–1245`, highlight `colors.accent`.
+- **Safe zone & 3 mode layout** (`src/theme/layoutProfiles.ts` → `LayoutContext`, `useLayoutProfile()`; `tokens.ts` mengekspos `safeZone`/`zones` default `multi` untuk backward-compatibility):
+  - `multi` *(default)*: `x 65–940`, `y 270–1250`, `railRight: 900` (`y ≥ 800`), pusat `502, 790`.
+  - `full` *(tanpa safe zone)*: `x 48–1032`, `y 80–1840`, pusat `540, 870`, `stageScaleBoost: 1.12` (ubah ke `1.0` di `layoutProfiles.ts` bila ingin ukuran visual sama dengan `multi`), tanpa gradien gelap bawah.
+  - Per platform (`ig-reels`, `fb-reels`, `tiktok`, `yt-shorts`): koordinat optimal masing-masing platform; `1 episode.json` bisa langsung dirender ke profil mana saja via `--profile`.
+  - `Headline`: chip stabil di `zones.headline.chip.top` tanpa *layout shift* menyusut di tengah scene (`mode="hero"` hanya untuk `OutroLoop`); `Analogy` dan `OutroLoop` mendukung `onScreen` agar ritme header konsisten.
+  - Visual utama dibungkus `VisualFrame` (`primitives/Stage.tsx`): pusat di `zones.stage` profil aktif, skala `fit * profile.stageScaleBoost`. Konstanta `FIT` ada per varian di tiap scene; label mikro `≥ 22–26 px`, state visual harus sinkron dengan angka & narasi VO.
+  - Caption (`primitives/Captions.tsx` + `captionPages.ts`): satu baris, maks **3 kata / 20 karakter**, DP word alignment (`ep:captions`), pecah di tanda baca & jeda > 150 ms, `zones.caption`, highlight `colors.accent`.
   - `SundaBackdrop` (`primitives/SundaBackdrop.tsx`): 5 latar Sunda-Tech (`bg-01..05`) + `dots` default via `episode.background` / `scene.background`. Varian `ornamen-wireframe` merender overlay RGBA transparan (`opacity: 0.92`) **di depan** dot-grid `#E6E2D8`.
-  - `TalkingHead` & `DynamicNarrator` (`primitives/TalkingHead.tsx` + `Episode.tsx`): avatar pendamping di `y = 1350`, `size = 164`, jangkar X simetris aman `left 185 / center 420 / right 655`, glide `Easing.inOut(Easing.cubic)` (`24–30 frame`, jeda `3 frame`, *banking* `±3,2°`), dukung `NarratorCue.moveTo`, `glanceWindow`, `bubbleWindow`, kedip kelopak kulit `#B67437`, serta lip-sync RMS nyata dari `vo/amplitude.json` (`ep:lipsync`).
-  - `Backdrop` menambahkan gradien gelap `y 1500–1920`; area `y > 1250` tanpa informasi teks/diagram (kecuali avatar pendamping `TalkingHead`).
+  - `TalkingHead` & `DynamicNarrator` (`primitives/TalkingHead.tsx` + `Episode.tsx`): `y` default mengikuti `profile.narrator.y` (`1350` di `multi`), jangkar X simetris mengikuti `profile.narrator` & `safeZone.railRight`, glide `Easing.inOut(Easing.cubic)` (`24–30 frame`, jeda `3 frame`, *banking* `±3,2°`), dukung `NarratorCue.moveTo`, `glanceWindow`, `bubbleWindow`, kedip kelopak kulit `#B67437`, serta lip-sync RMS nyata dari `vo/amplitude.json` (`ep:lipsync`).
+  - `SafeZoneOverlay` (`primitives/SafeZoneOverlay.tsx`): aktifkan via `--props='{"showSafeZone":true}'` saat `remotion still` QC atau preview di Studio.
+  - `Backdrop` menambahkan gradien gelap sesuai `zones.ambient` (dinonaktifkan otomatis pada mode `full`).
 - **Tambah episode:** buat `episodes/<dir>/` (`brief.md`, `naskah.md`, `tts-pack.md`, `storyboard.md`, `episode.json`), lalu daftarkan di `src/episodes.ts`.
 - **LLM fleksibel:** `scripts/lib/llm.ts`. `LLM_PROVIDER` = `opencode` (default) | `claude` | `codex` | `custom` (+`LLM_CMD`) | `antigravity`/`manual`; bisa berantai `opencode,claude`. Jangan memasang Ollama kecuali diinstruksikan.
 - Jangan menjalankan render dan tugas LLM berat bersamaan (16 GB unified memory).
@@ -27,9 +31,9 @@ npm run ep:vo       -- <dir> --import <folder-audio> --trim-silence  # normalisa
 npm run ep:vo       -- <dir> --engine say                            # draft timing sementara saja
 npm run ep:lipsync  -- <dir>                                         # ekstrak RMS 30 fps → vo/amplitude.json
 npm run ep:captions -- <dir>                                         # whisper.cpp + DP align → captions.json (WAJIB sebelum QC)
-npx remotion still <CompId> out/<id>/qc/<nama>.png --frame=15        # QC zona layar sebelum render penuh (lihat qc-checklist)
-npm run studio                                                       # preview interaktif
-npm run ep:render   -- <dir> [--format 9x16|16x9]                    # output → out/<id>/<id>-<format>.mp4
+npx remotion still <CompId> out/<id>/qc/<nama>.png --frame=15 --props='{"showSafeZone":true}'  # QC zona layar
+npm run studio                                                                           # preview interaktif
+npm run ep:render   -- <dir> [--format 9x16|16x9] [--profile multi|full|ig-reels|fb-reels|tiktok|yt-shorts|all-platforms]
 npm run whisper:install                                              # sekali saja
 ```
 Composition id = `id` episode dengan huruf awal kapital (`smoke` → `Smoke`; 16:9 = `Smoke-16x9`).
