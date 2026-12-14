@@ -1,5 +1,5 @@
 ---
-name: audio-curation-anti-ai
+name: content-05-audio
 description: >-
   Curates and designs tactile, non-generic BGM, Foley, and SFX per Brand Module while
   blocking generic stock music and raw AI-slop audio. Maps episode audio cues, enforces
@@ -9,6 +9,9 @@ description: >-
 # Audio Curation Anti-AI (Stage 5)
 
 Replaces flat synthetic beeps and generic "corporate ukulele" stock audio with intentional, tactile sound design tailored to the episode's Brand Module.
+
+## Dependent Skills
+- Standalone stage (no mandatory external skill; follows `assets/catalog.json` and `assets/LICENSES.md`).
 
 ## Anti-AI-Slop & Anti-Generic Rules (Mandatory)
 Read [anti-ai-audio-guide.md](./references/anti-ai-audio-guide.md) when sourcing or designing new tracks/SFX.

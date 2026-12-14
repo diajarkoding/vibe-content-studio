@@ -1,5 +1,5 @@
 ---
-name: reusable-assets
+name: content-04-assets
 description: >-
   Creates, registers, and maintains reusable visual primitives, icons, Lottie files,
   and hero images in assets/catalog.json and explainer-engine without duplicating or
@@ -9,6 +9,9 @@ description: >-
 # Reusable Assets (Stage 4)
 
 Maintains a single, clean, commercially licensed visual library across all episodes.
+
+## Dependent Skills
+- **Conditional:** `/remotion-best-practices` ([remotion-best-practices](../remotion-best-practices/SKILL.md)) — load before writing any new TSX primitive or scene component in Step 3 (`>= 3` episodes rule).
 
 ## Catalog-First Rule
 Before creating any visual component, read `assets/catalog.json` and `explainer-engine/src/primitives/registry.tsx`. If an existing object ID can serve with an episode-level `nodeLabels` override, **do not build a new asset**.
@@ -30,7 +33,7 @@ Before creating any visual component, read `assets/catalog.json` and `explainer-
 2. Load only `brand/inti-brand.md` (color/WCAG rules) + the episode's `brand/modul-<N>-*.md` (border radius, stroke, shadow, texture).
 3. Implement the smallest reusable unit:
    - Icon-only gap -> add `lucide-react` mapping in `explainer-engine/src/primitives/registry.tsx`.
-   - New parametric primitive/scene (only if >= 3 episodes need it) -> invoke `remotion-best-practices` and implement in `src/primitives/` or `src/scenes/`.
+   - New parametric primitive/scene (only if >= 3 episodes need it) -> invoke `/remotion-best-practices` ([remotion-best-practices](../remotion-best-practices/SKILL.md)) and implement in `src/primitives/` or `src/scenes/`.
    - External Lottie/Hero/Background -> save under `assets/lottie/`, `assets/hero/`, or `assets/backgrounds/`.
 4. **Register & Audit**:
    - Add entry to `assets/catalog.json` (`objects[]` or `backgrounds[]`).
