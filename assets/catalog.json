@@ -48,6 +48,12 @@
     { "id": "cpu", "kind": "lucide", "defaultLabel": "Chip", "role": "data", "modules": [1, 4] },
     { "id": "alert", "kind": "lucide", "defaultLabel": "Peringatan", "role": "error", "modules": [3, 4, 5] },
     { "id": "check", "kind": "lucide", "defaultLabel": "Aman", "role": "good", "modules": [1, 3, 4] },
+    { "id": "droplet", "kind": "lucide", "defaultLabel": "Cairan", "role": "data", "modules": [1, 4, 5] },
+    { "id": "wind", "kind": "lucide", "defaultLabel": "Udara", "role": "good", "modules": [1, 4] },
+    { "id": "flame", "kind": "lucide", "defaultLabel": "Panas", "role": "error", "modules": [1, 3, 4] },
+    { "id": "clock", "kind": "lucide", "defaultLabel": "Waktu", "role": "data", "modules": [1, 2, 4, 5] },
+    { "id": "skull", "kind": "lucide", "defaultLabel": "Bahaya", "role": "error", "modules": [3, 4] },
+    { "id": "power", "kind": "lucide", "defaultLabel": "Matikan", "role": "good", "modules": [1, 3, 4] },
     {
       "id": "talking-head-sunda-rig",
       "kind": "hero",
@@ -113,6 +119,27 @@
       "category": "error",
       "quality": "synthetic-placeholder",
       "notes": "Sementara hasil sintesis ffmpeg; rekomendasikan ganti dengan muffled desk thud + sub drop pendek"
+    },
+    {
+      "id": "splash",
+      "file": "sfx/splash.wav",
+      "category": "foley",
+      "quality": "layered-foley",
+      "notes": "Water splash berlapis (cavity plop + multi-band droplet spray) untuk skenario HP jatuh ke air"
+    },
+    {
+      "id": "power-fail",
+      "file": "sfx/power-fail.wav",
+      "category": "error",
+      "quality": "layered-foley",
+      "notes": "Klik tombol power taktil + penurunan dengung listrik (bzzzt) untuk layar mati total"
+    },
+    {
+      "id": "stamp",
+      "file": "sfx/stamp.wav",
+      "category": "accent",
+      "quality": "layered-foley",
+      "notes": "Hentakan stempel karet berat + snap kertas untuk cap MITOS / FAKTA Modul 4"
     }
   ],
   "backgrounds": [
@@ -165,6 +192,14 @@
       "bpm": 98,
       "modules": [1, 4, 5],
       "notes": "Self-composed Cmaj9-Am9-Fmaj7-G6 warm pluck groove dengan vocal-clarity carve -4dB @ 2.2kHz; gunakan musicVolume 0.08-0.10 (-22 s.d. -25 dB di bawah VO)"
+    },
+    {
+      "id": "keputusan-percussive-groove-118bpm",
+      "file": "music/keputusan-percussive-groove-118bpm.wav",
+      "name": "Tight Percussive Dry-Funk & Quiz Pulse (118 BPM)",
+      "bpm": 118,
+      "modules": [4, 1],
+      "notes": "Self-composed Dm9-G13-Bbmaj7-A7sus4 tight percussive groove dengan muted bassline, wood rim, electric-piano stab, dan vocal-clarity carve -4dB @ 2.2kHz; gunakan musicVolume 0.08-0.10"
     }
   ]
 }
