@@ -8,12 +8,26 @@
       "skillPath": "skills/copywriting/SKILL.md",
       "computedHash": "6b86be15d7e8397c27d339fbcbf72718854f96f096ca617889e45b5b8174c393"
     },
-    "frontend-design": {
-      "source": "anthropics/skills",
-      "commit": "e4bb5d960d87126ff3b3a8af1a104b7db67560ba",
+    "launch": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
       "sourceType": "github",
-      "skillPath": "skills/frontend-design/SKILL.md",
-      "computedHash": "83485963700bcf11d5bf78118facb301676b69d918fee2e45a95e7f1a2840f6c"
+      "skillPath": "skills/launch/SKILL.md",
+      "computedHash": "9d93f17367df59103fd932462cb170d1cfa5561d44e00423a52f7dadbce1bc3d"
+    },
+    "pricing": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "sourceType": "github",
+      "skillPath": "skills/pricing/SKILL.md",
+      "computedHash": "4f0a939631eca1b4bbee22bf6bc88b35ac06c33bfa8e4e837c8767a4bf6f5b54"
+    },
+    "product-marketing": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "sourceType": "github",
+      "skillPath": "skills/product-marketing/SKILL.md",
+      "computedHash": "8dbccc22998b3cac194c3509fa93d119163b82c9b0a1ce573e6737e5a5ccf555"
     },
     "remotion-best-practices": {
       "source": "remotion-dev/skills",
@@ -28,6 +42,13 @@
       "sourceType": "github",
       "skillPath": "skills/remotion-captions/SKILL.md",
       "computedHash": "780aa7e514580dae26a9934f6ed29b8a3c75a3a1ac1a0ff7f14c8f7e46f39797"
+    },
+    "social": {
+      "source": "coreyhaines31/marketingskills",
+      "commit": "5b2b400eec1e7e1cec76245a715d0b0d4fd2a9c1",
+      "sourceType": "github",
+      "skillPath": "skills/social/SKILL.md",
+      "computedHash": "3c367239039ca820a4b5915d6c669a155bb4d52ac303cd34fac5d0795e7517a5"
     }
   }
 }
