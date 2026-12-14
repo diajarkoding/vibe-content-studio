@@ -32,10 +32,11 @@ Produces a compact `explainer-engine/episodes/<dir>/brief.md` (<= 40 lines) with
 4. **Select Accent Preset & Target Audience**:
    - Primary audience: Awam (`S1`/`S2`) for reach; IT (`S3`) layer reserved for caption/pinned comment.
    - Set `accentPreset`: `id-natural` (default) | `sunda-priangan` | `jakarta-santai` | `jawa-halus` | `en-global`.
-5. **Select Layout Profile (Deterministic Routing)**:
+5. **Select Layout Profile & Default Visual Assets (Deterministic Routing)**:
    - Default to `multi` (strict cross-platform safe zone) if the user specifies no layout mode or targets multiple platforms at once.
    - Use `full` (no social safe zone, full screen) if the user requests full-screen, clean master, portfolio, website embed, or presentation output.
    - Use `ig-reels` | `fb-reels` | `tiktok` | `yt-shorts` if the user explicitly targets one single platform. If the user wants separate per-platform exports from one script, set `multi` in `brief.md` and note `--profile all-platforms` for Stage 6.
+   - Lock default channel visual assets from `assets/catalog.json` directly in `brief.md`: **`Background`** (`ornamen-wireframe` default for Modul 1/4, or `batik-circuit` / `wayang-cyber` / `pegunungan-signal` / `kujang-bambu` from `assets/backgrounds/sunda-tech/`) and **`TalkingHead`** (`talking-head-sunda-rig` from `assets/hero/talking-head-sunda/`, specifying `iket: simpul | samping | lilit`).
 6. **List Fact-Check Requirements**: Note any numbers, dates, or technical claims that **must** have a verified URL before drafting `naskah.md`.
 7. **Run `/humanizer` (Embedded Mode)**: Apply [humanizer](../humanizer/SKILL.md) to all prose phrasing in `brief.md` (core question, analogy explanation, framing notes) to remove AI tells and stiff wording, while preserving structured metadata headers (`Ide #`, `Modul Brand`, `Layout Profile`, `Accent Preset`) and fact-check items.
 8. **Write Output**: Save `explainer-engine/episodes/<dir>/brief.md` using the schema below.
@@ -46,6 +47,7 @@ Produces a compact `explainer-engine/episodes/<dir>/brief.md` (<= 40 lines) with
 - **Ide #:** <ID/custom> · **Modul Brand:** <1-5> · **Emosi:** <Nostalgia|Kesal|Kaget|Penasaran>
 - **Segmen:** <S1|S2|S3> · **Platform Utama:** TikTok, IG Reels, YT Shorts
 - **Layout Profile:** <multi|full|ig-reels|fb-reels|tiktok|yt-shorts> *(opsional catatan: `all-platforms` di render)*
+- **Background & TalkingHead:** `<ornamen-wireframe|batik-circuit|...>` (`assets/backgrounds/sunda-tech/`) · `talking-head-sunda-rig` (`iket: simpul|samping|lilit`, `assets/hero/talking-head-sunda/`)
 - **Accent Preset:** <id-natural|sunda-priangan|...> · **Durasi Target:** <45-75 dtk>
 - **Information Gap:** <Paradoks|Skala|Tersembunyi|Ternyata>
 - **Analogi Utama (1 saja):** <Benda keseharian Indonesia> = <Konsep teknis>

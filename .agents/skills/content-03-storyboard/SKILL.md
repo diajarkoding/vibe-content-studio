@@ -45,8 +45,9 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
 5. **Asset Gap & 3-Episode Rule Audit**:
    - Mark missing visuals/objects as `[ASSET GAP: <description>]`.
    - Before proposing any new TSX scene component, check whether **>= 3 episodes** require that same pattern. If `< 3`, compose it using existing `FlowDiagram` / `Analogy` / `HookTitle` or add only a lightweight `lucide` icon in `registry.tsx`.
-6. **Run `/humanizer` on Screen Copy & Write `explainer-engine/episodes/<dir>/storyboard.md`**:
+6. **Run `/humanizer` on Screen Copy & Write `explainer-engine/episodes/<dir>/storyboard.md` (+ Optional Visual Sheet `storyboard.jpeg`)**:
    Apply [humanizer](../humanizer/SKILL.md) (Embedded Mode) to human-facing text (`onScreen` headlines, `bubble` text, and prose notes) so wording feels natural without altering catalog asset IDs, scene types, `nodeLabels` term consistency, or zone bounds. Output a compact Markdown table ready for 1:1 translation into `episode.json`.
+   - **Visual Storyboard Sheet (`storyboard.jpeg`) Asset Reference Rule:** Whenever generating or editing a visual `storyboard.jpeg` via `image-generator`, **always** pass `/Users/iskan/development/Content Creator/assets/hero/talking-head-sunda/sunda-idle.png` (Sunda batik *iket* narrator) and the chosen `assets/backgrounds/sunda-tech/` asset (`bg-05-ornamen-wireframe.png` default for Modul 1/4) as visual references so the narrator character and background ornaments match the channel's canonical Remotion assets.
 
 ## Output Template (`storyboard.md`)
 ```markdown

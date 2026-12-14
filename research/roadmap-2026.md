@@ -32,12 +32,14 @@ Digunakan di `idea-bank.md`, `ide-indonesia.md`, dan `ide-global.md` agar `/cont
 - **Format Visual:** 100% `animasi` atau `mockup-motion` (Remotion editorial) — **tanpa** `arsip-stock` mentah maupun `screen-record` polos agar lolos *YouTube Inauthentic Content Policy* dan aman dari *Meta AI Label*.
 
 > **Catatan Revisi `#12` (Arti Centang WA):** Dipindahkan dari Minggu 1 karena arti dasar centang sudah terlalu umum bagi penonton Indonesia. Slot Minggu 1 diganti dengan `#139` (*Dari mana Google Maps tahu jalan macet?*) yang jauh lebih memicu rasa penasaran. `#12` masuk antrean Batch 2 dengan *angle* yang dipertajam: *"Kenapa chat WA sudah dibaca tapi tetap centang abu-abu — apa yang terjadi di server WA?"*
+>
+> **Catatan Penomoran Episode 1 (14 Des 2026):** `HP-064` (`ep01-mitos-beras`) ditetapkan sebagai **Episode 1** resmi di Slot 1, sedangkan `HP-019` (`pilot-recent-apps`) diposisikan sebagai **Pilot / EP-00** di Slot 5 tanpa mengubah komposisi Inti dan emosi batch.
 
 ### Minggu 1 · 4 Video (2 Inti · 1 Orbit Dekat · 1 Orbit Budaya)
 
 | Slot | Kode | Lapisan | Pilar | Modul | Emosi | Judul Kerja & Hook (≤ 12 kata) | Format | Status | Folder Episode |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 1 | `HP-019` | Inti | 1 · Mitos/OS | 1 | Penasaran | **Hapus recent apps bikin boros** — *Kebiasaan tutup semua aplikasi ini justru bikin baterai HP kamu jebol.* | mockup-motion | `in-progress` (pilot) | `pilot-recent-apps` |
+| 1 (EP-01) | `HP-064` | Inti | 1 · Mitos vs Fakta | 4 | Penasaran | **Mitos HP kena air masuk beras** — *HP Mang Asep jatuh ke bak mandi lalu dikubur di beras 24 jam, pas dinyalain malah mati total.* | hybrid-2.5d + animasi (`full`) | `siap-tayang` | `ep01-mitos-beras` |
 | 2 | `HP-028` | Orbit Dekat | 2 · Anti-Scam | 3 | Takut | **Bahaya APK undangan nikah WA** — *Satu klik file undangan di WhatsApp, saldo rekening bisa habis seketika.* | mockup-motion | `ide` | - |
 | 3 | `#139` | Inti | 2 · Aplikasi Harian | 1 | Kaget | **Dari mana Maps tahu jalan macet** — *Google Maps tahu jalanan macet sebelum kamu lewat. Siapa yang lapor?* | animasi | `ide` | - |
 | 4 | `#102` | Orbit Budaya | 3 · Nostalgia | 2 | Nostalgia | **Baterai Nokia tahan seminggu** — *Nokia dulu seminggu tanpa cas. Sekarang sehari dua kali. Kenapa?* | animasi | `ide` | - |
@@ -46,7 +48,7 @@ Digunakan di `idea-bank.md`, `ide-indonesia.md`, dan `ide-global.md` agar `/cont
 
 | Slot | Kode | Lapisan | Pilar | Modul | Emosi | Judul Kerja & Hook (≤ 12 kata) | Format | Status | Folder Episode |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| 5 | `HP-064` | Inti | 1 · Mitos vs Fakta | 4 | Penasaran | **Mitos HP kena air masuk beras** — *HP nyemplung langsung masukin beras? Justru bikin mesinnya makin parah.* | animasi | `ide` | - |
+| 5 (Pilot / EP-00) | `HP-019` | Inti | 1 · Mitos/OS | 1 | Penasaran | **Hapus recent apps bikin boros** — *Kebiasaan tutup semua aplikasi ini justru bikin baterai HP kamu jebol.* | mockup-motion | `in-progress` (pilot / EP-00) | `pilot-recent-apps` |
 | 6 | `#158` | Inti | 2 · Aplikasi Harian | 1 | Kesal | **Tiket konser habis dalam hitungan menit** — *Baru buka halaman tiket, semenit langsung habis. Siapa yang beli duluan?* | animasi | `ide` | - |
 | 7 | `HP-128` | Orbit Dekat | 4 · Privasi/Tracking | 3 | Takut | **HP tidak menyadap mic, tapi tracking lebih seram** *(gabung `#17`, lokalisasi)* — *HP-mu tidak menyadap mikrofon, cara pelacakan aslinya jauh lebih seram.* | animasi | `ide` | - |
 | 8 | `#7` | Inti | 2 · Aplikasi Harian | 1 | Kagum | **QRIS sampai dalam hitungan detik** — *Scan QRIS di warung, sedetik langsung masuk. Lewat jalur mana uangnya?* | animasi | `ide` | - |

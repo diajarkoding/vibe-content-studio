@@ -1,10 +1,10 @@
 # Deliverable C — Universe Karakter Sunda
 
-Seluruh **7 karakter** dirancang dengan gaya **animasi 2D *flat-vector/rig* sederhana** dan variasi tempo/nada suara yang bisa diperankan oleh **1 orang kreator**. Tidak menggunakan nama stereotip *"Ujang"* maupun *"Asep"*.
+Seluruh **8 karakter** dirancang dengan gaya **animasi 2D *flat-vector/rig* sederhana** dan variasi tempo/nada suara yang bisa diperankan oleh **1 orang kreator**. Hindari nama atau karikatur stereotip komedi kasar; **Mang Asep** dipakai resmi mulai Episode 1 (`ep01-mitos-beras`) dengan pembawaan warga sehari-hari yang realistis dan hangat.
 
 ---
 
-## Profil 7 Karakter
+## Profil 8 Karakter
 
 ### 1. Kang Dadan (Panggilan: Kang)
 - **Arketipe & peran naratif:** Si Teman Pintar Santai (Anchor Edukator / *Voice of Reason*).
@@ -82,6 +82,16 @@ Seluruh **7 karakter** dirancang dengan gaya **animasi 2D *flat-vector/rig* sede
   1. Aa Gilang membuka pintu kulkas dan menaruh HP-nya yang sedang panas di sebelah es batu.
   2. Kang Dadan baru mau melarang, tapi Aa Gilang sudah menutup pintu kulkas: "Coba dulu euy, penasaran biar dingin cepat!"
   3. Animasi memperbesar bagian dalam HP yang mulai berembun oleh kondensasi air tepat di atas papan sirkuit.
+
+### 8. Mang Asep (Panggilan: Mang)
+- **Arketipe & peran naratif:** Warga Sehari-hari yang Panikan & Tokoh Pembuka Episode 1 (`ep01-mitos-beras`).
+- **Kepribadian dalam 1 kalimat:** Orang rumahan yang refleks percaya tips turun-temurun saat HP kena musibah, tapi cepat sadar begitu melihat buktinya.
+- **Ciri visual untuk animasi:** Kaus santai rumahan warna hangat, celana harian, ekspresi panik dan lega yang jelas; properti ikonik berupa karung beras warna cokelat dan HP basah.
+- **Fungsi komedi/dramatik:** Menjadi pembuka cerita visual (*time-lapse* panik -> menunggu 24 jam sambil bajak sawah, naik kerbau, nongkrong di pos ronda, lalu tidur -> pagi-pagi HP mati total) serta *callback* humor di penutup sebelum narator membongkar mitosnya.
+- **Contoh skit 3 baris (Episode 1):**
+  1. Mang Asep menjatuhkan HP ke bak mandi, lalu panik mencari karung beras warna cokelat dan langsung mengubur HP-nya di sana.
+  2. Setelah menunggu seharian sambil bajak sawah, naik kerbau, nongkrong di pos ronda, lalu tidur semalaman, Mang Asep bangun pagi dan menekan tombol power.
+  3. Layar HP berkedip putih lalu hitam dan mati total dengan ikon tengkorak merah bahaya, lalu di akhir episode Mang Asep tarik-tarikan karung beras sama si Ambu di dapur sebelum menaruh HP di depan kipas.
 
 ---
 
