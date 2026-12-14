@@ -99,6 +99,26 @@ const sceneCommon = {
   narratorCue: NarratorCue.optional(),
   /** Cue SFX/Foley spesifik scene. Bila diisi, menggantikan SFX placeholder bawaan scene. */
   sfx: z.array(SfxCue).optional(),
+  /** Klip video animasi full-bleed opsional (path relatif folder episode, mis. clips/clip-01.mp4). */
+  videoClips: z.array(z.string()).optional(),
+  /** Rangkaian slide ilustrasi 2.5D prosedural (Ken Burns + partikel + scrim + efek flash/shake). */
+  storySlides: z
+    .array(
+      z.object({
+        file: z.string(),
+        weight: z.number().min(0.1).max(10).default(1),
+        motion: z
+          .enum(["zoom-in", "zoom-out", "pan-left", "pan-right", "shake-zoom", "flash-punch"])
+          .default("zoom-in"),
+        atmosphere: z
+          .enum(["none", "splash", "sunlight", "fireflies", "danger", "breeze"])
+          .default("none"),
+        overlay: z
+          .enum(["none", "mitos-stamp", "drying-chart", "jar-corrosion", "safe-steps"])
+          .default("none"),
+      }),
+    )
+    .optional(),
 };
 
 export const Scene = z.discriminatedUnion("type", [

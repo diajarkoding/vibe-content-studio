@@ -32,7 +32,7 @@ export const OutroLoop: React.FC<P> = ({ onScreen, cta, title, variant, frames }
   return (
     <Stage>
       <Backdrop />
-      <Headline text={title} mode="hero" />
+      <Headline text={heading} mode="hero" />
       <div style={{ position: "absolute", left: zones.stage.centerX - 120, top: zones.stage.centerY - 205, width: 240, height: 240, borderRadius: "50%", border: `8px solid ${colors.data}`, background: "#1E293B", display: "flex", alignItems: "center", justifyContent: "center", boxShadow: `0 0 80px ${colors.data}55` }}>
         <div style={{ rotate: `${-frame * 4}deg` }}>
           <Icon icon={Repeat} size={120} color={colors.data} />

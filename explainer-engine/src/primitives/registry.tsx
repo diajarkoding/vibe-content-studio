@@ -6,21 +6,27 @@ import {
   Box,
   Building2,
   CheckCircle2,
+  Clock,
   Cloud,
   Coins,
   Cpu,
   Database,
+  Droplets,
+  Flame,
   Landmark,
   Lock,
   Mail,
   Mailbox,
   Network,
+  PowerOff,
   QrCode,
   Shield,
   ShieldCheck,
+  Skull,
   Smartphone,
   Wallet,
   Wifi,
+  Wind,
   type LucideIcon,
 } from "lucide-react";
 import { colors } from "../theme/tokens";
@@ -54,6 +60,14 @@ export const resolveNode = (id: string, nodeLabels?: Record<string, string>): No
     wifi: { Icon: Wifi, label: "Sinyal", color: colors.data },
     battery: { Icon: BatteryCharging, label: "Baterai", color: colors.good },
     cpu: { Icon: Cpu, label: "Chip", color: colors.data },
+    droplet: { Icon: Droplets, label: "Cairan", color: colors.data },
+    wind: { Icon: Wind, label: "Udara", color: colors.good },
+    flame: { Icon: Flame, label: "Panas", color: colors.error },
+    clock: { Icon: Clock, label: "Waktu", color: colors.data },
+    skull: { Icon: Skull, label: "Bahaya", color: colors.error },
+    power: { Icon: PowerOff, label: "Matikan", color: colors.good },
+    alert: { Icon: AlertTriangle, label: "Peringatan", color: colors.error },
+    check: { Icon: CheckCircle2, label: "Aman", color: colors.good },
   };
   let spec: NodeSpec;
   if (fixed[id]) {
@@ -93,6 +107,12 @@ export const resolveObject = (obj: string): { Icon: LucideIcon; color: string } 
     cpu: { Icon: Cpu, color: colors.data },
     alert: { Icon: AlertTriangle, color: colors.error },
     check: { Icon: CheckCircle2, color: colors.good },
+    droplet: { Icon: Droplets, color: colors.data },
+    wind: { Icon: Wind, color: colors.good },
+    flame: { Icon: Flame, color: colors.error },
+    clock: { Icon: Clock, color: colors.data },
+    skull: { Icon: Skull, color: colors.error },
+    power: { Icon: PowerOff, color: colors.good },
   };
   return map[obj] ?? { Icon: Box, color: colors.data };
 };

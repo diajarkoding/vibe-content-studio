@@ -54,6 +54,7 @@ export const Analogy: React.FC<P> = ({ onScreen, left, right, link, variant, fra
   return (
     <Stage>
       <Backdrop />
+      {onScreen && <Headline text={onScreen} mode="chip" />}
       <Card obj={left.object} label={left.label} note={left.note} x={cx - 237} at={6} />
       <div style={{ position: "absolute", left: cx - 100, width: 200, top: cy - 120, textAlign: "center", color: colors.fg, fontFamily: font.family, fontWeight: font.weightBold, fontSize: link.length > 2 ? 50 : 112, opacity: lp, scale: String(0.5 + 0.5 * lp) }}>
         {link}

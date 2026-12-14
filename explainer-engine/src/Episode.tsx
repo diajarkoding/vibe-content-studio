@@ -2,6 +2,7 @@ import React from "react";
 import {
   AbsoluteFill,
   Audio,
+  OffthreadVideo,
   Sequence,
   interpolate,
   staticFile,
@@ -26,6 +27,8 @@ import { FlowDiagram } from "./scenes/FlowDiagram";
 import { Analogy } from "./scenes/Analogy";
 import { OutroLoop } from "./scenes/OutroLoop";
 import { Captions } from "./primitives/Captions";
+import { FullBleedChrome, Story25DScene, resolveEpisodeMedia } from "./primitives/Story25DScene";
+import { Stage } from "./primitives/Stage";
 import { BackdropContext } from "./primitives/SundaBackdrop";
 import { TalkingHead } from "./primitives/TalkingHead";
 import { SafeZoneOverlay } from "./primitives/SafeZoneOverlay";
@@ -88,9 +91,6 @@ export const calculateEpisodeMetadata: CalculateMetadataFunction<EpisodeProps> =
   return { durationInFrames: totalFrames(durations), props: { ...props, durations, captions, amplitudes } };
 };
 
-const resolveSfxSrc = (dir: string, file: string): string =>
-  file.startsWith("_shared/") ? staticFile(file) : staticFile(`${dir}/${file}`);
-
 const SceneSfx: React.FC<{ dir: string; sfx: SfxCue[]; frames: number }> = ({ dir, sfx, frames }) => {
   const { fps } = useVideoConfig();
   return (
@@ -103,7 +103,7 @@ const SceneSfx: React.FC<{ dir: string; sfx: SfxCue[]; frames: number }> = ({ di
         const from = Math.max(0, Math.min(frames - 1, rawFrame));
         return (
           <Sequence key={idx} from={from}>
-            <Audio src={resolveSfxSrc(dir, cue.file)} volume={cue.volume} />
+            <Audio src={resolveEpisodeMedia(dir, cue.file)} volume={cue.volume} />
           </Sequence>
         );
       })}
@@ -111,7 +111,38 @@ const SceneSfx: React.FC<{ dir: string; sfx: SfxCue[]; frames: number }> = ({ di
   );
 };
 
-const SceneView: React.FC<{ scene: Scene; frames: number; title: string }> = ({ scene, frames, title }) => {
+/** Pemutar klip video animasi full-bleed (9:16/16:9) di dalam Stage dengan scrim caption & overlay CTA opsional. */
+const VideoClipScene: React.FC<{ dir: string; scene: Scene; frames: number }> = ({ dir, scene, frames }) => {
+  const clips = scene.videoClips ?? [];
+  const count = clips.length;
+  const perClip = Math.floor(frames / count);
+  return (
+    <Stage>
+      {clips.map((clip, idx) => {
+        const from = idx * perClip;
+        const dur = idx === count - 1 ? frames - from : perClip;
+        return (
+          <Sequence key={idx} from={from} durationInFrames={dur}>
+            <OffthreadVideo
+              src={resolveEpisodeMedia(dir, clip)}
+              muted
+              style={{ width: "100%", height: "100%", objectFit: "cover" }}
+            />
+          </Sequence>
+        );
+      })}
+      <FullBleedChrome scene={scene} />
+    </Stage>
+  );
+};
+
+const SceneView: React.FC<{ dir: string; scene: Scene; frames: number; title: string }> = ({ dir, scene, frames, title }) => {
+  if (scene.videoClips && scene.videoClips.length > 0) {
+    return <VideoClipScene dir={dir} scene={scene} frames={frames} />;
+  }
+  if (scene.storySlides && scene.storySlides.length > 0) {
+    return <Story25DScene dir={dir} scene={scene} frames={frames} />;
+  }
   const hasCustomSfx = Boolean(scene.sfx && scene.sfx.length > 0);
   switch (scene.type) {
     case "HookTitle":
@@ -248,7 +279,7 @@ export const EpisodeVideo: React.FC<EpisodeProps> = ({
           return (
             <Sequence key={i} from={offsets[i]} durationInFrames={frames} name={`${i + 1}. ${scene.type}`}>
               <BackdropContext.Provider value={bg}>
-                <SceneView scene={scene} frames={frames} title={episode.title} />
+                <SceneView dir={dir} scene={scene} frames={frames} title={episode.title} />
               </BackdropContext.Provider>
               <Audio src={staticFile(`${dir}/vo/${sceneFile(i)}`)} />
               {scene.sfx && scene.sfx.length > 0 && (
