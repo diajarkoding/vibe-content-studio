@@ -1,6 +1,7 @@
 import React from "react";
 import { Composition, Still } from "remotion";
 import { EpisodeVideo, calculateEpisodeMetadata, type EpisodeProps } from "./Episode";
+import { BentoPreview } from "./primitives/BentoPreview";
 import { ProceduralKeyframeStill } from "./primitives/ProceduralKeyframes";
 import { compositionId, episodes } from "./episodes";
 import { estimateSeconds, totalFrames } from "./timing";
@@ -33,6 +34,15 @@ export const Root: React.FC = () => (
       width={video.portrait.width}
       height={video.portrait.height}
       defaultProps={{ id: "ep01-bak-mandi" as const }}
+    />
+    <Composition
+      id="BentoPreview"
+      component={BentoPreview}
+      durationInFrames={90}
+      fps={video.fps}
+      width={video.portrait.width}
+      height={video.portrait.height}
+      defaultProps={{ variant: "koreksi-data" as const, showSafeZone: false }}
     />
   </>
 );

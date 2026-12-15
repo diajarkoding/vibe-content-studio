@@ -30,7 +30,7 @@ export const SafeZoneOverlay: React.FC = () => {
         pointerEvents: "none",
       }}
     >
-      {/* Area di luar safe zone (berpotensi tertutup UI platform) */}
+      {/* Area di luar safe zone atas & bawah (berpotensi tertutup UI platform) */}
       <div style={{ position: "absolute", left: 0, top: 0, width: W, height: safeZone.top, background: "rgba(229,72,77,0.18)" }} />
       <div
         style={{
@@ -39,26 +39,6 @@ export const SafeZoneOverlay: React.FC = () => {
           top: safeZone.bottom,
           width: W,
           height: H - safeZone.bottom,
-          background: "rgba(229,72,77,0.18)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: 0,
-          top: safeZone.top,
-          width: safeZone.left,
-          height: safeZone.height,
-          background: "rgba(229,72,77,0.14)",
-        }}
-      />
-      <div
-        style={{
-          position: "absolute",
-          left: safeZone.right,
-          top: safeZone.top,
-          width: W - safeZone.right,
-          height: safeZone.height,
           background: "rgba(229,72,77,0.18)",
         }}
       />

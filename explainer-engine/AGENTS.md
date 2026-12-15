@@ -9,9 +9,9 @@ Engine Remotion "Konten sebagai Kode": satu `episode.json` per episode → video
 - **Aturan "3 episode".** Komponen scene/primitive baru hanya dibuat jika ≥ 3 episode membutuhkannya; sebelumnya susun dari scene yang ada.
 - **Aset terpusat.** Semua aset reusable ada di `../assets/` (terhubung via symlink `episodes/_shared -> ../../assets`) dan tercatat di `../assets/catalog.json`. Pakai `nodeLabels` di `FlowDiagram` untuk label spesifik episode, jangan hardcode di `registry.tsx`.
 - **Safe zone & 3 mode layout** (`src/theme/layoutProfiles.ts` → `LayoutContext`, `useLayoutProfile()`; `tokens.ts` mengekspos `safeZone`/`zones` default `multi` untuk backward-compatibility):
-  - `multi` *(default)*: `x 65–940`, `y 270–1250`, `railRight: 900` (`y ≥ 800`), pusat `502, 790`.
+  - `multi` *(default)*: safe zone atas-bawah (`y 270–1250`) + margin napas kiri-kanan `60 px` (`x 60–1020`, lebar `960`), pusat `540, 790`, tanpa potongan rel samping.
   - `full` *(tanpa safe zone)*: `x 48–1032`, `y 80–1840`, pusat `540, 870`, `stageScaleBoost: 1.12` (ubah ke `1.0` di `layoutProfiles.ts` bila ingin ukuran visual sama dengan `multi`), tanpa gradien gelap bawah.
-  - Per platform (`ig-reels`, `fb-reels`, `tiktok`, `yt-shorts`): koordinat optimal masing-masing platform; `1 episode.json` bisa langsung dirender ke profil mana saja via `--profile`.
+  - Per platform (`ig-reels`, `fb-reels`, `tiktok`, `yt-shorts`): safe zone atas-bawah masing-masing platform dengan margin kiri-kanan simetris `60 px` (`x 60–1020`, pusat `540`); `1 episode.json` bisa langsung dirender ke profil mana saja via `--profile`.
   - `Headline`: chip stabil di `zones.headline.chip.top` tanpa *layout shift* menyusut di tengah scene (`mode="hero"` hanya untuk `OutroLoop`); `Analogy` dan `OutroLoop` mendukung `onScreen` agar ritme header konsisten.
   - Visual utama dibungkus `VisualFrame` (`primitives/Stage.tsx`): pusat di `zones.stage` profil aktif, skala `fit * profile.stageScaleBoost`. Konstanta `FIT` ada per varian di tiap scene; label mikro `≥ 22–26 px`, state visual harus sinkron dengan angka & narasi VO.
   - Caption (`primitives/Captions.tsx` + `captionPages.ts`): satu baris, maks **3 kata / 20 karakter**, DP word alignment (`ep:captions`), pecah di tanda baca & jeda > 150 ms, `zones.caption`, highlight `colors.accent`.

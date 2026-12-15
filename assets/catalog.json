@@ -89,6 +89,33 @@
       "role": "user",
       "modules": [1, 4, 5],
       "notes": "512x512 RGBA transparan (iket lilit + smile)"
+    },
+    {
+      "id": "hero-phone-rice-bowl",
+      "kind": "hero",
+      "file": "hero/hero-phone-rice-bowl.jpg",
+      "defaultLabel": "HP Basah di Mangkuk Beras",
+      "role": "error",
+      "modules": [1, 4],
+      "notes": "Ilustrasi editorial 4:3 cel-shaded (outline #14171F, latar #FAF8F2): smartphone basah dikubur dalam mangkuk beras, tanpa teks."
+    },
+    {
+      "id": "hero-usbc-rice-paste",
+      "kind": "hero",
+      "file": "hero/hero-usbc-rice-paste.jpg",
+      "defaultLabel": "Port USB-C Tersumbat Pati Beras",
+      "role": "error",
+      "modules": [1, 4],
+      "notes": "Ilustrasi makro editorial 4:3 (outline #14171F, latar #FAF8F2): lubang USB-C dan speaker HP tersumbat pati beras lengket, tanpa teks."
+    },
+    {
+      "id": "hero-pcb-corrosion",
+      "kind": "hero",
+      "file": "hero/hero-pcb-corrosion.jpg",
+      "defaultLabel": "PCB HP Lembap & Berkarat",
+      "role": "error",
+      "modules": [1, 4],
+      "notes": "Ilustrasi editorial 4:3 (outline #14171F, latar #FAF8F2): motherboard HP dengan tetesan air terjebak dan bercak korosi/karat, tanpa teks."
     }
   ],
   "sfx": [

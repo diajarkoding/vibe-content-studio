@@ -70,14 +70,14 @@ Modul hanya boleh menambah satu font aksen (misalnya serif untuk dokumenter). Ma
 
 ## Layout dan safe zone
 
-UI aplikasi menutupi bagian atas, bawah, dan kanan video, dan besarnya berbeda tiap platform. Pengukuran acuan untuk kanvas 1080×1920:
+UI aplikasi menutupi bagian atas dan bawah video, dan besarnya berbeda tiap platform. Margin kiri dan kanan dijaga simetris (`60 px`, area konten `x 60–1020`, pusat `540`) tanpa potongan safe zone samping ataupun rel kanan. Pengukuran acuan untuk kanvas 1080×1920:
 
-| Platform | Atas | Bawah | Kiri | Kanan |
-| --- | --- | --- | --- | --- |
-| TikTok | 220–230 px | 480–540 px | 60 px | 140–160 px |
-| Instagram Reels | 270 px | 670 px | 65 px | 120–140 px |
-| Facebook Reels | 270 px | 680 px | 65 px | 120–140 px |
-| YouTube Shorts | 260 px | 500 px | 60 px | 180–190 px |
+| Platform | Atas | Bawah | Margin Napas Kiri/Kanan |
+| --- | --- | --- | --- |
+| TikTok | 220–230 px | 480–540 px | 60 px (`x 60–1020`) |
+| Instagram Reels | 270 px | 670 px | 60 px (`x 60–1020`) |
+| Facebook Reels | 270 px | 680 px | 60 px (`x 60–1020`) |
+| YouTube Shorts | 260 px | 500 px | 60 px (`x 60–1020`) |
 
 ### 3 Mode Layout (`layoutProfile`)
 
@@ -85,14 +85,14 @@ Satu sumber di kode: `explainer-engine/src/theme/layoutProfiles.ts`. Agent menen
 
 | `layoutProfile` | Kapan Dipakai | Safe Zone (`x`, `y`) | Pusat Stage | Headline / Caption | Ambient & TalkingHead |
 | --- | --- | --- | --- | --- | --- |
-| **`multi`** *(Default)* | 1 file untuk upload serentak ke IG Reels, FB Reels, TikTok, YT Shorts. | `x 65–940`, `y 270–1250`, `railRight 900` (`y ≥ 800`) | `502, 790` | Headline `270–420` (`chip y 282`), Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` |
+| **`multi`** *(Default)* | 1 file untuk upload serentak ke IG Reels, FB Reels, TikTok, YT Shorts (safe zone atas-bawah, konten terpusat horizontal). | `x 60–1020` (margin napas 60 px), `y 270–1250` | `540, 790` | Headline `270–420` (`chip y 282`), Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` |
 | **`full`** *(Tanpa Safe Zone)* | Master clean, portofolio, embed web, presentasi, atau edit lanjutan. | `x 48–1032`, `y 80–1840` (margin estetika tipis) | `540, 870` (`boost 1.12x`, bisa diubah ke `1.0` di `layoutProfiles.ts`) | Headline `100–240`, Caption `1510–1640` | Tanpa gradien gelap, `TalkingHead` `y = 1680` |
-| **`ig-reels`** | Konten khusus Instagram Reels / crop grid 3:4. | `x 65–940`, `y 270–1250`, `railRight 920` | `502, 790` | Headline `270–420`, Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` *(hindari `left`)* |
-| **`fb-reels`** | Konten khusus Facebook Reels (overlay bawah tinggi). | `x 65–940`, `y 270–1240`, `railRight 920` | `502, 785` | Headline `270–415`, Caption `1120–1235` | Gradien `1480–1920`, `TalkingHead` `y = 1340` *(hindari `left`)* |
-| **`tiktok`** | Konten khusus TikTok (area bawah lebih lega). | `x 60–920`, `y 230–1380`, `railRight 900` | `490, 840` | Headline `230–380`, Caption `1255–1375` | Gradien `1550–1920`, `TalkingHead` `y = 1435` |
-| **`yt-shorts`** | Konten khusus YouTube Shorts (vertikal lega, rel kanan lebar). | `x 60–900`, `y 260–1420`, `railRight 890` | `480, 870` | Headline `260–410`, Caption `1295–1415` | Gradien `1580–1920`, `TalkingHead` `y = 1470` |
+| **`ig-reels`** | Konten khusus Instagram Reels / crop grid 3:4. | `x 60–1020`, `y 270–1250` | `540, 790` | Headline `270–420`, Caption `1130–1245` | Gradien `1500–1920`, `TalkingHead` `y = 1350` *(hindari `left` jika overlay username aktif)* |
+| **`fb-reels`** | Konten khusus Facebook Reels (overlay bawah tinggi). | `x 60–1020`, `y 270–1240` | `540, 785` | Headline `270–415`, Caption `1120–1235` | Gradien `1480–1920`, `TalkingHead` `y = 1340` *(hindari `left` jika overlay username aktif)* |
+| **`tiktok`** | Konten khusus TikTok (area bawah lebih lega). | `x 60–1020`, `y 230–1380` | `540, 840` | Headline `230–380`, Caption `1255–1375` | Gradien `1550–1920`, `TalkingHead` `y = 1435` |
+| **`yt-shorts`** | Konten khusus YouTube Shorts (vertikal lega). | `x 60–1020`, `y 260–1420` | `540, 870` | Headline `260–410`, Caption `1295–1415` | Gradien `1580–1920`, `TalkingHead` `y = 1470` |
 
-**Catatan peralihan:** Satu `episode.json` dapat di-render ulang ke profil mana pun lewat `npm run ep:render -- <dir> --profile <id|all-platforms>`. Untuk mengecek batas zona saat QC, pakai `--props='{"showSafeZone":true}'`.
+**Catatan peralihan:** Satu `episode.json` dapat di-render ulang ke profil mana pun lewat `npm run ep:render -- <dir> --profile <id|all-platforms>`. Untuk mengecek batas zona atas-bawah saat QC, pakai `--props='{"showSafeZone":true}'`.
 
 ### Pemetaan zona layar 9:16 (Acuan Default `multi`)
 
@@ -102,10 +102,10 @@ Semua scene membaca zona secara dinamis dari `useLayoutProfile()` (nilai di bawa
 | --- | --- | --- | --- |
 | Atas (UI search/tab) | 0-270 | Kosong | Tidak ada teks atau objek |
 | Headline | 270-420 | Judul `onScreen` | Chip stabil 40 px di y ≈ 282 tanpa *layout shift* mengecil di tengah scene (`OutroLoop` boleh memakai `mode="hero"` 66-76 px; `Analogy` & `OutroLoop` mendukung `onScreen`) |
-| Visual utama (stage) | 430-1120 | Satu ide per frame | Pusat visual di **y ≈ 790** (sedikit di atas tengah). Skala visual `fit = min(1,3; 875 / lebar asli)`: visual yang sudah selebar zona aman (mis. `office-runner`, `auto-vs-error`) tidak diperbesar, hanya digeser ke pusat |
-| Caption | 1130-1245 | Satu baris, maks 3 kata / 20 karakter | Bawah-rata ke y 1245 |
-| Ambient | 1250-1920 | Hanya latar (+ pengecualian TalkingHead) | Gradien gelap halus 0 → 25% dari y 1500 ke 1920 supaya teks putih UI platform tetap terbaca di latar terang `#F6F4EF`. Tanpa informasi teks/diagram; pengecualian terukur hanya untuk avatar pendamping non-informasional `<TalkingHead />` di `y = 1350` (`size = 164`, jangkar X simetris `left 185 / center 420 / right 655`, jarak napas ~105 px di bawah caption, bebas rel kanan `920`) |
-| Rel kanan | x > 920 untuk y ≥ 800 | Kosong | Paruh bawah dijaga x ≤ 920 (ikon like/comment/share). Paruh atas boleh sampai x 940 |
+| Visual utama (stage) | 430-1120 | Satu ide per frame | Pusat visual simetris di **540, 790** (sedikit di atas tengah, margin napas kiri-kanan `60 px`, lebar area aman `960 px` di `x 60–1020`). Skala visual `fit = min(1,3; 960 / lebar asli)` |
+| Caption | 1130-1245 | Satu baris, maks 3 kata / 20 karakter | Bawah-rata ke y 1245, terpusat di `x 60–1020` |
+| Ambient | 1250-1920 | Hanya latar (+ pengecualian TalkingHead) | Gradien gelap halus 0 → 25% dari y 1500 ke 1920 supaya teks putih UI platform tetap terbaca di latar terang `#F6F4EF`. Tanpa informasi teks/diagram; pengecualian terukur hanya untuk avatar pendamping non-informasional `<TalkingHead />` di `y = 1350` (`size = 164`, jangkar X simetris `left 160 / center 458 / right 756`, jarak napas ~105 px di bawah caption) |
+| Margin kiri & kanan | `x < 60` dan `x > 1020` | Kosong | Jarak napas simetris `60 px` di kiri dan kanan agar konten tetap di tengah (`centerX = 540`) tanpa safe-zone blok samping |
 
 Aturan turunan:
 

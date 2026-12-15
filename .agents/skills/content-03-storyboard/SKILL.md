@@ -30,11 +30,11 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
    - **Background & TalkingHead Choreography**: pick `background` from `assets/catalog.json` (`backgrounds[]`; Module 1 default: `ornamen-wireframe`, RGBA overlay rendered in front of dot-grid). Plan contextual `narratorCue` (`position: left|center|right`, symmetric X & `y` resolved automatically by active `Layout Profile` in `layoutProfiles.ts`): use optional mid-scene `moveTo: { position, atRatio }` when two-card focus shifts, hold calmly (`center`) on dense multi-step diagrams, and keep `glanceWindow` + `bubbleWindow` brief on punchlines only. For `ig-reels` / `fb-reels`, prefer `center` or `right` over `left` so username/description text stays clear.
 3. **Layout Profile & Safe Zone Check (`1080x1920`)**:
    - Read `Layout Profile` from `brief.md` (`multi` [default] | `full` | `ig-reels` | `fb-reels` | `tiktok` | `yt-shorts`) and validate against that profile in `explainer-engine/src/theme/layoutProfiles.ts` ([inti-brand.md](../../../brand/inti-brand.md#3-mode-layout-layoutprofile)):
-     - **`multi` (default)**: `x: 65-940` (width 875), `y: 270-1250`, `railRight: 900` (`y >= 800`), headline chip `y ~282`, stage `y: 430-1120` (`center 502, 790`), caption `y: 1130-1245`, `TalkingHead y = 1350`.
-     - **`full` (no social safe zone)**: `x: 48-1032` (width 984), `y: 80-1840`, stage `y: 260-1480` (`center 540, 870`, `stageScaleBoost: 1.12`), headline `y: 100-240`, caption `y: 1510-1640`, no bottom dark gradient, `TalkingHead y = 1680`.
-     - **Single-platform (`ig-reels` | `fb-reels` | `tiktok` | `yt-shorts`)**: verify bounds using the matching profile in `layoutProfiles.ts` (all components automatically adapt via `useLayoutProfile()`).
+     - **`multi` (default — top & bottom safe zones only, horizontally centered)**: `x: 60-1020` (width `960`, 60 px symmetrical breathing margin), `y: 270-1250`, no side/right-rail cut-in, headline chip `y ~282`, stage `y: 430-1120` (`center 540, 790`), caption `y: 1130-1245`, `TalkingHead y = 1350`.
+     - **`full` (no social safe zone)**: `x: 48-1032` (width `984`), `y: 80-1840`, stage `y: 260-1480` (`center 540, 870`, `stageScaleBoost: 1.12`), headline `y: 100-240`, caption `y: 1510-1640`, no bottom dark gradient, `TalkingHead y = 1680`.
+     - **Single-platform (`ig-reels` | `fb-reels` | `tiktok` | `yt-shorts`)**: top/bottom bounds per platform with symmetrical `x: 60-1020` (`centerX: 540`) verified via `layoutProfiles.ts` (`useLayoutProfile()`).
    - Keep headline as a stable chip without mid-scene shrink layout shift (`mode="hero"` only on `OutroLoop`) and caption as one line (`<= 3 words / 20 chars`).
-   - Plan the visual hierarchy: the correct / recommended option must be the sharpest and largest; wrong options or exceptions are dimmer. Never leave a large near-empty panel. Keep micro labels `>= 22-26 px`, never place yellow text on plain white, and keep visual states 100% synced to VO numbers/events.
+   - Plan the visual hierarchy: the correct / recommended option must be the sharpest and largest; wrong options or exceptions are dimmer. Never leave a large near-empty panel, and allocate ~60-75% of primary cards to concrete visuals (evidence screenshots, object illustrations, or data charts) rather than text-only icon boxes. Keep micro labels `>= 22-26 px`, never place yellow text on plain white, and keep visual states 100% synced to VO numbers/events.
    - Reveal order: a label must not appear on screen before the VO explains it (e.g. no `(RAM)` on the analogy before the "meja = RAM" line).
    - One name per thing: on-screen label, `vo`, and `episode.json` must use the same term (not "gudang arsip" vs "gudang berkas").
    - Examples must survive an expert comment: no app that is a known exception (e.g. Maps/navigation keeps running in background) as the "frozen" example; no over-precise numbers (use relative bars instead of `CPU 95%`); avoid jargon for S1/S2 viewers (`cold start` -> "mulai dari nol").
@@ -42,12 +42,13 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
 4. **Assign Audio Cue Slots**:
    - Mark exact visual triggers (`element_appear`, `packet_arrive`, `error_strike`, `punchline`) and choose **organic/tactile Foley categories** (not generic beep).
    - Enforce **Maks. SFX Humor** from `brand/README.md`: Modul 1 (`<=2`), Modul 2 (`1-2`), Modul 3 (`<=1`), Modul 4 (`<=3`), Modul 5 (`4-5`).
-5. **Asset Gap & 3-Episode Rule Audit**:
-   - Mark missing visuals/objects as `[ASSET GAP: <description>]`.
-   - Before proposing any new TSX scene component, check whether **>= 3 episodes** require that same pattern. If `< 3`, compose it using existing `FlowDiagram` / `Analogy` / `HookTitle` or add only a lightweight `lucide` icon in `registry.tsx`.
-6. **Run `/humanizer` on Screen Copy & Write `explainer-engine/episodes/<dir>/storyboard.md` (+ Optional Visual Sheet `storyboard.jpeg`)**:
-   Apply [humanizer](../humanizer/SKILL.md) (Embedded Mode) to human-facing text (`onScreen` headlines, `bubble` text, and prose notes) so wording feels natural without altering catalog asset IDs, scene types, `nodeLabels` term consistency, or zone bounds. Output a compact Markdown table ready for 1:1 translation into `episode.json`.
-   - **Visual Storyboard Sheet (`storyboard.jpeg`) Asset Reference Rule:** Whenever generating or editing a visual `storyboard.jpeg` via `image-generator`, **always** pass `/Users/iskan/development/Content Creator/assets/hero/talking-head-sunda/sunda-idle.png` (Sunda batik *iket* narrator) and the chosen `assets/backgrounds/sunda-tech/` asset (`bg-05-ornamen-wireframe.png` default for Modul 1/4) as visual references so the narrator character and background ornaments match the channel's canonical Remotion assets.
+5. **Asset, Illustration & Evidence Gap Audit (3-Episode Rule)**:
+   - Flag missing concrete object art as **`[ILLUSTRATION GAP: <object & editorial framing description>]`** and missing real citations/screenshots as **`[EVIDENCE GAP: <URL + exact section/chart to capture>]`** so Stage 4 (`/content-04-assets`) generates and captures them instead of falling back to plain icon boxes.
+   - Mark generic reusable system primitives/icons as `[ASSET GAP: <description>]`.
+   - Before proposing any new TSX **scene type** (`src/scenes/`), check whether **>= 3 episodes** require that same scene schema. Note: the 3-episode rule never blocks generating editorial object illustrations or capturing episode evidence screenshots.
+6. **Run `/humanizer` on Screen Copy & Write BOTH `storyboard.md` AND `storyboard.jpeg`**:
+   - Apply [humanizer](../humanizer/SKILL.md) (Embedded Mode) to human-facing text (`onScreen` headlines, `bubble` text, and prose notes) so wording feels natural without altering catalog asset IDs, scene types, `nodeLabels` term consistency, or zone bounds. Output `explainer-engine/episodes/<dir>/storyboard.md` ready for 1:1 translation into `episode.json`.
+   - **Mandatory Visual Storyboard Sheet (`explainer-engine/episodes/<dir>/storyboard.jpeg`):** Always generate (or update) a high-resolution 16:9 visual storyboard sheet alongside `storyboard.md` via `image-generator` (matching every scene's visual composition, keyframe callouts, audio cue tags, and VO summary). **Always** pass workspace-relative `assets/hero/talking-head-sunda/sunda-idle.png` (Sunda batik *iket* narrator) and the chosen `assets/backgrounds/sunda-tech/` asset (`bg-05-ornamen-wireframe.png` default for Modul 1/4) as visual references so the narrator character and background ornaments match the channel's canonical Remotion assets. Inspect the generated image with `read_file` before moving to Stage 4.
 
 ## Output Template (`storyboard.md`)
 ```markdown
@@ -57,7 +58,9 @@ Bridges `naskah.md` and `episode.json` so AI never hallucinates non-existent vis
 | --- | --- | --- | --- | --- | --- | --- | --- |
 | 01 | HookTitle | ... | object: `phone` (state: `sleep`) | Frame 1 active, drift | `center`, `ornamen-wireframe` | `accent` @ 1.8s | OK (y>=280) |
 
-## Asset & Audio Gaps
-- Visual gaps: <none | list + 3-episode rule verdict>
+## Asset, Illustration & Evidence Gaps
+- Illustration gaps: <none | [ILLUSTRATION GAP: ...]>
+- Evidence gaps: <none | [EVIDENCE GAP: ...]>
+- Engine/scene gaps: <none | list + 3-episode rule verdict>
 - Audio/BGM brief: <Module BPM + tactile SFX needs>
 ```
