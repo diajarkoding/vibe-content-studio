@@ -3,7 +3,7 @@
 Single Source of Truth produksi konten animasi teknologi faceless berbasis Remotion ("Konten sebagai Kode").
 
 ## Struktur Folder (Tanpa Duplikasi)
-- `.agents/skills/` (di-symlink ke `.claude/skills/`): **satu-satunya** folder skill, terbagi dalam dua klaster:
+- `.claude/skills/` dan `.agents/skills/`: **satu-satunya** folder skill. Isinya tautan lokal (tidak ter-track git) ke repo pusat `diajarkoding/skills` (`projects/vibe-content-studio/` dan `third-party/`); sumbernya ada di repo pusat, bukan di repo ini. Tautan dibuat oleh `sync up` dari repo pusat (lihat `docs/setup.md` di sana). Terbagi dalam dua klaster:
   - **Produksi Video:** `/content-00-pipeline` + 6 skill tahap `/content-01-ideation`..`/content-06-production` + `/humanizer` + referensi teknis `/remotion-best-practices` & `/remotion-captions`.
   - **Bisnis & Monetisasi (`business/`, growth, landing page):** `/product-marketing` (konteks bersama `.agents/product-marketing.md`), `/pricing`, `/launch`, `/social`, `/copywriting`.
 - `brand/`: Design System inti (`inti-brand.md`) dan 5 Modul Brand (`modul-1..5-*.md`). **Baca hanya modul yang dipakai episode**, jangan muat semua sekaligus.

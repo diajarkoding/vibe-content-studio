@@ -21,7 +21,7 @@ npm install
 
 ### Catatan Khusus Pengguna Windows
 - **Jika muncul error `npm.ps1 cannot be loaded` di PowerShell:** ganti kata `npm` dengan `npm.cmd` dan `npx` dengan `npx.cmd` (contoh: `npm.cmd install`).
-- **Agar gambar dan ikon bersama (`_shared` & `.claude/skills`) terbaca sebagai folder:** aktifkan symlink Git sebelum melakukan `git clone`:
+- **Agar gambar dan ikon bersama (`_shared`) terbaca sebagai folder:** aktifkan symlink Git sebelum melakukan `git clone`:
   ```bash
   git config --global core.symlinks true
   ```
@@ -98,7 +98,7 @@ Rincian ukuran koordinat tiap mode ada di [brand/inti-brand.md](brand/inti-brand
 | [explainer-engine/](explainer-engine/README.md) | Mesin pembuat video dan folder kerja per episode (`episodes/<nama-episode>/`). |
 | [publishing/](publishing/README.md) | Kumpulan caption siap upload (`captions/`) dan catatan performa video (`metrics.csv`). |
 | [business/](business/README.md) | Materi penawaran jasa, media kit, dan rencana monetisasi. |
-| [.agents/skills/](.agents/skills/) | Kumpulan instruksi skill AI (terhubung ke `.claude/skills/`). |
+| `.agents/skills/`, `.claude/skills/` | Kumpulan instruksi skill AI: tautan lokal ke repo pusat `diajarkoding/skills` (tidak ter-track; dibuat oleh `sync up` di repo pusat). |
 
 ---
 

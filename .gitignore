@@ -4,3 +4,7 @@
 node_modules/
 out/
 whisper.cpp/
+
+# skill dibaca dari repo pusat lewat tautan lokal (dibuat oleh `sync up`)
+/.agents/skills/
+/.claude/skills/
