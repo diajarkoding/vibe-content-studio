@@ -1,6 +1,7 @@
 import React from "react";
-import { Composition } from "remotion";
+import { Composition, Still } from "remotion";
 import { EpisodeVideo, calculateEpisodeMetadata, type EpisodeProps } from "./Episode";
+import { ProceduralKeyframeStill } from "./primitives/ProceduralKeyframes";
 import { compositionId, episodes } from "./episodes";
 import { estimateSeconds, totalFrames } from "./timing";
 import { video } from "./theme/tokens";
@@ -26,5 +27,12 @@ export const Root: React.FC = () => (
         </React.Fragment>
       );
     })}
+    <Still
+      id="ProceduralKeyframe"
+      component={ProceduralKeyframeStill}
+      width={video.portrait.width}
+      height={video.portrait.height}
+      defaultProps={{ id: "ep01-bak-mandi" as const }}
+    />
   </>
 );

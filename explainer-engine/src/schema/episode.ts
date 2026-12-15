@@ -104,19 +104,24 @@ const sceneCommon = {
   /** Rangkaian slide ilustrasi 2.5D prosedural (Ken Burns + partikel + scrim + efek flash/shake). */
   storySlides: z
     .array(
-      z.object({
-        file: z.string(),
-        weight: z.number().min(0.1).max(10).default(1),
-        motion: z
-          .enum(["zoom-in", "zoom-out", "pan-left", "pan-right", "shake-zoom", "flash-punch"])
-          .default("zoom-in"),
-        atmosphere: z
-          .enum(["none", "splash", "sunlight", "fireflies", "danger", "breeze"])
-          .default("none"),
-        overlay: z
-          .enum(["none", "mitos-stamp", "drying-chart", "jar-corrosion", "safe-steps"])
-          .default("none"),
-      }),
+      z
+        .object({
+          file: z.string().optional(),
+          procedural: z.string().optional(),
+          weight: z.number().min(0.1).max(10).default(1),
+          motion: z
+            .enum(["zoom-in", "zoom-out", "pan-left", "pan-right", "shake-zoom", "flash-punch"])
+            .default("zoom-in"),
+          atmosphere: z
+            .enum(["none", "splash", "sunlight", "fireflies", "danger", "breeze"])
+            .default("none"),
+          overlay: z
+            .enum(["none", "mitos-stamp", "drying-chart", "jar-corrosion", "safe-steps"])
+            .default("none"),
+        })
+        .refine((s) => Boolean(s.file || s.procedural), {
+          message: "storySlides harus mengisi file atau procedural",
+        }),
     )
     .optional(),
 };

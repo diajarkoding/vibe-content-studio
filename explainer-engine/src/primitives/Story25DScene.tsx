@@ -4,6 +4,7 @@ import { CheckCircle2, Fan, PowerOff, Smartphone } from "lucide-react";
 import { colors, font } from "../theme/tokens";
 import { useLayoutProfile } from "../theme/layoutProfiles";
 import { Headline } from "./Headline";
+import { ProceduralKeyframe } from "./ProceduralKeyframes";
 import { Stage } from "./Stage";
 import type { Scene } from "../schema/episode";
 
@@ -367,6 +368,7 @@ const SlideLayer: React.FC<{ dir: string; slide: StorySlide; dur: number; isFirs
   isFirst,
 }) => {
   const frame = useCurrentFrame();
+  const { fps } = useVideoConfig();
   const fade = isFirst ? 1 : interpolate(frame, [0, 12], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
   const p = interpolate(frame, [0, Math.max(1, dur)], [0, 1], { extrapolateLeft: "clamp", extrapolateRight: "clamp" });
 
@@ -420,16 +422,29 @@ const SlideLayer: React.FC<{ dir: string; slide: StorySlide; dur: number; isFirs
 
   return (
     <AbsoluteFill style={{ opacity: fade, overflow: "hidden" }}>
-      <Img
-        src={resolveEpisodeMedia(dir, slide.file)}
-        style={{
-          width: "100%",
-          height: "100%",
-          objectFit: "cover",
-          transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
-          filter: hasCardOverlay ? "brightness(0.45) blur(3px)" : undefined,
-        }}
-      />
+      {slide.procedural ? (
+        <div
+          style={{
+            width: "100%",
+            height: "100%",
+            transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
+            filter: hasCardOverlay ? "brightness(0.45) blur(3px)" : undefined,
+          }}
+        >
+          <ProceduralKeyframe id={slide.procedural} frame={frame} dur={dur} fps={fps} />
+        </div>
+      ) : slide.file ? (
+        <Img
+          src={resolveEpisodeMedia(dir, slide.file)}
+          style={{
+            width: "100%",
+            height: "100%",
+            objectFit: "cover",
+            transform: `translate(${tx}px, ${ty}px) scale(${scale})`,
+            filter: hasCardOverlay ? "brightness(0.45) blur(3px)" : undefined,
+          }}
+        />
+      ) : null}
       <AtmosphereOverlay kind={slide.atmosphere} frame={frame} dur={dur} />
       <ComicOverlay kind={slide.overlay} frame={frame} dur={dur} />
       {flashWhite > 0 && <AbsoluteFill style={{ backgroundColor: `rgba(255,255,255,${flashWhite})` }} />}
