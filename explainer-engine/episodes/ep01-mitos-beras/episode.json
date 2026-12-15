@@ -37,13 +37,13 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-01-bak-mandi.png",
+          "procedural": "ep01-bak-mandi",
           "weight": 0.48,
           "motion": "shake-zoom",
           "atmosphere": "splash"
         },
         {
-          "file": "clips/keyframe-01b-kubur-beras.png",
+          "procedural": "ep01-kubur-beras",
           "weight": 0.52,
           "motion": "zoom-in",
           "atmosphere": "none"
@@ -79,19 +79,19 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-02a-timelapse.png",
+          "procedural": "ep01-bajak-sawah",
           "weight": 0.34,
           "motion": "pan-right",
           "atmosphere": "sunlight"
         },
         {
-          "file": "clips/keyframe-02b-pos-ronda-malam.png",
+          "procedural": "ep01-pos-ronda",
           "weight": 0.28,
           "motion": "pan-left",
           "atmosphere": "fireflies"
         },
         {
-          "file": "clips/keyframe-02b-mati-total.png",
+          "procedural": "ep01-mati-total",
           "weight": 0.38,
           "motion": "flash-punch",
           "atmosphere": "danger"
@@ -128,7 +128,7 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-01b-kubur-beras.png",
+          "procedural": "ep01-mitos-beras",
           "weight": 1,
           "motion": "zoom-out",
           "atmosphere": "danger",
@@ -169,7 +169,7 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-08-rebutan-beras.png",
+          "procedural": "ep01-tes-24-jam",
           "weight": 1,
           "motion": "zoom-in",
           "atmosphere": "sunlight",
@@ -209,7 +209,7 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-05-adonan-gorengan.png",
+          "procedural": "ep01-adonan-gorengan",
           "weight": 1,
           "motion": "pan-right",
           "atmosphere": "danger",
@@ -244,7 +244,7 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-02b-mati-total.png",
+          "procedural": "ep01-toples-karat",
           "weight": 1,
           "motion": "zoom-in",
           "atmosphere": "none",
@@ -286,15 +286,15 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-08-rebutan-beras.png",
-          "weight": 0.65,
+          "procedural": "ep01-langkah-aman",
+          "weight": 0.62,
           "motion": "zoom-in",
           "atmosphere": "breeze",
           "overlay": "safe-steps"
         },
         {
-          "file": "clips/keyframe-07b-jangan-hairdryer.png",
-          "weight": 0.35,
+          "procedural": "ep01-jangan-hairdryer",
+          "weight": 0.38,
           "motion": "shake-zoom",
           "atmosphere": "danger",
           "overlay": "none"
@@ -320,7 +320,7 @@
       ],
       "storySlides": [
         {
-          "file": "clips/keyframe-08-rebutan-beras.png",
+          "procedural": "ep01-rebutan-beras",
           "weight": 1,
           "motion": "zoom-out",
           "atmosphere": "breeze"
